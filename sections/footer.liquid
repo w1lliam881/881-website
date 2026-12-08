@@ -1,0 +1,67 @@
+<footer class="site-footer">
+  <div class="page-width site-footer__inner">
+    <div class="site-footer__about">
+      <span class="stamp">{{ settings.logo_text | default: shop.name | upcase }}</span>
+      {%- if section.settings.about != blank -%}
+        <div class="site-footer__text">{{ section.settings.about }}</div>
+      {%- endif -%}
+    </div>
+
+    {%- form 'customer', class: 'site-footer__signup' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      {%- if form.posted_successfully? -%}
+        <p class="form-message" role="status">{{ 'footer.signup_success' | t }}</p>
+      {%- else -%}
+        {%- if form.errors -%}
+          <p class="form-message form-message--error" role="alert">{{ 'footer.signup_error' | t }}</p>
+        {%- endif -%}
+        <div class="field">
+          <label for="footer-email">{{ 'footer.signup_label' | t }}</label>
+          <input id="footer-email" type="email" name="contact[email]" autocomplete="email" placeholder="{{ 'password.email_placeholder' | t }}" required>
+        </div>
+        <button type="submit" class="button">{{ 'footer.signup_button' | t }}</button>
+      {%- endif -%}
+    {%- endform -%}
+
+    {%- if section.settings.menu.links.size > 0 -%}
+      <nav aria-label="{{ 'footer.links' | t }}">
+        <ul class="site-footer__links">
+          {%- for link in section.settings.menu.links -%}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    <p class="site-footer__legal muted">© {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+  </div>
+</footer>
+
+{% stylesheet %}
+  .site-footer { border-top: 2px solid var(--ink); margin-top: 72px; padding-block: 40px 32px; }
+  .site-footer__inner { display: grid; gap: 36px; }
+  .site-footer__about { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .site-footer__about .stamp { font-size: 15px; }
+  .site-footer__text { max-width: 46ch; color: var(--muted); }
+  .site-footer__text p { margin: 0; }
+  .site-footer__signup { display: flex; flex-direction: column; gap: 12px; max-width: 420px; }
+  .site-footer__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .site-footer__links a { display: inline-flex; min-height: 44px; align-items: center; }
+  .site-footer__legal { margin: 0; font-size: 14px; }
+  @media (min-width: 900px) {
+    .site-footer__inner { grid-template-columns: 1fr 1fr; }
+    .site-footer__links, .site-footer__legal { grid-column: 1 / -1; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Sidfot",
+  "class": "section-footer",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    { "type": "richtext", "id": "about", "label": "Kort om 881", "default": "<p>Utvalda plagg, handplockade ett och ett och släppta i drops. Varje plagg finns i ett exemplar.</p>" },
+    { "type": "link_list", "id": "menu", "label": "Länkar", "default": "footer" }
+  ]
+}
+{% endschema %}

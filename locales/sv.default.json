@@ -1,0 +1,93 @@
+{
+  "general": {
+    "skip_to_content": "Hoppa till innehållet"
+  },
+  "header": {
+    "menu": "Meny",
+    "cart": "Korg"
+  },
+  "footer": {
+    "signup_label": "Få ett mejl inför varje drop",
+    "signup_button": "Skriv upp mig",
+    "signup_success": "Tack, du står på listan.",
+    "signup_error": "Kontrollera e-postadressen och försök igen.",
+    "links": "Länkar"
+  },
+  "password": {
+    "countdown_label": "Tid kvar till droppen",
+    "days": "dagar",
+    "hours": "timmar",
+    "minutes": "minuter",
+    "seconds": "sekunder",
+    "email_label": "E-post",
+    "email_placeholder": "namn@exempel.se",
+    "signup_button": "Skriv upp mig",
+    "signup_success": "Tack, du står på listan. Vi hörs dagen innan.",
+    "signup_error": "Kontrollera e-postadressen och försök igen.",
+    "login_toggle": "Har du lösenordet? Gå in här",
+    "password_label": "Lösenord",
+    "login_button": "Gå in",
+    "login_error": "Fel lösenord. Försök igen."
+  },
+  "drop": {
+    "left": "{{ left }} av {{ total }} plagg kvar.",
+    "empty": "Plaggen visas här när droppen släpps."
+  },
+  "collection": {
+    "empty": "Inga plagg här just nu.",
+    "pages": "Sidor"
+  },
+  "collections": {
+    "title": "Alla kollektioner"
+  },
+  "product": {
+    "images": "Bilder",
+    "add_to_cart": "Lägg i varukorgen",
+    "one_of_one": "Finns i ett exemplar. Den som betalar först får plagget.",
+    "sold": "Såld",
+    "sold_mark": "såld!",
+    "sold_note": "Det här plagget har hittat en ny ägare.",
+    "measurements": "Mått",
+    "condition": "Skick",
+    "measure": {
+      "midja": "Midja",
+      "ytterben": "Ytterben",
+      "innerben": "Innerben",
+      "benoppning": "Benöppning",
+      "brostbredd": "Bröstbredd",
+      "langd": "Längd",
+      "axelbredd": "Axelbredd",
+      "armlangd": "Ärmlängd",
+      "innersula": "Innersula"
+    }
+  },
+  "cart": {
+    "title": "Varukorg",
+    "remove": "Ta bort",
+    "subtotal": "Delsumma",
+    "free_shipping_hint": "Lägg till ett plagg till så blir frakten gratis.",
+    "free_shipping": "Fri frakt.",
+    "not_reserved": "Plaggen finns i ett exemplar och reserveras inte. Den som slutför köpet först får plagget.",
+    "checkout": "Till kassan",
+    "empty": "Varukorgen är tom.",
+    "continue": "Se alla plagg"
+  },
+  "search": {
+    "title": "Sök",
+    "label": "Märke, modell eller plagg",
+    "placeholder": "Till exempel jeans",
+    "submit": "Sök",
+    "results": "{{ count }} träffar",
+    "no_results": "Inga träffar. Prova ett annat ord."
+  },
+  "not_found": {
+    "title": "Sidan finns inte",
+    "text": "Länken kan vara gammal, eller så har plagget flyttat.",
+    "home": "Till startsidan"
+  },
+  "gift_card": {
+    "title": "Presentkort",
+    "code": "Kod",
+    "shop": "Till butiken"
+  }
+}

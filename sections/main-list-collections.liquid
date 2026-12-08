@@ -1,0 +1,27 @@
+<section class="text-page page-width">
+  <h1 class="text-page__heading">{{ 'collections.title' | t }}</h1>
+  <ul class="collections-list" role="list">
+    {%- for collection in collections -%}
+      <li><a href="{{ collection.url }}">{{ collection.title }}</a></li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% stylesheet %}
+  .collections-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .collections-list a {
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-head);
+    font-size: 28px;
+    text-decoration: none;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Alla kollektioner",
+  "settings": []
+}
+{% endschema %}
