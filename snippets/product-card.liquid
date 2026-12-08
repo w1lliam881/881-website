@@ -1,0 +1,60 @@
+{% doc %}
+  Renders one item in a grid: image, brand, title, size and price, or a handwritten sold mark when it is sold.
+
+  @param {product} product - The product to show
+  @param {boolean} [eager] - Load the image eagerly (first items on the page)
+
+  @example
+  {% render 'product-card', product: product, eager: true %}
+{% enddoc %}
+{%- liquid
+  assign size = product.selected_or_first_available_variant.title
+  if size == 'Default Title'
+    assign size = ''
+  endif
+  assign loading = 'lazy'
+  if eager
+    assign loading = 'eager'
+  endif
+-%}
+<a href="{{ product.url }}" class="card reveal{% unless product.available %} card--sold{% endunless %}">
+  <div class="card__media slot">
+    {%- if product.featured_media -%}
+      {{
+        product.featured_media
+        | image_url: width: 900
+        | image_tag: loading: loading, sizes: '(min-width: 900px) 25vw, 50vw', widths: '300, 450, 600, 900', alt: product.featured_media.alt
+      }}
+    {%- endif -%}
+    {%- unless product.available -%}
+      <span class="card__sold sold-mark">{{ 'product.sold_mark' | t }}</span>
+    {%- endunless -%}
+  </div>
+  <div class="card__info">
+    {%- if product.vendor != blank -%}
+      <span class="card__vendor">{{ product.vendor }}</span>
+    {%- endif -%}
+    <span class="card__title">{{ product.title }}</span>
+    {%- if size != blank -%}
+      <span class="card__size muted">{{ size }}</span>
+    {%- endif -%}
+    {%- if product.available -%}
+      <span class="card__price">{{ product.price | money }}</span>
+    {%- else -%}
+      <span class="visually-hidden">{{ 'product.sold' | t }}</span>
+    {%- endif -%}
+  </div>
+</a>
+
+{% stylesheet %}
+  .card { display: flex; flex-direction: column; gap: 10px; text-decoration: none; }
+  .card:hover { color: var(--ink); }
+  .card__media { position: relative; aspect-ratio: 3 / 4; overflow: hidden; }
+  .card__media img { width: 100%; height: 100%; object-fit: cover; }
+  .card--sold .card__media img { opacity: 0.55; }
+  .card__sold { position: absolute; right: 8%; bottom: 10%; font-size: clamp(44px, 9vw, 64px); }
+  .card__info { display: flex; flex-direction: column; font-size: 14px; line-height: 1.4; }
+  .card__vendor { font-weight: 700; }
+  .card--sold .card__info { color: var(--muted); }
+  .card:hover .card__title { text-decoration: underline; }
+{% endstylesheet %}

@@ -1,0 +1,24 @@
+<section class="trust page-width">
+  <div class="trust__inner reveal">{{ section.settings.text }}</div>
+</section>
+
+{% stylesheet %}
+  .trust { margin-top: 56px; }
+  .trust__inner { border-top: 2px solid var(--ink); padding-top: 18px; max-width: 60ch; font-size: 15px; }
+  .trust__inner p { margin: 0; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Förtroenderad",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Mått i cm och ärligt skick på varje plagg. 14 dagars ångerrätt och fri frakt från två plagg.</p>"
+    }
+  ],
+  "presets": [{ "name": "Förtroenderad" }]
+}
+{% endschema %}

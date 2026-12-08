@@ -1,0 +1,35 @@
+<section class="search page-width">
+  <h1 class="search__heading">{{ 'search.title' | t }}</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="search__form">
+    <div class="field">
+      <label for="search-q">{{ 'search.label' | t }}</label>
+      <input id="search-q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}">
+    </div>
+    <input type="hidden" name="type" value="product">
+    <button type="submit" class="button">{{ 'search.submit' | t }}</button>
+  </form>
+
+  {%- if search.performed -%}
+    {%- paginate search.results by 48 -%}
+      {%- if search.results_count > 0 -%}
+        <p class="muted">{{ 'search.results' | t: count: search.results_count }}</p>
+        {% render 'product-grid', products: search.results %}
+      {%- else -%}
+        <p>{{ 'search.no_results' | t }}</p>
+      {%- endif -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+</section>
+
+{% stylesheet %}
+  .search { display: flex; flex-direction: column; gap: 24px; padding-top: 16px; }
+  .search__heading { font-size: clamp(36px, 8vw, 56px); }
+  .search__form { display: flex; flex-direction: column; gap: 12px; max-width: 520px; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Sök",
+  "settings": []
+}
+{% endschema %}

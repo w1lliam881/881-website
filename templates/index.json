@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "drop": { "type": "drop-grid", "settings": {} },
+    "trust": { "type": "trust-text", "settings": {} }
+  },
+  "order": ["drop", "trust"]
+}

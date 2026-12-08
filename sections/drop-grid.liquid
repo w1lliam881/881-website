@@ -1,0 +1,49 @@
+{%- liquid
+  assign drop = section.settings.collection
+  assign total = 0
+  assign left = 0
+  if drop
+    assign total = drop.products_count
+    assign left = drop.products | where: 'available', true | size
+  endif
+-%}
+<section class="drop page-width">
+  <div class="drop__head">
+    <h1 class="drop__heading">{{ section.settings.heading | default: drop.title }}</h1>
+    {%- if section.settings.subheading != blank or total > 0 -%}
+      <p class="drop__status">
+        {%- if section.settings.subheading != blank -%}{{ section.settings.subheading }} {% endif -%}
+        {%- if total > 0 -%}
+          <span class="drop__left">{{ 'drop.left' | t: left: left, total: total }}</span>
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+  </div>
+
+  {%- if drop and total > 0 -%}
+    {% render 'product-grid', products: drop.products, limit: section.settings.limit %}
+  {%- else -%}
+    <p class="muted">{{ 'drop.empty' | t }}</p>
+  {%- endif -%}
+</section>
+
+{% stylesheet %}
+  .drop { display: flex; flex-direction: column; gap: 28px; padding-top: 16px; }
+  .drop__head { display: flex; flex-direction: column; gap: 8px; }
+  .drop__heading { font-size: clamp(40px, 9vw, 72px); }
+  .drop__status { margin: 0; font-size: 15px; color: var(--muted); }
+  .drop__left { color: var(--accent); font-weight: 600; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Drop",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Kollektion för droppen" },
+    { "type": "text", "id": "heading", "label": "Rubrik", "info": "Lämnas tomt används kollektionens namn." },
+    { "type": "text", "id": "subheading", "label": "Rad under rubriken", "default": "Släppt 27 december." },
+    { "type": "range", "id": "limit", "label": "Antal plagg", "min": 4, "max": 48, "step": 4, "default": 48 }
+  ],
+  "presets": [{ "name": "Drop" }]
+}
+{% endschema %}

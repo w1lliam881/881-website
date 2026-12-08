@@ -1,0 +1,159 @@
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign size = variant.title
+  if size == 'Default Title'
+    assign size = ''
+  endif
+  assign measure_keys = 'midja,ytterben,innerben,benoppning,brostbredd,langd,axelbredd,armlangd,innersula' | split: ','
+  assign has_measures = false
+  for key in measure_keys
+    if product.metafields.custom[key] != blank
+      assign has_measures = true
+    endif
+  endfor
+  assign condition = product.metafields.custom.skick.value
+  assign condition_text = product.metafields.custom.skick_text.value
+-%}
+<section class="product page-width">
+  <div class="product__media" aria-label="{{ 'product.images' | t }}">
+    {%- for media in product.media -%}
+      {%- if media.media_type == 'image' -%}
+        <div class="product__image slot">
+          {%- liquid
+            assign loading = 'lazy'
+            if forloop.first
+              assign loading = 'eager'
+            endif
+          -%}
+          {{
+            media
+            | image_url: width: 1400
+            | image_tag: loading: loading, sizes: '(min-width: 900px) 55vw, 100vw', widths: '400, 700, 1000, 1400', alt: media.alt
+          }}
+        </div>
+      {%- endif -%}
+    {%- else -%}
+      <div class="product__image slot"></div>
+    {%- endfor -%}
+  </div>
+
+  <div class="product__info">
+    <div class="product__titles">
+      {%- if product.vendor != blank -%}
+        <p class="product__vendor">{{ product.vendor }}</p>
+      {%- endif -%}
+      <h1 class="product__title">{{ product.title }}</h1>
+      {%- if size != blank -%}
+        <p class="product__size">{{ size }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if product.available -%}
+      <p class="product__price">{{ variant.price | money }}</p>
+      {%- form 'product', product, class: 'product__form' -%}
+        <input type="hidden" name="id" value="{{ variant.id }}">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="button button--accent button--full">{{ 'product.add_to_cart' | t }}</button>
+      {%- endform -%}
+      <p class="product__note muted">{{ 'product.one_of_one' | t }}</p>
+    {%- else -%}
+      <p class="product__sold sold-mark">{{ 'product.sold_mark' | t }}</p>
+      <p class="product__note muted">{{ 'product.sold_note' | t }}</p>
+    {%- endif -%}
+
+    {%- if product.description != blank -%}
+      <div class="product__desc">{{ product.description }}</div>
+    {%- endif -%}
+
+    {%- if has_measures -%}
+      <div class="product__block">
+        <h2 class="product__block-title">{{ 'product.measurements' | t }}</h2>
+        <dl class="product__measures">
+          {%- for key in measure_keys -%}
+            {%- if product.metafields.custom[key] != blank -%}
+              {%- assign label_key = 'product.measure.' | append: key -%}
+              <div>
+                <dt class="muted">{{ label_key | t }}</dt>
+                <dd class="num">{{ product.metafields.custom[key].value }} cm</dd>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </dl>
+      </div>
+    {%- endif -%}
+
+    {%- if condition != blank -%}
+      <div class="product__block">
+        <div class="product__condition-head">
+          <h2 class="product__block-title">{{ 'product.condition' | t }}</h2>
+          <span class="product__condition">{{ condition }}</span>
+        </div>
+        {%- if condition_text != blank -%}
+          <p class="product__condition-text">{{ condition_text }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.promise != blank -%}
+      <div class="product__promise muted">{{ section.settings.promise }}</div>
+    {%- endif -%}
+  </div>
+</section>
+
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>
+
+{% stylesheet %}
+  .product { display: grid; gap: 24px; padding-top: 8px; }
+  .product__media {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(var(--page-pad) * -1);
+    padding-inline: var(--page-pad);
+    scrollbar-width: none;
+  }
+  .product__image { flex: 0 0 88%; aspect-ratio: 4 / 5; scroll-snap-align: center; overflow: hidden; }
+  .product__image img { width: 100%; height: 100%; object-fit: cover; }
+  .product__info { display: flex; flex-direction: column; gap: 18px; max-width: 520px; }
+  .product__titles { display: flex; flex-direction: column; gap: 4px; }
+  .product__vendor { margin: 0; font-weight: 700; }
+  .product__title { font-size: clamp(32px, 7vw, 48px); }
+  .product__size { margin: 4px 0 0; font-size: 17px; }
+  .product__price { margin: 0; font-stretch: 125%; font-weight: 700; font-size: 22px; }
+  .product__note { margin: -6px 0 0; font-size: 14px; }
+  .product__sold { margin: 0; font-size: 64px; align-self: flex-start; }
+  .product__desc p { margin: 0 0 12px; }
+  .product__block { border-top: 2px solid var(--ink); padding-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .product__block-title { font-size: 24px; }
+  .product__measures { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+  .product__measures dt { font-size: 13px; }
+  .product__measures dd { margin: 2px 0 0; font-size: 34px; }
+  .product__condition-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .product__condition { color: var(--accent); font-weight: 600; }
+  .product__condition-text { margin: 0; }
+  .product__promise { font-size: 14px; }
+  .product__promise p { margin: 0; }
+  @media (min-width: 900px) {
+    .product { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+    .product__media { flex-direction: column; overflow: visible; margin: 0; padding: 0; }
+    .product__image { flex: none; width: 100%; }
+    .product__info { position: sticky; top: 24px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Plagg",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "promise",
+      "label": "Löften under plagget",
+      "default": "<p>14 dagars ångerrätt. Fri frakt från två plagg.</p>"
+    }
+  ]
+}
+{% endschema %}

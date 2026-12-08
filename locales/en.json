@@ -1,0 +1,93 @@
+{
+  "general": {
+    "skip_to_content": "Skip to content"
+  },
+  "header": {
+    "menu": "Menu",
+    "cart": "Cart"
+  },
+  "footer": {
+    "signup_label": "Get an email before every drop",
+    "signup_button": "Sign me up",
+    "signup_success": "Thanks, you're on the list.",
+    "signup_error": "Check the email address and try again.",
+    "links": "Links"
+  },
+  "password": {
+    "countdown_label": "Time left until the drop",
+    "days": "days",
+    "hours": "hours",
+    "minutes": "minutes",
+    "seconds": "seconds",
+    "email_label": "Email",
+    "email_placeholder": "name@example.com",
+    "signup_button": "Sign me up",
+    "signup_success": "Thanks, you're on the list. We'll email you the day before.",
+    "signup_error": "Check the email address and try again.",
+    "login_toggle": "Have the password? Enter here",
+    "password_label": "Password",
+    "login_button": "Enter",
+    "login_error": "Wrong password. Try again."
+  },
+  "drop": {
+    "left": "{{ left }} of {{ total }} pieces left.",
+    "empty": "The pieces appear here when the drop opens."
+  },
+  "collection": {
+    "empty": "Nothing here right now.",
+    "pages": "Pages"
+  },
+  "collections": {
+    "title": "All collections"
+  },
+  "product": {
+    "images": "Images",
+    "add_to_cart": "Add to cart",
+    "one_of_one": "One of one. Whoever pays first gets it.",
+    "sold": "Sold",
+    "sold_mark": "sold!",
+    "sold_note": "This piece has found a new owner.",
+    "measurements": "Measurements",
+    "condition": "Condition",
+    "measure": {
+      "midja": "Waist",
+      "ytterben": "Outseam",
+      "innerben": "Inseam",
+      "benoppning": "Leg opening",
+      "brostbredd": "Chest",
+      "langd": "Length",
+      "axelbredd": "Shoulders",
+      "armlangd": "Sleeve",
+      "innersula": "Insole"
+    }
+  },
+  "cart": {
+    "title": "Cart",
+    "remove": "Remove",
+    "subtotal": "Subtotal",
+    "free_shipping_hint": "Add one more piece for free shipping.",
+    "free_shipping": "Free shipping.",
+    "not_reserved": "Each piece is one of one and isn't reserved. Whoever checks out first gets it.",
+    "checkout": "Check out",
+    "empty": "Your cart is empty.",
+    "continue": "See all pieces"
+  },
+  "search": {
+    "title": "Search",
+    "label": "Brand, model or piece",
+    "placeholder": "For example jeans",
+    "submit": "Search",
+    "results": "{{ count }} results",
+    "no_results": "No results. Try another word."
+  },
+  "not_found": {
+    "title": "Page not found",
+    "text": "The link may be old, or the piece has moved.",
+    "home": "Go to the homepage"
+  },
+  "gift_card": {
+    "title": "Gift card",
+    "code": "Code",
+    "shop": "Go to the shop"
+  }
+}
