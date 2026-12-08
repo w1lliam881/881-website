@@ -4,9 +4,18 @@ Guidance for Claude when working in this repository. Keep it short and update it
 
 ## Project overview
 
-- Website for **881**, an independent fashion concept and reselling business.
-- Status: early planning. No design direction, tech stack or structure has been decided yet.
-- Background lives in `README.md`.
+- Website for **881 Denim** (short form **881**), an independent fashion and vintage concept. Unique garments, sourced one by one in Japan, released in curated drops.
+- Not a pure denim shop: denim is an important part of the range, but the identity must hold a broader selection of interesting fashion.
+- Status (8 December 2026): planning. Three visual directions have been sketched; **none is chosen yet**.
+- Background: the owner's knowledge export (company, brand, audience, business model, products, marketing). It is not in the repo yet. Respect its markers [SAKNAS], [OSÄKERT], [VÄNTAR PÅ SVAR] and "Intern".
+
+## Decisions so far
+
+- Platform: **Shopify (Basic) with a custom Liquid theme**, built for simple administration and minimal maintenance. No headless setup, no Vercel.
+- First drop on the site: **Sunday 27 December 2026 at 19:00**. Features needed for that drop come before future extras.
+- Do not activate real payments or open the store for sale until the seller details, payment account and legal setup are confirmed by the owner.
+- Unique items: stock is always 1. An item is listed in one place at a time (site first for 7 days, then Plick, Tradera or Vinted).
+- Never link between the site and Vinted. The owner sets all prices. Do not show the owner, partner, town or start year in brand copy.
 
 ## Working principles
 
@@ -25,7 +34,12 @@ Guidance for Claude when working in this repository. Keep it short and update it
 
 - Use plugins and skills only when they clearly help the task at hand.
 - Say which plugin or skill was used and why.
-- _To be expanded: which plugins and skills this project relies on._
+- Relied on:
+  - Shopify plugin: `shopify-liquid` (theme code), `shopify-custom-data` (metafields and metaobjects), `shopify-use-shopify-cli` (preview, push, Theme Check), `shopify-onboarding-dev` (dev store and theme setup).
+  - `frontend-design` for visual work; `design` skills for critique, accessibility review and UX copy.
+  - `superpowers` for planning and verification, executed inline in the session.
+  - Playwright for mobile screenshots and checkout-flow checks; `code-review` before each pull request.
+- Not used here: the Vercel plugin, Hydrogen, Shopify Functions, checkout extensions, parallel subagents.
 
 ## Approval requirements
 
@@ -41,4 +55,4 @@ Ask for approval before:
 - Never commit directly to `main`. Work on a branch and open a pull request.
 - The user reviews and merges every pull request.
 - One topic per pull request, with a short description of what changed and why.
-- _To be expanded: setup, build, test and deploy steps once a stack is chosen._
+- _To be expanded: theme setup, preview and Theme Check steps once the theme work starts._
