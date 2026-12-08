@@ -7,7 +7,7 @@ Guidance for Claude when working in this repository. Keep it short and update it
 - Website for **881 Denim** (short form **881**), an independent fashion and vintage concept. Unique garments, sourced one by one in Japan, released in curated drops.
 - Not a pure denim shop: denim is an important part of the range, but the identity must hold a broader selection of interesting fashion.
 - Status (8 December 2026): planning. Three visual directions have been sketched; **none is chosen yet**.
-- Background: the owner's knowledge export (company, brand, audience, business model, products, marketing). It is not in the repo yet. Respect its markers [SAKNAS], [OSÄKERT], [VÄNTAR PÅ SVAR] and "Intern".
+- Background: the owner's knowledge export (company, brand, audience, business model, products, marketing). It lives in `docs/kunskap/` (start with its `README.md`). Respect its markers [SAKNAS], [OSÄKERT], [VÄNTAR PÅ SVAR] and "Intern".
 
 ## Decisions so far
 
