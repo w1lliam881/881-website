@@ -1,0 +1,329 @@
+{%- liquid
+  assign topics = section.blocks | where: 'type', 'faq_heading'
+  assign menu = section.settings.menu
+  assign title = page.title
+  if section.settings.heading != blank
+    assign title = section.settings.heading
+  endif
+-%}
+<section class="htop" aria-labelledby="h-{{ section.id }}"><div class="wrap">
+  <div class="txt">
+    <nav class="crumbs" aria-label="{{ 'general.breadcrumbs' | t }}">
+      <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a> /
+      {%- if menu != blank and menu.links.size > 0 and menu.links.first.current == false %} <a href="{{ menu.links.first.url }}">{{ 'help.title' | t }}</a> /{% endif %}
+      {{ page.title }}
+    </nav>
+    <h1 id="h-{{ section.id }}">{{ title }}</h1>
+    {%- if section.settings.lead != blank -%}<p class="lead">{{ section.settings.lead }}</p>{%- endif -%}
+    {%- if section.settings.show_topics and topics.size > 1 -%}
+      <nav class="topics" aria-label="{{ 'help.topics' | t }}">
+        {%- for block in topics -%}<a href="#{{ block.settings.heading | handleize }}">{{ block.settings.heading }}</a>{%- endfor -%}
+      </nav>
+    {%- endif -%}
+  </div>
+  {%- if section.settings.image != blank -%}
+    <figure>{{ section.settings.image | image_url: width: 900 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 900px) 30vw, 0px', class: section.settings.image_fit }}</figure>
+  {%- endif -%}
+</div></section>
+
+<div class="wrap hbody">
+  {%- if menu != blank -%}
+    <nav class="hnav" aria-label="{{ 'help.title' | t }}"><ul>
+      {%- for link in menu.links -%}
+        <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+      {%- endfor -%}
+    </ul></nav>
+  {%- endif -%}
+  <div class="hmain">
+    {%- assign open = '' -%}
+    {%- assign group = 0 -%}
+    {%- for block in section.blocks -%}
+      {%- liquid
+        case block.type
+          when 'fact'
+            assign wrap = 'facts'
+          when 'step'
+            assign wrap = 'retur'
+          when 'tip'
+            assign wrap = 'own'
+          when 'link'
+            assign wrap = 'ways'
+          else
+            assign wrap = ''
+        endcase
+      -%}
+      {%- if wrap != open -%}
+        {%- liquid
+          case open
+            when 'facts', 'ways'
+              echo '</div>'
+            when 'retur', 'own'
+              echo '</ol>'
+          endcase
+          case wrap
+            when 'facts', 'ways'
+              echo '<div class="' | append: wrap | append: '">'
+            when 'retur', 'own'
+              echo '<ol class="' | append: wrap | append: '">'
+          endcase
+        -%}
+        {%- assign open = wrap -%}
+      {%- endif -%}
+      {%- case block.type -%}
+        {%- when 'page_content' -%}
+          {%- if page.content != blank -%}<div class="rte" {{ block.shopify_attributes }}>{{ page.content }}</div>{%- endif -%}
+        {%- when 'content' -%}
+          <section {% if block.settings.heading != blank %}id="{{ block.settings.heading | handleize }}"{% endif %} {{ block.shopify_attributes }}>
+            {%- if block.settings.heading != blank -%}<h2>{{ block.settings.heading }}</h2>{%- endif -%}
+            <div class="rte">{{ block.settings.text }}</div>
+          </section>
+        {%- when 'faq_heading' -%}
+          {%- assign group = group | plus: 1 -%}
+          <div class="group" id="{{ block.settings.heading | handleize }}" {{ block.shopify_attributes }}><span class="eyebrow">{{ group | prepend: '0' | slice: -2, 2 }}</span><h2>{{ block.settings.heading }}</h2></div>
+        {%- when 'question' -%}
+          <details class="qa" {{ block.shopify_attributes }}><summary>{{ block.settings.question }}<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="a rte">{{ block.settings.answer }}</div></details>
+        {%- when 'fact' -%}
+          <div class="fact" {{ block.shopify_attributes }}><span class="eyebrow">{{ block.settings.eyebrow }}</span><b>{{ block.settings.title }}</b><span>{{ block.settings.text }}</span></div>
+        {%- when 'step' -%}
+          <li {{ block.shopify_attributes }}><div><b>{{ block.settings.title }}</b>{% if block.settings.text != blank %}<div class="rte">{{ block.settings.text }}</div>{% endif %}</div></li>
+        {%- when 'tip' -%}
+          <li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>
+        {%- when 'link' -%}
+          <a href="{{ block.settings.url | default: '#' }}" {{ block.shopify_attributes }}><b>{{ block.settings.title }}</b><span>{{ block.settings.text }}</span></a>
+        {%- when 'measure' -%}
+          <section id="{{ block.settings.heading | handleize }}" {{ block.shopify_attributes }}>
+            <h2>{{ block.settings.heading }}</h2>
+            <div class="fig" data-fig>
+              {%- if block.settings.kind == 'pants' -%}
+                <svg viewBox="0 0 200 310" aria-hidden="true">
+                  <path class="shape" d="M40 20h120l12 270h-60L100 110 88 290H28z"/><path class="seam" d="M40 34h120M60 34c0 20 10 30 30 30M140 34c0 20-10 30-30 30"/>
+                  <g class="m" data-m="A"><line x1="40" y1="8" x2="160" y2="8"/><circle cx="100" cy="8" r="9"/><text x="100" y="8">A</text></g>
+                  <g class="m" data-m="B"><line x1="104" y1="116" x2="94" y2="286"/><circle cx="99" cy="200" r="9"/><text x="99" y="200">B</text></g>
+                  <g class="m" data-m="C"><line x1="26" y1="20" x2="14" y2="290"/><circle cx="20" cy="155" r="9"/><text x="20" y="155">C</text></g>
+                  <g class="m" data-m="D"><line x1="28" y1="302" x2="88" y2="302"/><circle cx="58" cy="302" r="9"/><text x="58" y="302">D</text></g>
+                </svg>
+                <ul class="ms">
+                  <li data-m="A" tabindex="0"><span class="k">A</span><div><b>{{ 'measure.waist' | t }}</b><span>{{ 'measure.waist_how' | t }}</span></div></li>
+                  <li data-m="B" tabindex="0"><span class="k">B</span><div><b>{{ 'measure.inseam' | t }}</b><span>{{ 'measure.inseam_how' | t }}</span></div></li>
+                  <li data-m="C" tabindex="0"><span class="k">C</span><div><b>{{ 'measure.outseam' | t }}</b><span>{{ 'measure.outseam_how' | t }}</span></div></li>
+                  <li data-m="D" tabindex="0"><span class="k">D</span><div><b>{{ 'measure.leg_opening' | t }}</b><span>{{ 'measure.leg_opening_how' | t }}</span></div></li>
+                </ul>
+              {%- else -%}
+                <svg viewBox="0 0 260 250" aria-hidden="true">
+                  <path class="shape" d="M80 30l30-8q20 16 40 0l30 8q22 6 28 40l26 150h-30L190 104v140H70V104l-24 116H16l26-150q6-34 38-40z"/><path class="seam" d="M110 22q20 26 40 0"/>
+                  <g class="m" data-m="E"><line x1="70" y1="112" x2="190" y2="112"/><circle cx="150" cy="112" r="9"/><text x="150" y="112">E</text></g>
+                  <g class="m" data-m="F"><line x1="110" y1="34" x2="110" y2="244" style="stroke-dasharray:4 3"/><circle cx="110" cy="200" r="9"/><text x="110" y="200">F</text></g>
+                  <g class="m" data-m="G"><line x1="80" y1="14" x2="180" y2="14"/><circle cx="130" cy="14" r="9"/><text x="130" y="14">G</text><line x1="196" y1="26" x2="250" y2="218"/></g>
+                </svg>
+                <ul class="ms">
+                  <li data-m="E" tabindex="0"><span class="k">E</span><div><b>{{ 'measure.chest' | t }}</b><span>{{ 'measure.chest_how' | t }}</span></div></li>
+                  <li data-m="F" tabindex="0"><span class="k">F</span><div><b>{{ 'measure.length' | t }}</b><span>{{ 'measure.length_how' | t }}</span></div></li>
+                  <li data-m="G" tabindex="0"><span class="k">G</span><div><b>{{ 'measure.shoulder_sleeve' | t }}</b><span>{{ 'measure.shoulder_sleeve_how' | t }}</span></div></li>
+                </ul>
+              {%- endif -%}
+            </div>
+          </section>
+        {%- when 'contact_form' -%}
+          <section {{ block.shopify_attributes }}>
+            <h2>{{ block.settings.heading }}</h2>
+            {%- if block.settings.text != blank -%}<div class="rte">{{ block.settings.text }}</div>{%- endif -%}
+            {%- form 'contact', class: 'hform', data-contact: '' -%}
+              {%- if form.posted_successfully? -%}
+                <div class="sent" role="status" tabindex="-1" autofocus><b>{{ 'contact.sent' | t }}</b><p>{{ 'contact.sent_text' | t }}</p></div>
+              {%- else -%}
+                {%- if form.errors -%}<div class="form-msg form-msg--err" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+                <div class="two">
+                  <div class="field"><label for="cn-{{ block.id }}">{{ 'forms.name' | t }}</label><input id="cn-{{ block.id }}" name="contact[name]" autocomplete="name" required></div>
+                  <div class="field"><label for="ce-{{ block.id }}">{{ 'forms.email' | t }}</label><input id="ce-{{ block.id }}" type="email" name="contact[email]" autocomplete="email" required></div>
+                </div>
+                <div class="two">
+                  <div class="field"><label for="cw-{{ block.id }}">{{ 'contact.about' | t }}</label>
+                    <select id="cw-{{ block.id }}" name="contact[{{ 'contact.about' | t }}]" data-about>
+                      <option>{{ 'contact.about_item' | t }}</option>
+                      <option data-order>{{ 'contact.about_order' | t }}</option>
+                      <option data-order>{{ 'contact.about_return' | t }}</option>
+                      <option>{{ 'contact.about_other' | t }}</option>
+                    </select></div>
+                  <div class="field" data-orow><label for="co-{{ block.id }}">{{ 'repair.order_number' | t }}</label><input id="co-{{ block.id }}" name="contact[{{ 'repair.order_number' | t }}]" placeholder="#1001"></div>
+                </div>
+                <div class="field"><label for="cm-{{ block.id }}">{{ 'contact.message' | t }}</label><textarea id="cm-{{ block.id }}" name="contact[body]" required></textarea></div>
+                <div><button class="btn" type="submit">{{ 'contact.submit' | t }} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+              {%- endif -%}
+            {%- endform -%}
+          </section>
+      {%- endcase -%}
+    {%- endfor -%}
+    {%- liquid
+      case open
+        when 'facts', 'ways'
+          echo '</div>'
+        when 'retur', 'own'
+          echo '</ol>'
+      endcase
+    -%}
+  </div>
+</div>
+
+<script>
+  (() => {
+    const root = document.getElementById('shopify-section-{{ section.id }}');
+    if (!root) return;
+    const nav = root.querySelector('.hnav ul'), cur = nav?.querySelector('[aria-current]');
+    if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.parentElement.offsetLeft - 16;
+    root.querySelectorAll('.topics a').forEach(a => a.addEventListener('click', () => {
+      let el = root.querySelector(a.getAttribute('href'));
+      while (el && !el.matches('details.qa')) el = el.nextElementSibling;
+      if (el) el.open = true;
+    }));
+    root.querySelectorAll('[data-fig]').forEach(f => {
+      const set = k => f.querySelectorAll('[data-m]').forEach(e => e.classList.toggle('on', e.dataset.m === k));
+      f.querySelectorAll('li[data-m]').forEach(li => ['mouseenter', 'focus', 'click'].forEach(ev => li.addEventListener(ev, () => set(li.dataset.m))));
+      f.querySelectorAll('g[data-m]').forEach(g => g.addEventListener('mouseenter', () => set(g.dataset.m)));
+      set(f.querySelector('li[data-m]').dataset.m);
+    });
+    root.querySelectorAll('[data-contact]').forEach(form => {
+      const sel = form.querySelector('[data-about]'), row = form.querySelector('[data-orow]');
+      if (!sel || !row) return;
+      const paint = () => { row.hidden = !sel.selectedOptions[0].hasAttribute('data-order'); };
+      sel.addEventListener('change', paint);
+      paint();
+    });
+  })();
+</script>
+
+{% stylesheet %}
+  .htop figure img.cutout{object-fit:contain;object-position:right bottom;mix-blend-mode:multiply}
+  .topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .topics a{font-size:14px;text-decoration:none;padding:8px 14px;background:var(--paper);border:1px solid var(--line);transition:border-color .2s}
+  .topics a:hover{border-color:var(--ink)}
+  .hmain .group{scroll-margin-top:100px}
+  .hmain .qa+.group{margin-top:clamp(40px,5vw,60px)}
+  .hmain .qa:has(+.group){border-bottom:1px solid var(--line)}
+  .hmain .group .eyebrow{display:block;margin-bottom:8px;color:var(--cognac)}
+  .hmain .qa .a a{color:inherit}
+  .facts{display:grid;gap:12px;margin-bottom:clamp(40px,5vw,60px)}
+  @media(min-width:640px){.facts{grid-template-columns:repeat(3,1fr)}}
+  .fact{padding:22px 20px;display:flex;flex-direction:column;gap:6px;min-height:150px}
+  .fact b{font:380 28px/1 var(--head);letter-spacing:-.01em}
+  .fact span{font-size:14px}
+  .fact:nth-child(3n+1){background:var(--sky)}
+  .fact:nth-child(3n+2){background:var(--thread)}
+  .fact:nth-child(3n){background:var(--cognac);color:var(--paper)}
+  .fact .eyebrow{color:inherit;opacity:.75;margin-bottom:14px}
+  .retur{list-style:none;padding:0;margin:18px 0 0;counter-reset:s;display:grid;gap:14px}
+  .retur li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start}
+  .retur li::before{content:counter(s);width:36px;height:36px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:500 14px var(--sans)}
+  .retur li .rte p{margin:6px 0 0}
+  .fig{display:grid;gap:24px;align-items:center;background:var(--paper);padding:clamp(20px,3vw,36px);margin-top:18px}
+  @media(min-width:640px){.fig{grid-template-columns:minmax(0,220px) 1fr;gap:36px}}
+  .fig svg{width:100%;max-width:240px;margin:auto;overflow:visible}
+  .fig .shape{fill:var(--sky);stroke:var(--indigo);stroke-width:1.5;stroke-linejoin:round}
+  .fig .seam{fill:none;stroke:var(--indigo);stroke-width:1;stroke-dasharray:3 3;opacity:.6}
+  .fig .m line{stroke:var(--ink-3);stroke-width:1.5;transition:stroke .2s,stroke-width .2s}
+  .fig .m circle{fill:var(--paper);stroke:var(--ink-3);stroke-width:1.5;transition:fill .2s,stroke .2s}
+  .fig .m text{font:600 11px var(--sans);text-anchor:middle;dominant-baseline:central;fill:var(--ink-2)}
+  .fig .m.on line{stroke:var(--cognac);stroke-width:2.5}
+  .fig .m.on circle{fill:var(--cognac);stroke:var(--cognac)}
+  .fig .m.on text{fill:var(--paper)}
+  .ms{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+  .ms li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:10px;cursor:default;transition:background .2s;outline:none}
+  .ms li.on,.ms li:focus-visible{background:var(--bg)}
+  .ms .k{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ink-3);display:grid;place-items:center;font:600 11px var(--sans);transition:background .2s,border-color .2s,color .2s}
+  .ms li.on .k{background:var(--cognac);border-color:var(--cognac);color:var(--paper)}
+  .ms b{display:block;font-weight:600}
+  .ms span{font-size:14px;color:var(--ink-2)}
+  .own{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px;counter-reset:s}
+  @media(min-width:640px){.own{grid-template-columns:repeat(3,1fr)}}
+  .own li{counter-increment:s;background:var(--surface);padding:20px;font-size:15px}
+  .own li::before{content:counter(s);display:block;font:330 44px/1 var(--head);color:var(--cognac);margin-bottom:12px}
+  .ways{display:grid;gap:12px;margin-bottom:clamp(36px,4vw,52px)}
+  @media(min-width:640px){.ways{grid-template-columns:repeat(3,1fr)}}
+  .ways a{display:flex;flex-direction:column;gap:4px;padding:18px;background:var(--paper);text-decoration:none;border:1px solid var(--line);transition:border-color .2s,transform .3s}
+  .ways a:hover{border-color:var(--ink);transform:translateY(-2px)}
+  .ways b{font-weight:600}
+  .ways span{font-size:14px;color:var(--ink-2)}
+  .hform{display:grid;gap:16px;margin-top:18px}
+  .hform .two{display:grid;gap:16px}
+  @media(min-width:640px){.hform .two{grid-template-columns:1fr 1fr}}
+  .hform textarea{min-height:150px;resize:vertical}
+  .hform [hidden]{display:none}
+  .hform .sent{background:var(--sky);padding:22px;animation:qa-in .4s ease both}
+  .hform .sent b{font:380 24px var(--head)}
+  @media(prefers-reduced-motion:reduce){.hform .sent{animation:none}}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Hjälpsida",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Rubrik", "info": "Lämna tomt för sidans titel. Kursivera ett ord för att få accentstil." },
+    { "type": "text", "id": "lead", "label": "Ingress" },
+    { "type": "checkbox", "id": "show_topics", "label": "Visa ämnen överst", "info": "Länkar till rubrikerna för frågor.", "default": false },
+    { "type": "image_picker", "id": "image", "label": "Bild" },
+    { "type": "select", "id": "image_fit", "label": "Bildstil", "options": [ { "value": "cover", "label": "Fyll ytan" }, { "value": "cutout", "label": "Urklippt mot ljus bakgrund" } ], "default": "cover" },
+    { "type": "link_list", "id": "menu", "label": "Hjälpmeny", "info": "Menyn till vänster. Samma meny på alla hjälpsidor." }
+  ],
+  "blocks": [
+    { "type": "page_content", "name": "Sidans text", "limit": 1, "settings": [] },
+    {
+      "type": "content", "name": "Textavsnitt",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Rubrik" },
+        { "type": "richtext", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "faq_heading", "name": "Frågor, rubrik",
+      "settings": [ { "type": "text", "id": "heading", "label": "Rubrik", "default": "Köpa" } ]
+    },
+    {
+      "type": "question", "name": "Fråga",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Fråga", "default": "Fråga" },
+        { "type": "richtext", "id": "answer", "label": "Svar" }
+      ]
+    },
+    {
+      "type": "fact", "name": "Faktaruta",
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "Liten rubrik" },
+        { "type": "text", "id": "title", "label": "Rubrik" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "step", "name": "Numrerat steg",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Rubrik" },
+        { "type": "richtext", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "tip", "name": "Numrerat tips",
+      "settings": [ { "type": "text", "id": "text", "label": "Text" } ]
+    },
+    {
+      "type": "link", "name": "Genväg",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Rubrik" },
+        { "type": "text", "id": "text", "label": "Text" },
+        { "type": "url", "id": "url", "label": "Länk" }
+      ]
+    },
+    {
+      "type": "measure", "name": "Måttguide",
+      "settings": [
+        { "type": "select", "id": "kind", "label": "Plagg", "options": [ { "value": "pants", "label": "Byxor" }, { "value": "top", "label": "Tröjor och jackor" } ], "default": "pants" },
+        { "type": "text", "id": "heading", "label": "Rubrik", "default": "Byxor" }
+      ]
+    },
+    {
+      "type": "contact_form", "name": "Kontaktformulär", "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Rubrik", "default": "Skriv till oss" },
+        { "type": "richtext", "id": "text", "label": "Text", "info": "Till exempel mejladress och ungefärlig svarstid." }
+      ]
+    }
+  ]
+}
+{% endschema %}

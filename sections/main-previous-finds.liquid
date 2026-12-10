@@ -1,0 +1,93 @@
+<div class="wrap pf">
+  <section class="pf-top" aria-labelledby="pf-h">
+    <div>
+      <nav class="crumbs" aria-label="{{ 'general.breadcrumbs' | t }}"><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a> / {{ collection.title }}</nav>
+      <h1 id="pf-h">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}<div class="lead">{{ collection.description }}</div>{%- else -%}<p class="lead">{{ section.settings.lead }}</p>{%- endif -%}
+    </div>
+    <a class="btn to-shop" href="{{ section.settings.shop_link | default: routes.all_products_collection_url }}">{{ section.settings.shop_text }} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </section>
+
+  {%- paginate collection.products by 48 -%}
+    {%- assign types = collection.products | map: 'type' | uniq | compact -%}
+    {%- if types.size > 1 -%}
+      <div class="pf-cats" role="group" aria-label="{{ 'collection.categories' | t }}">
+        <button type="button" data-type="" aria-pressed="true">{{ 'collection.all' | t }}</button>
+        {%- for type in types -%}{%- if type != blank -%}<button type="button" data-type="{{ type | escape }}" aria-pressed="false">{{ type }}</button>{%- endif -%}{%- endfor -%}
+      </div>
+    {%- endif -%}
+    <div class="archive" data-archive>
+      {%- for product in collection.products -%}
+        <div class="cell" data-type="{{ product.type | escape }}">{% render 'product-card', product: product, sizes: '(min-width: 1100px) 16vw, (min-width: 640px) 25vw, 50vw' %}</div>
+      {%- else -%}
+        <p class="empty-note">{{ 'collection.empty' | t }}</p>
+      {%- endfor -%}
+    </div>
+    <div class="more" data-more hidden><button class="btn btn--ghost" type="button">{{ 'collection.show_more' | t }}</button></div>
+    {%- if paginate.next -%}
+      <p class="next"><a class="link" href="{{ paginate.next.url }}">{{ 'collection.older' | t }}</a></p>
+    {%- endif -%}
+  {%- endpaginate -%}
+</div>
+
+<script>
+  (() => {
+    const box = document.querySelector('[data-archive]');
+    if (!box) return;
+    const cells = [...box.querySelectorAll('.cell')];
+    const more = document.querySelector('[data-more]');
+    const STEP = 18;
+    let type = '', shown = STEP;
+    const draw = () => {
+      const list = cells.filter(c => !type || c.dataset.type === type);
+      cells.forEach(c => { c.hidden = true; });
+      list.slice(0, shown).forEach(c => { c.hidden = false; });
+      more.hidden = list.length <= shown;
+    };
+    document.querySelectorAll('.pf-cats [data-type]').forEach(b => b.addEventListener('click', () => {
+      type = b.dataset.type; shown = STEP;
+      document.querySelectorAll('.pf-cats [data-type]').forEach(c => c.setAttribute('aria-pressed', c === b));
+      draw();
+    }));
+    more.querySelector('button').addEventListener('click', () => { shown += STEP; draw(); });
+    draw();
+  })();
+</script>
+
+{% stylesheet %}
+  .pf-top{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;padding-block:18px 28px;border-bottom:1px solid var(--line);margin-bottom:24px}
+  .pf-top h1{font:400 clamp(32px,3.6vw,48px)/1 var(--head);letter-spacing:-.02em;margin:14px 0 10px}
+  .pf-top .lead{max-width:52ch;margin:0;color:var(--ink-2);font-size:15px}
+  .pf-top .lead p{margin:0}
+  .to-shop{min-height:56px;padding:0 32px;font-size:14px;white-space:nowrap}
+  .to-shop svg{width:18px;height:18px;transition:transform .25s}
+  .to-shop:hover svg{transform:translateX(4px)}
+  @media(max-width:639px){.to-shop{width:100%}}
+  .pf-cats{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;margin-bottom:20px}
+  .pf-cats button{flex:none;border:0;background:none;padding:4px 0;font:500 14px var(--sans);cursor:pointer;color:var(--ink-3);border-bottom:1px solid transparent}
+  .pf-cats button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+  .archive{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 14px}
+  @media(min-width:640px){.archive{grid-template-columns:repeat(4,1fr)}}
+  @media(min-width:1100px){.archive{grid-template-columns:repeat(6,1fr);gap:28px 16px}}
+  .archive .cell[hidden]{display:none}
+  .archive .card.is-sold .media img{filter:none}
+  .archive .card.is-sold .flag{background:var(--paper);color:var(--ink-2);font-size:10px}
+  .archive .card .meta{font-size:13px}
+  .archive .card .price{display:none}
+  .pf .more{display:flex;justify-content:center;margin-top:32px}
+  .pf .more[hidden]{display:none}
+  .pf .next{text-align:center;margin:24px auto 0}
+  .pf{padding-bottom:clamp(56px,7vw,96px)}
+  .empty-note{grid-column:1/-1;color:var(--ink-2)}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Previous Finds",
+  "settings": [
+    { "type": "text", "id": "lead", "label": "Text", "default": "Plagg som redan har sålts, så att du ser vad som brukar finnas hos oss." },
+    { "type": "text", "id": "shop_text", "label": "Knapp", "default": "Till shopen" },
+    { "type": "url", "id": "shop_link", "label": "Knappens länk" }
+  ]
+}
+{% endschema %}

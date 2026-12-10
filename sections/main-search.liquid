@@ -1,35 +1,137 @@
-<section class="search page-width">
-  <h1 class="search__heading">{{ 'search.title' | t }}</h1>
-  <form action="{{ routes.search_url }}" method="get" role="search" class="search__form">
-    <div class="field">
-      <label for="search-q">{{ 'search.label' | t }}</label>
-      <input id="search-q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}">
-    </div>
+{%- liquid
+  assign terms = search.terms
+  assign suggestions = section.settings.suggestions | split: ','
+-%}
+<section class="stop" aria-labelledby="sh-{{ section.id }}"><div class="wrap">
+  <nav class="crumbs" aria-label="{{ 'general.breadcrumbs' | t }}"><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a> / {{ 'search.title' | t }}</nav>
+  <h1 id="sh-{{ section.id }}">{{ section.settings.heading }}</h1>
+  <form class="sbox{% if terms != blank %} has{% endif %}" action="{{ routes.search_url }}" method="get" role="search" data-sbox>
+    <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+    <label class="vh" for="q-{{ section.id }}">{{ 'search.label' | t }}</label>
+    <input id="q-{{ section.id }}" type="search" name="q" value="{{ terms | escape }}" placeholder="{{ 'search.placeholder' | t }}" autocomplete="off"{% if terms == blank %} autofocus{% endif %}>
     <input type="hidden" name="type" value="product">
-    <button type="submit" class="button">{{ 'search.submit' | t }}</button>
+    <input type="hidden" name="options[prefix]" value="last">
+    <button class="clear" type="button" aria-label="{{ 'search.clear' | t }}"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
   </form>
+  {%- if section.settings.suggestions != blank -%}
+    <div class="sugg"><span>{{ 'search.common' | t }}</span>
+      {%- for s in suggestions -%}{%- assign w = s | strip -%}{%- if w != blank -%}<a href="{{ routes.search_url }}?q={{ w | url_encode }}&type=product&options%5Bprefix%5D=last" data-q="{{ w | escape }}">{{ w }}</a>{%- endif -%}{%- endfor -%}
+    </div>
+  {%- endif -%}
+</div></section>
 
+<div class="wrap res" data-results>
   {%- if search.performed -%}
-    {%- paginate search.results by 48 -%}
+    {%- paginate search.results by 24 -%}
+      <div class="bar"><p class="n" aria-live="polite">{{ 'search.results' | t: count: search.results_count, terms: terms }}</p><a class="link" href="{{ routes.all_products_collection_url }}">{{ 'search.whole_shop' | t }}</a></div>
       {%- if search.results_count > 0 -%}
-        <p class="muted">{{ 'search.results' | t: count: search.results_count }}</p>
-        {% render 'product-grid', products: search.results %}
-      {%- else -%}
-        <p>{{ 'search.no_results' | t }}</p>
+        <div class="grid">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}{% render 'product-card', product: item, eager: forloop.first %}{%- endif -%}
+          {%- endfor -%}
+        </div>
+        {%- if paginate.pages > 1 -%}
+          <nav class="pager" aria-label="{{ 'general.pagination' | t }}">
+            {%- if paginate.previous -%}<a class="btn btn--ghost" href="{{ paginate.previous.url }}">{{ 'general.previous' | t }}</a>{%- endif -%}
+            <span>{{ 'general.page_of' | t: current: paginate.current_page, total: paginate.pages }}</span>
+            {%- if paginate.next -%}<a class="btn btn--ghost" href="{{ paginate.next.url }}">{{ 'general.next' | t }}</a>{%- endif -%}
+          </nav>
+        {%- endif -%}
       {%- endif -%}
     {%- endpaginate -%}
   {%- endif -%}
-</section>
+  {%- if search.performed == false or search.results_count == 0 -%}
+    {%- if search.performed -%}
+      <div class="none">
+        <div><h2>{{ 'search.none' | t }}</h2><p>{{ 'search.none_text' | t }}</p>
+          <ul><li>{{ 'search.tip_broad_html' | t }}</li><li>{{ 'search.tip_size_html' | t }}</li></ul>
+          <a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'product.to_shop' | t }}</a></div>
+        {%- if section.settings.collection != blank -%}
+          <div><p class="eyebrow">{{ 'search.new_in_shop' | t }}</p><div class="mini">
+            {%- assign shown = 0 -%}
+            {%- for product in section.settings.collection.products limit: 20 -%}
+              {%- if product.available -%}{% render 'product-card', product: product, sizes: '15vw' %}{%- assign shown = shown | plus: 1 -%}{%- if shown == 3 -%}{%- break -%}{%- endif -%}{%- endif -%}
+            {%- endfor -%}
+          </div></div>
+        {%- endif -%}
+      </div>
+    {%- elsif section.settings.collection != blank -%}
+      <div class="bar"><p class="n">{{ 'search.new_in_shop' | t }}</p><a class="link" href="{{ routes.all_products_collection_url }}">{{ 'search.whole_shop' | t }}</a></div>
+      <div class="grid">
+        {%- assign shown = 0 -%}
+        {%- for product in section.settings.collection.products limit: 30 -%}
+          {%- if product.available -%}{% render 'product-card', product: product %}{%- assign shown = shown | plus: 1 -%}{%- if shown == 8 -%}{%- break -%}{%- endif -%}{%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+</div>
+
+<script>
+  (() => {
+    const root = document.getElementById('shopify-section-{{ section.id }}');
+    const form = root?.querySelector('[data-sbox]');
+    if (!form) return;
+    const q = form.querySelector('[name=q]');
+    let t, ctl;
+    const run = async () => {
+      const params = new URLSearchParams(new FormData(form));
+      const url = `${form.action}?${params}`;
+      form.classList.toggle('has', !!q.value.trim());
+      history.replaceState(null, '', q.value.trim() ? url : form.action);
+      ctl?.abort(); ctl = new AbortController();
+      try {
+        const html = await fetch(`${url}&section_id={{ section.id }}`, { signal: ctl.signal }).then(r => r.text());
+        const next = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-results]');
+        if (next) root.querySelector('[data-results]').innerHTML = next.innerHTML;
+      } catch {}
+    };
+    q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(run, 300); });
+    form.querySelector('.clear').addEventListener('click', () => { q.value = ''; run(); q.focus(); });
+    root.querySelectorAll('[data-q]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); q.value = a.dataset.q; run(); }));
+  })();
+</script>
 
 {% stylesheet %}
-  .search { display: flex; flex-direction: column; gap: 24px; padding-top: 16px; }
-  .search__heading { font-size: clamp(36px, 8vw, 56px); }
-  .search__form { display: flex; flex-direction: column; gap: 12px; max-width: 520px; }
+  .stop{background:var(--indigo);color:var(--paper)}
+  .stop .wrap{padding-block:18px clamp(32px,4vw,52px)}
+  .stop .crumbs,.stop .crumbs a{color:#C9CCD6}
+  .stop h1{font:330 clamp(40px,5vw,72px)/.95 var(--head);letter-spacing:-.03em;margin:18px 0 22px}
+  .stop h1 em{font-style:italic;color:var(--thread)}
+  .sbox{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--paper);max-width:760px;padding-bottom:6px}
+  .sbox .icon{width:26px;height:26px;flex:none}
+  .sbox input[type=search]{flex:1;min-width:0;background:none;border:0;color:var(--paper);font:350 clamp(24px,3vw,36px)/1.2 var(--head);padding:6px 0;outline:none}
+  .sbox input::placeholder{color:#7F869A}
+  .sbox input::-webkit-search-cancel-button{display:none}
+  .sbox .clear{border:0;background:none;color:var(--paper);cursor:pointer;padding:6px;display:none}
+  .sbox.has .clear{display:block}
+  .sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+  .sugg span{font-size:13px;color:#C9CCD6;margin-right:4px}
+  .sugg a{border:1px solid #4A5578;color:var(--paper);font:500 14px var(--sans);padding:7px 14px;text-decoration:none;transition:background .2s,border-color .2s}
+  .sugg a:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  .res{padding-block:clamp(28px,4vw,44px) clamp(64px,8vw,104px)}
+  .res .bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:22px;min-height:24px}
+  .res .n{font-size:15px;color:var(--ink-2);margin:0}
+  .res .n b{color:var(--ink)}
+  .res .grid .card{animation:card-in .45s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes card-in{from{opacity:0;transform:translateY(10px)}}
+  .res .pager{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:40px;font-size:14px}
+  .none{display:grid;gap:28px;align-items:center;background:var(--surface);padding:clamp(24px,4vw,44px)}
+  @media(min-width:900px){.none{grid-template-columns:1fr 1fr}}
+  .none h2{font:350 clamp(28px,3vw,40px)/1.05 var(--head);margin:0 0 10px}
+  .none ul{margin:10px 0 22px;padding-left:18px;color:var(--ink-2)}
+  .none .eyebrow{margin-top:0}
+  .none .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media(prefers-reduced-motion:reduce){.res .grid .card{animation:none}}
 {% endstylesheet %}
 
 {% schema %}
 {
   "name": "Sök",
-  "settings": []
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Rubrik", "default": "Vad letar du <em>efter?</em>" },
+    { "type": "text", "id": "suggestions", "label": "Vanliga sökningar", "info": "Separera med komma.", "default": "Jeans, Tröja, W32, Selvedge, Svarta jeans" },
+    { "type": "collection", "id": "collection", "label": "Kollektion för nya plagg" }
+  ]
 }
 {% endschema %}

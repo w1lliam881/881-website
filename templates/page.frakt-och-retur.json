@@ -1,0 +1,102 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-help",
+      "blocks": {
+        "b1": {
+          "type": "fact",
+          "settings": {
+            "eyebrow": "Frakt",
+            "title": "Fri frakt",
+            "text": "när du köper två plagg eller fler."
+          }
+        },
+        "b2": {
+          "type": "fact",
+          "settings": {
+            "eyebrow": "Retur",
+            "title": "14 dagar",
+            "text": "ångerrätt från att du har fått plagget."
+          }
+        },
+        "b3": {
+          "type": "fact",
+          "settings": {
+            "eyebrow": "Repair",
+            "title": "Fri lagning",
+            "text": "av plagg köpta hos oss."
+          }
+        },
+        "b4": {
+          "type": "content",
+          "settings": {
+            "heading": "Frakt",
+            "text": "<p>Frakten är fri när du köper två plagg eller fler. För ett plagg räknas frakten fram i kassan.</p>"
+          }
+        },
+        "b5": {
+          "type": "content",
+          "settings": {
+            "heading": "Retur",
+            "text": "<p>Du har 14 dagars ångerrätt från att du har fått plagget. Du betalar returfrakten.</p>"
+          }
+        },
+        "b6": {
+          "type": "step",
+          "settings": {
+            "title": "Meddela oss",
+            "text": ""
+          }
+        },
+        "b7": {
+          "type": "step",
+          "settings": {
+            "title": "Skicka tillbaka plagget",
+            "text": ""
+          }
+        },
+        "b8": {
+          "type": "step",
+          "settings": {
+            "title": "Pengarna tillbaka",
+            "text": ""
+          }
+        },
+        "b9": {
+          "type": "content",
+          "settings": {
+            "heading": "Fri lagning",
+            "text": "<p>Plagg köpta hos oss lagar vi gratis. <a href=\"/pages/repair\">Så funkar repair</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9"
+      ],
+      "settings": {
+        "menu": "hjalp",
+        "heading": "Frakt och <em>retur</em>",
+        "lead": "Så skickas plaggen, och så lämnar du tillbaka om något inte blev rätt.",
+        "image_fit": "cutout"
+      }
+    },
+    "cta": {
+      "type": "help-cta",
+      "settings": {
+        "button_url": "/pages/kontakt"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "cta"
+  ]
+}

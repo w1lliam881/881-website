@@ -1,0 +1,56 @@
+<section class="news" id="nyhetsbrev" aria-labelledby="news-{{ section.id }}">
+  <figure class="wipe" data-reveal>{% render 'image', image: section.settings.image, sizes: '(min-width: 900px) 50vw, 100vw' %}</figure>
+  <div class="body">
+    <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    <h2 class="h1" id="news-{{ section.id }}">{{ section.settings.heading }}</h2>
+    {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
+    {%- form 'customer', class: 'news-form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      {%- if form.posted_successfully? -%}
+        <p class="form-msg" role="status">{{ 'newsletter.success' | t }}</p>
+      {%- else -%}
+        {%- if form.errors -%}<p class="form-msg form-msg--err" role="alert">{{ 'newsletter.error' | t }}</p>{%- endif -%}
+        <div class="row">
+          <label class="vh" for="news-email-{{ section.id }}">{{ 'newsletter.email' | t }}</label>
+          <input id="news-email-{{ section.id }}" type="email" name="contact[email]" placeholder="{{ 'newsletter.placeholder' | t }}" autocomplete="email" required>
+          <button type="submit">{{ 'newsletter.submit' | t }} <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .news{margin-top:clamp(64px,8vw,112px);background:var(--sky);display:grid}
+  .news figure{position:relative;aspect-ratio:16/11}
+  .news figure img,.news figure .placeholder{position:absolute;inset:0}
+  .news .body{padding:clamp(48px,6vw,96px) var(--pad);display:flex;flex-direction:column;justify-content:center}
+  .news .eyebrow{color:#3B465A}
+  .news h2{margin:12px 0 12px}
+  .news p{color:#3B465A}
+  .news .row{display:flex;border-bottom:1.5px solid var(--ink);max-width:480px;margin-top:18px}
+  .news input{flex:1;border:0;background:none;font:400 16px var(--sans);padding:14px 0;color:var(--ink)}
+  .news input::placeholder{color:#4F5B70}
+  .news input:focus{outline:none}
+  .news button{border:0;background:none;display:inline-flex;gap:8px;align-items:center;font:600 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:0 0 0 12px}
+  .news button svg{transition:transform .2s}
+  .news button:hover svg{transform:translateX(4px)}
+  @media(min-width:900px){
+    .news{grid-template-columns:1fr 1fr}
+    .news figure{aspect-ratio:auto;min-height:460px}
+    .news .body{padding-right:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Nyhetsbrev",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Bild" },
+    { "type": "text", "id": "eyebrow", "label": "Liten text", "default": "Nyhetsbrev" },
+    { "type": "text", "id": "heading", "label": "Rubrik", "default": "Få veta först." },
+    { "type": "text", "id": "text", "label": "Text", "default": "Få ett mejl när det kommer nya plagg." }
+  ],
+  "presets": [{ "name": "Nyhetsbrev" }]
+}
+{% endschema %}

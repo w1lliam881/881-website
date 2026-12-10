@@ -1,0 +1,333 @@
+{%- liquid
+  assign rows = section.blocks | where: 'type', 'price'
+  assign zones = section.blocks | where: 'type', 'zone'
+  assign steps = section.blocks | where: 'type', 'step'
+-%}
+<section class="rp-top" aria-labelledby="rep-h-{{ section.id }}">
+  <div class="txt">
+    <nav class="crumbs" aria-label="{{ 'general.breadcrumbs' | t }}"><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a> / {{ page.title | default: section.settings.heading_1 }}</nav>
+    {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h1 id="rep-h-{{ section.id }}"><span>{{ section.settings.heading_1 }}</span>{% if section.settings.heading_2 != blank %}<span>{{ section.settings.heading_2 }}</span>{% endif %}</h1>
+    {%- if section.settings.lead != blank -%}<p class="lead">{{ section.settings.lead }}</p>{%- endif -%}
+    {%- if section.settings.badge != blank -%}<span class="free"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{{ section.settings.badge }}</span>{%- endif -%}
+    <div class="acts"><a class="btn btn--light" href="#forfragan">{{ 'repair.send_request' | t }}</a>{% if steps.size > 0 %}<a class="btn btn--ghost" href="#sa-gar-det-till">{{ 'repair.how' | t }}</a>{% endif %}</div>
+  </div>
+  <div class="pics" aria-hidden="true">
+    <figure class="a">{% render 'image', image: section.settings.image_1, sizes: '(min-width: 900px) 50vw, 80vw', eager: true %}</figure>
+    <figure class="b">{% render 'image', image: section.settings.image_2, sizes: '(min-width: 900px) 18vw, 42vw' %}</figure>
+    <figure class="c">{% render 'image', image: section.settings.image_3, sizes: '14vw' %}</figure>
+  </div>
+</section>
+
+<section class="wrap rp-offers" aria-label="{{ 'repair.price' | t }}">
+  <div class="offer f" data-reveal>
+    <h2>{{ section.settings.free_title }}</h2>
+    <p class="big">{{ section.settings.free_big }}</p>
+    {%- if section.settings.free_text != blank -%}<div class="rte">{{ section.settings.free_text }}</div>{%- endif -%}
+  </div>
+  <div class="offer p" data-reveal>
+    <h2>{{ section.settings.paid_title }}</h2>
+    <p class="big">{{ section.settings.paid_big }}</p>
+    {%- if rows.size > 0 -%}
+      <table class="prices">
+        {%- for block in rows -%}
+          <tr {{ block.shopify_attributes }}><td>{{ block.settings.label }}</td><td>{{ block.settings.price }}</td></tr>
+        {%- endfor -%}
+      </table>
+    {%- endif -%}
+    {%- if section.settings.paid_note != blank -%}<p class="small">{{ section.settings.paid_note }}</p>{%- endif -%}
+  </div>
+</section>
+
+{%- if zones.size > 0 -%}
+  <section class="rp-what" aria-labelledby="what-h-{{ section.id }}"><div class="wrap">
+    <p class="eyebrow">{{ 'repair.what' | t }}</p>
+    <h2 class="h1" id="what-h-{{ section.id }}">{{ section.settings.zones_heading }}</h2>
+    <div class="cols">
+      <svg viewBox="0 0 200 300" aria-hidden="true" data-jean>
+        <path class="jean" d="M40 20h120l12 270h-60L100 110 88 290H28z"/><path class="jean" d="M40 40h120M60 40c0 20 10 30 30 30M140 40c0 20-10 30-30 30"/>
+        {%- for block in zones -%}
+          {%- liquid
+            case block.settings.spot
+              when 'knee'
+                assign cx = 66
+                assign cy = 190
+              when 'crotch'
+                assign cx = 100
+                assign cy = 118
+              when 'pocket'
+                assign cx = 146
+                assign cy = 62
+              when 'waist'
+                assign cx = 100
+                assign cy = 28
+              else
+                assign cx = 150
+                assign cy = 282
+            endcase
+          -%}
+          <g data-z="{{ forloop.index }}"><circle class="ring" cx="{{ cx }}" cy="{{ cy }}" r="13"/><circle cx="{{ cx }}" cy="{{ cy }}" r="13"/><text x="{{ cx }}" y="{{ cy }}">{{ forloop.index }}</text></g>
+        {%- endfor -%}
+      </svg>
+      <ol class="zones">
+        {%- for block in zones -%}
+          <li data-z="{{ forloop.index }}" tabindex="0" {{ block.shopify_attributes }}><span class="dot">{{ forloop.index }}</span><div><b>{{ block.settings.title }}</b><span>{{ block.settings.text }}</span></div></li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </div></section>
+{%- endif -%}
+
+{%- if section.settings.band_1 != blank or section.settings.band_2 != blank or section.settings.band_3 != blank -%}
+  <div class="rp-band wrap" aria-hidden="true">
+    {%- if section.settings.band_1 != blank -%}<figure class="zoom wipe" data-reveal>{% render 'image', image: section.settings.band_1, sizes: '(min-width: 900px) 42vw, 100vw' %}</figure>{%- endif -%}
+    {%- if section.settings.band_2 != blank -%}<figure class="zoom wipe" data-reveal>{% render 'image', image: section.settings.band_2, sizes: '(min-width: 900px) 28vw, 50vw' %}</figure>{%- endif -%}
+    {%- if section.settings.band_3 != blank -%}<figure class="zoom wipe" data-reveal>{% render 'image', image: section.settings.band_3, sizes: '(min-width: 900px) 28vw, 50vw' %}</figure>{%- endif -%}
+  </div>
+{%- endif -%}
+
+{%- if steps.size > 0 -%}
+  <section class="rp-steps wrap" id="sa-gar-det-till" aria-labelledby="steps-h-{{ section.id }}" data-steps>
+    <div class="sec-head"><div><p class="eyebrow">{{ 'repair.how' | t }}</p><h2 class="h1" id="steps-h-{{ section.id }}">{{ section.settings.steps_heading }}</h2></div></div>
+    <ol style="--n:{{ steps.size }}">
+      {%- for block in steps -%}
+        <li style="--i:{{ forloop.index0 }}" {{ block.shopify_attributes }}><span class="n">{{ forloop.index }}</span><h3>{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></li>
+      {%- endfor -%}
+    </ol>
+  </section>
+{%- endif -%}
+
+<section class="rp-ask" id="forfragan" aria-labelledby="ask-h-{{ section.id }}"><div class="wrap cols">
+  <div>
+    <p class="eyebrow">{{ 'repair.request' | t }}</p>
+    <h2 class="h1" id="ask-h-{{ section.id }}">{{ 'repair.send_request_title' | t }}</h2>
+    {%- if section.settings.ask_text != blank -%}<div class="lead rte">{{ section.settings.ask_text }}</div>{%- endif -%}
+  </div>
+  {%- form 'contact', class: 'rp-form', data-repair: '' -%}
+    {%- if form.posted_successfully? -%}
+      <p class="form-msg" role="status" tabindex="-1" autofocus>{{ 'repair.sent' | t }}</p>
+    {%- elsif form.errors -%}
+      <div class="form-msg form-msg--err" role="alert">{{ form.errors | default_errors }}</div>
+    {%- endif -%}
+    <input type="hidden" name="contact[Typ]" value="Repair">
+    <div class="two">
+      <div class="field"><label for="rn-{{ section.id }}">{{ 'forms.name' | t }}</label><input id="rn-{{ section.id }}" name="contact[name]" autocomplete="name" required></div>
+      <div class="field"><label for="re-{{ section.id }}">{{ 'forms.email' | t }}</label><input id="re-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" required></div>
+    </div>
+    <fieldset><legend>{{ 'repair.bought_here' | t }}</legend>
+      <div class="seg"><label><input type="radio" name="contact[{{ 'repair.bought_here' | t }}]" value="{{ 'general.yes' | t }}" data-kopt="ja"><span>{{ 'general.yes' | t }}</span></label><label><input type="radio" name="contact[{{ 'repair.bought_here' | t }}]" value="{{ 'general.no' | t }}" data-kopt="nej" checked><span>{{ 'general.no' | t }}</span></label></div></fieldset>
+    <div class="field" data-ordrow hidden><label for="ro-{{ section.id }}">{{ 'repair.order_number' | t }}</label><input id="ro-{{ section.id }}" name="contact[{{ 'repair.order_number' | t }}]" placeholder="#1001"></div>
+    {%- if zones.size > 0 -%}
+      <div class="field"><label for="rw-{{ section.id }}">{{ 'repair.what_label' | t }}</label>
+        <select id="rw-{{ section.id }}" name="contact[{{ 'repair.what_label' | t }}]" data-what>
+          {%- for block in zones -%}<option value="{{ block.settings.title | escape }}" data-z="{{ forloop.index }}">{{ block.settings.title }}</option>{%- endfor -%}
+          <option value="{{ 'repair.other' | t }}">{{ 'repair.other' | t }}</option>
+        </select></div>
+    {%- endif -%}
+    <div class="field"><label for="rd-{{ section.id }}">{{ 'repair.describe' | t }}</label><textarea id="rd-{{ section.id }}" name="contact[body]" placeholder="{{ 'repair.describe_placeholder' | t }}" required></textarea></div>
+    <p class="est paid" data-est aria-live="polite"></p>
+    <button class="btn btn--full" type="submit">{{ 'repair.submit' | t }}</button>
+  {%- endform -%}
+</div></section>
+
+<script>
+  (() => {
+    const root = document.getElementById('shopify-section-{{ section.id }}');
+    if (!root) return;
+    const $ = s => root.querySelector(s), $$ = s => [...root.querySelectorAll(s)];
+    const zone = z => $$('[data-z]').forEach(e => e.matches('g,li') && e.classList.toggle('on', e.dataset.z === z));
+    $$('.zones li').forEach(li => { li.addEventListener('mouseenter', () => zone(li.dataset.z)); li.addEventListener('focus', () => zone(li.dataset.z)); });
+    $$('[data-jean] g').forEach(g => { g.style.cursor = 'pointer'; g.addEventListener('mouseenter', () => zone(g.dataset.z)); g.addEventListener('click', () => { zone(g.dataset.z); $(`.zones li[data-z="${g.dataset.z}"]`)?.focus(); }); });
+    zone('1');
+    const est = $('[data-est]'), ord = $('[data-ordrow]');
+    const L = { free: {{ 'repair.est_free' | t | json }}, paid: {{ 'repair.est_paid' | t | json }} };
+    const paint = () => {
+      const ja = $('[data-kopt]:checked')?.dataset.kopt === 'ja';
+      ord.hidden = !ja;
+      est.className = 'est ' + (ja ? 'free-on' : 'paid');
+      est.innerHTML = ja ? '<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>' : '';
+      est.append(ja ? L.free : L.paid);
+    };
+    $$('[data-kopt]').forEach(r => r.addEventListener('change', paint));
+    paint();
+    $('[data-what]')?.addEventListener('change', e => { const z = e.target.selectedOptions[0].dataset.z; if (z) zone(z); });
+    const st = $('[data-steps]');
+    if (st) {
+      if (window.theme?.calm || !('IntersectionObserver' in window)) st.classList.add('seen');
+      else { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { st.classList.add('seen'); io.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' }); io.observe(st.querySelector('ol')); }
+    }
+  })();
+</script>
+
+{% stylesheet %}
+  .rp-top{background:var(--cognac);color:#F7EDE3;display:grid;overflow:hidden}
+  .rp-top .crumbs{color:#F0DCCB}
+  .rp-top .txt{padding:28px var(--pad) 48px;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;align-items:flex-start}
+  .rp-top .eyebrow{color:#F2C58A}
+  .rp-top h1{font:330 clamp(60px,9vw,150px)/.86 var(--head);letter-spacing:-.035em;margin:0}
+  .rp-top h1 span{display:block;animation:rp-rise 1s cubic-bezier(.2,.7,.2,1) both}
+  .rp-top h1 span+span{font-style:italic;animation-delay:.12s}
+  @keyframes rp-rise{from{transform:translateY(40%);opacity:0}}
+  .rp-top .lead{color:#F0DCCB;max-width:40ch;margin:0}
+  .rp-top .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+  .rp-top .btn--ghost{color:#F7EDE3;border-color:rgba(247,237,227,.6)}
+  .rp-top .btn--ghost:hover{background:#F7EDE3;color:var(--ink)}
+  .rp-top .free{display:inline-flex;gap:8px;align-items:center;background:var(--thread);color:var(--ink);font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:9px 12px}
+  .rp-top .free .icon{width:15px;height:15px;stroke-width:2}
+  .rp-top .pics{position:relative;height:360px;order:-1}
+  .rp-top .pics figure{position:absolute;overflow:hidden;margin:0;animation:rp-pic 1.2s cubic-bezier(.2,.7,.2,1) both}
+  .rp-top .pics .a{inset:0 0 0 22%}
+  .rp-top .pics .b{left:var(--pad);bottom:-1px;width:42%;aspect-ratio:1/1;outline:8px solid var(--cognac);animation-delay:.2s}
+  .rp-top .pics .c{display:none}
+  @keyframes rp-pic{from{opacity:0;transform:translateY(26px)}}
+  @media(min-width:900px){
+    .rp-top{grid-template-columns:6fr 6fr;min-height:min(78svh,720px)}
+    .rp-top .txt{padding:56px 48px 72px max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
+    .rp-top .pics{order:0;height:auto}
+    .rp-top .pics .a{inset:0}
+    .rp-top .pics .b{left:-60px;bottom:56px;width:36%}
+    .rp-top .pics .c{display:block;right:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));top:48px;width:26%;aspect-ratio:1/1;outline:8px solid var(--cognac);animation-delay:.35s}
+  }
+  .rp-offers{display:grid;gap:16px;padding-block:clamp(64px,8vw,104px) 0}
+  @media(min-width:900px){.rp-offers{grid-template-columns:1fr 1.2fr;gap:20px}}
+  .rp-offers .offer{padding:clamp(28px,3.4vw,48px);display:flex;flex-direction:column;gap:14px}
+  .rp-offers h2{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:0}
+  .rp-offers .big{font:330 clamp(48px,5.6vw,84px)/.9 var(--head);letter-spacing:-.03em;margin:0}
+  .rp-offers .f{background:var(--denim);color:#F5EFE4}
+  .rp-offers .f h2{color:var(--thread)}
+  .rp-offers .f .rte{margin-top:auto}
+  .rp-offers .p{background:var(--paper);border:1px solid var(--line)}
+  .rp-offers .p .big{font-size:clamp(40px,4.4vw,64px)}
+  .rp-offers .small{margin:0}
+  .prices{width:100%;border-collapse:collapse;font-size:15px}
+  .prices td{padding:11px 0;border-bottom:1px solid var(--line)}
+  .prices td+td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .prices tr{transition:background .2s}
+  @media(hover:hover){.prices tr:hover{background:color-mix(in srgb,var(--thread) 14%,transparent)}}
+  .rp-what{margin-top:clamp(64px,8vw,104px);background:var(--indigo);color:#F5EFE4;padding-block:clamp(64px,8vw,104px)}
+  .rp-what .eyebrow{color:var(--thread)}
+  .rp-what h2{margin:12px 0 36px}
+  .rp-what .cols{display:grid;gap:40px;align-items:center}
+  @media(min-width:900px){.rp-what .cols{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(48px,7vw,112px)}}
+  .rp-what svg{width:100%;max-width:min(300px,56vw);height:auto;margin-inline:auto;display:block;overflow:visible}
+  .rp-what .jean{fill:none;stroke:#F5EFE4;stroke-width:1.6;stroke-linejoin:round}
+  .rp-what g circle{fill:var(--indigo);stroke:var(--thread);stroke-width:1.6;transition:fill .25s}
+  .rp-what g text{font:600 12px var(--sans);fill:var(--thread);text-anchor:middle;dominant-baseline:central;transition:fill .25s;pointer-events:none}
+  .rp-what g .ring{fill:none;stroke:var(--thread);stroke-width:1;opacity:0;transform-box:fill-box;transform-origin:center}
+  .rp-what g.on circle:not(.ring){fill:var(--thread)}
+  .rp-what g.on text{fill:var(--indigo)}
+  .rp-what g.on .ring{animation:rp-ring 1.4s ease-out infinite}
+  @keyframes rp-ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.2)}}
+  .zones{list-style:none;margin:0;padding:0;border-top:1px solid rgba(245,239,228,.18)}
+  .zones li{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:18px 8px;border-bottom:1px solid rgba(245,239,228,.18);cursor:default;transition:background .25s,padding .25s}
+  .zones li.on{background:rgba(245,239,228,.06);padding-left:16px}
+  .zones .dot{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--thread);color:var(--thread);display:grid;place-items:center;font:600 12px var(--sans);transition:background .25s,color .25s}
+  .zones li.on .dot{background:var(--thread);color:var(--indigo)}
+  .zones b{display:block;font:350 22px/1.2 var(--head);margin-bottom:4px}
+  .zones span{color:#C9D2E1;font-size:14px}
+  .rp-band{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding-block:8px 0}
+  .rp-band figure{position:relative;aspect-ratio:1/1;margin:0}
+  .rp-band figure:first-child{grid-column:1/-1;aspect-ratio:16/9}
+  @media(min-width:900px){.rp-band{grid-template-columns:1.5fr 1fr 1fr}.rp-band figure:first-child{grid-column:auto;aspect-ratio:auto}}
+  .rp-steps{padding-block:clamp(64px,8vw,104px) 0}
+  .rp-steps .sec-head{margin-bottom:40px}
+  .rp-steps h2{margin-top:10px}
+  .rp-steps ol{list-style:none;margin:0;padding:0;display:grid;gap:28px;position:relative}
+  @media(min-width:900px){.rp-steps ol{grid-template-columns:repeat(var(--n,4),1fr)}}
+  .rp-steps li{position:relative;padding-top:64px}
+  .rp-steps .n{position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink);display:grid;place-items:center;font:350 20px var(--head);z-index:1;transition:background .4s,color .4s;transition-delay:calc(var(--i)*.25s + .3s)}
+  .rp-steps.seen .n{background:var(--ink);color:var(--paper)}
+  @media(min-width:900px){
+    .rp-steps ol::before,.rp-steps ol::after{content:"";position:absolute;left:22px;right:12%;top:22px;height:1.5px;background:var(--line)}
+    .rp-steps ol::after{background:var(--thread);transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.6,0,.2,1) .2s}
+    .rp-steps.seen ol::after{transform:none}
+  }
+  .rp-steps h3{font:350 24px/1.15 var(--head);margin:0 0 8px}
+  .rp-steps p{color:var(--ink-2);margin:0;font-size:15px}
+  .rp-ask{margin-top:clamp(64px,8vw,104px);background:var(--sky);padding-block:clamp(56px,7vw,96px);scroll-margin-top:70px}
+  .rp-ask .cols{display:grid;gap:36px}
+  @media(min-width:900px){.rp-ask .cols{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(48px,6vw,96px)}}
+  .rp-ask h2{margin:12px 0 14px}
+  .rp-ask .eyebrow,.rp-ask .lead{color:#3B465A}
+  .rp-form{background:var(--paper);padding:clamp(22px,3vw,40px);display:grid;gap:18px}
+  .rp-form .two{display:grid;gap:18px}
+  @media(min-width:600px){.rp-form .two{grid-template-columns:1fr 1fr}}
+  .rp-form textarea{min-height:120px;resize:vertical}
+  .rp-form fieldset{border:0;margin:0;padding:0}
+  .rp-form legend{font-size:12px;font-weight:600;letter-spacing:.04em;margin-bottom:8px;padding:0}
+  .seg{display:inline-flex;border:1px solid var(--ink)}
+  .seg label{position:relative;cursor:pointer}
+  .seg input{position:absolute;opacity:0}
+  .seg span{display:block;padding:11px 22px;font-weight:500;font-size:14px;transition:background .2s,color .2s}
+  .seg input:checked+span{background:var(--ink);color:var(--paper)}
+  .seg input:focus-visible+span{outline:2px solid var(--indigo);outline-offset:2px}
+  .rp-form [data-ordrow]{animation:rp-rise .3s ease}
+  .rp-form [hidden]{display:none}
+  .est{display:flex;gap:10px;align-items:center;margin:0;padding:12px 14px;font-size:14px;transition:background .3s}
+  .est.free-on{background:color-mix(in srgb,var(--thread) 30%,var(--paper))}
+  .est.paid{background:var(--bg)}
+  .est .icon{width:16px;height:16px;flex:none}
+  @media(prefers-reduced-motion:reduce){.rp-top h1 span,.rp-top .pics figure,.rp-form [data-ordrow]{animation:none}.rp-steps .n,.rp-steps ol::after{transition:none}}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Repair",
+  "settings": [
+    { "type": "header", "content": "Topp" },
+    { "type": "text", "id": "eyebrow", "label": "Liten rubrik", "default": "881 Repair" },
+    { "type": "text", "id": "heading_1", "label": "Rubrik, rad 1", "default": "Lagas," },
+    { "type": "text", "id": "heading_2", "label": "Rubrik, rad 2", "default": "inte slängs." },
+    { "type": "textarea", "id": "lead", "label": "Ingress", "default": "Bra jeans ska användas länge. Därför lagar vi dem, både plagg du har köpt hos oss och dina egna." },
+    { "type": "text", "id": "badge", "label": "Etikett", "default": "Gratis för plagg köpta hos oss" },
+    { "type": "image_picker", "id": "image_1", "label": "Stor bild" },
+    { "type": "image_picker", "id": "image_2", "label": "Liten bild 1" },
+    { "type": "image_picker", "id": "image_3", "label": "Liten bild 2" },
+    { "type": "header", "content": "Pris" },
+    { "type": "text", "id": "free_title", "label": "Ruta 1, rubrik", "default": "Köpt hos oss" },
+    { "type": "text", "id": "free_big", "label": "Ruta 1, stor text", "default": "Gratis" },
+    { "type": "richtext", "id": "free_text", "label": "Ruta 1, text", "default": "<p>Vi lagar plagg du har köpt hos oss utan kostnad. Ange ditt ordernummer i förfrågan.</p>" },
+    { "type": "text", "id": "paid_title", "label": "Ruta 2, rubrik", "default": "Andra jeans" },
+    { "type": "text", "id": "paid_big", "label": "Ruta 2, stor text", "default": "Mot en kostnad" },
+    { "type": "text", "id": "paid_note", "label": "Ruta 2, notis", "default": "Du får ett fast pris innan vi börjar." },
+    { "type": "header", "content": "Vad vi lagar" },
+    { "type": "text", "id": "zones_heading", "label": "Rubrik", "default": "Där jeans brukar gå sönder." },
+    { "type": "header", "content": "Bildband" },
+    { "type": "image_picker", "id": "band_1", "label": "Bild 1" },
+    { "type": "image_picker", "id": "band_2", "label": "Bild 2" },
+    { "type": "image_picker", "id": "band_3", "label": "Bild 3" },
+    { "type": "header", "content": "Steg och förfrågan" },
+    { "type": "text", "id": "steps_heading", "label": "Rubrik för steg", "default": "Fyra steg." },
+    { "type": "richtext", "id": "ask_text", "label": "Text vid formuläret", "default": "<p>Vi svarar via mejl. Bilder på skadan hjälper oss att ge rätt pris.</p><p>Formuläret kan inte ta emot bilder. Svara med bilderna på mejlet du får från oss.</p>" }
+  ],
+  "blocks": [
+    {
+      "type": "price",
+      "name": "Prisrad",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Lagning", "default": "Lagning" },
+        { "type": "text", "id": "price", "label": "Pris", "info": "Till exempel: från 300 kr. Lämna tomt tills priset är bestämt." }
+      ]
+    },
+    {
+      "type": "zone",
+      "name": "Område",
+      "limit": 5,
+      "settings": [
+        { "type": "select", "id": "spot", "label": "Punkt på ritningen", "options": [ { "value": "knee", "label": "Knä" }, { "value": "crotch", "label": "Gren" }, { "value": "pocket", "label": "Ficka" }, { "value": "waist", "label": "Linning" }, { "value": "hem", "label": "Fåll" } ], "default": "knee" },
+        { "type": "text", "id": "title", "label": "Rubrik", "default": "Knän och lår" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Hål och tunt slitage lagas inifrån med ny väv." }
+      ]
+    },
+    {
+      "type": "step",
+      "name": "Steg",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Rubrik", "default": "Skicka en förfrågan" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Berätta vad som behöver lagas." }
+      ]
+    }
+  ]
+}
+{% endschema %}

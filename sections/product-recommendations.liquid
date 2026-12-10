@@ -1,0 +1,54 @@
+<section class="precs" data-recs data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}&intent=related" aria-labelledby="recs-{{ section.id }}">
+  {%- if recommendations.performed? and recommendations.products_count > 0 -%}
+    <div data-rail-root>
+      <div class="wrap sec-head">
+        <div><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2 class="h1" id="recs-{{ section.id }}" style="margin-top:10px">{{ section.settings.heading }}</h2></div>
+        <div class="rail-ctl"><a class="link" href="{{ routes.all_products_collection_url }}">{{ 'product.to_shop' | t }}</a>
+          <button class="prev" type="button" data-rail="-1" aria-label="{{ 'general.previous' | t }}"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button class="next" type="button" data-rail="1" aria-label="{{ 'general.next' | t }}"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+      </div>
+      <div class="wrap"><div class="prail" data-rail-track>
+        {%- for rec in recommendations.products -%}
+          {%- if rec.available -%}{% render 'product-card', product: rec, sizes: '(min-width: 900px) 25vw, 62vw' %}{%- endif -%}
+        {%- endfor -%}
+      </div></div>
+    </div>
+  {%- endif -%}
+</section>
+
+<script>
+  (() => {
+    const box = document.querySelector('[data-recs]');
+    if (!box || box.children.length) return;
+    fetch(box.dataset.url).then(r => r.text()).then(html => {
+      const el = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-recs]');
+      if (!el || !el.innerHTML.trim()) return;
+      box.innerHTML = el.innerHTML;
+      const root = box.querySelector('[data-rail-root]'), rail = box.querySelector('[data-rail-track]');
+      const paint = () => { const m = rail.scrollWidth - rail.clientWidth; root.querySelector('[data-rail="-1"]').disabled = rail.scrollLeft < 4; root.querySelector('[data-rail="1"]').disabled = rail.scrollLeft > m - 4; };
+      root.querySelectorAll('[data-rail]').forEach(b => b.addEventListener('click', () => rail.scrollBy({ left: Number(b.dataset.rail) * rail.clientWidth * .75, behavior: 'smooth' })));
+      rail.addEventListener('scroll', paint, { passive: true });
+      paint();
+    }).catch(() => {});
+  })();
+</script>
+
+{% stylesheet %}
+  .precs{padding-block:clamp(64px,8vw,104px)}
+  .precs:empty{padding:0}
+  .prail{display:grid;grid-auto-flow:column;grid-auto-columns:62vw;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .prail::-webkit-scrollbar{display:none}
+  .prail>*{scroll-snap-align:start}
+  @media(min-width:900px){.prail{grid-auto-columns:calc((100% - 60px)/4);gap:20px}}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Du kanske också gillar",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Liten text", "default": "Fler plagg" },
+    { "type": "text", "id": "heading", "label": "Rubrik", "default": "Du kanske också gillar" },
+    { "type": "range", "id": "limit", "label": "Antal plagg", "min": 4, "max": 10, "step": 1, "default": 8 }
+  ]
+}
+{% endschema %}

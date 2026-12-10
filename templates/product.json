@@ -1,6 +1,16 @@
 {
   "sections": {
-    "main": { "type": "main-product", "settings": {} }
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "ship": { "type": "info", "settings": { "title": "Frakt och retur", "text": "<p>Fri frakt när du köper två plagg eller fler. 14 dagars ångerrätt.</p>", "link_text": "Frakt och retur" } },
+        "repair": { "type": "info", "settings": { "title": "Fri lagning", "text": "<p>Plagg köpta hos oss lagar vi gratis.</p>", "link_text": "Så funkar repair" } },
+        "measure": { "type": "info", "settings": { "title": "Så mäter vi", "text": "<p>Plagget ligger platt och mäts rakt över.</p>", "link_text": "Läs mer" } }
+      },
+      "block_order": ["ship", "repair", "measure"],
+      "settings": {}
+    },
+    "recs": { "type": "product-recommendations", "settings": {} }
   },
-  "order": ["main"]
+  "order": ["main", "recs"]
 }

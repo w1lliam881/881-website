@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-repair",
+      "blocks": {
+        "r1": { "type": "price", "settings": { "label": "Knä, lagning inifrån", "price": "" } },
+        "r2": { "type": "price", "settings": { "label": "Gren", "price": "" } },
+        "r3": { "type": "price", "settings": { "label": "Ficka", "price": "" } },
+        "r4": { "type": "price", "settings": { "label": "Knapp eller nit", "price": "" } },
+        "r5": { "type": "price", "settings": { "label": "Fåll", "price": "" } },
+        "z1": { "type": "zone", "settings": { "spot": "knee", "title": "Knän och lår", "text": "Hål och tunt slitage lagas inifrån med ny väv." } },
+        "z2": { "type": "zone", "settings": { "spot": "crotch", "title": "Gren", "text": "Den del som oftast går sönder först." } },
+        "z3": { "type": "zone", "settings": { "spot": "pocket", "title": "Fickor", "text": "Trasiga fickpåsar och lösa kanter." } },
+        "z4": { "type": "zone", "settings": { "spot": "waist", "title": "Linning, knappar och nitar", "text": "Lösa knappar, trasiga hällor." } },
+        "z5": { "type": "zone", "settings": { "spot": "hem", "title": "Fåll", "text": "Uppsprättade eller nötta fållar." } },
+        "s1": { "type": "step", "settings": { "title": "Skicka en förfrågan", "text": "Berätta vad som behöver lagas. Mejla gärna bilder." } },
+        "s2": { "type": "step", "settings": { "title": "Du får ett svar", "text": "Vi svarar med pris och ungefär hur lång tid det tar." } },
+        "s3": { "type": "step", "settings": { "title": "Skicka plagget", "text": "Du får en adress när du har sagt ja." } },
+        "s4": { "type": "step", "settings": { "title": "Tillbaka hos dig", "text": "Vi lagar och skickar tillbaka plagget." } }
+      },
+      "block_order": ["r1", "r2", "r3", "r4", "r5", "z1", "z2", "z3", "z4", "z5", "s1", "s2", "s3", "s4"],
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

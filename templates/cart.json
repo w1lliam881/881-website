@@ -1,6 +1,15 @@
 {
   "sections": {
-    "main": { "type": "main-cart", "settings": {} }
+    "main": {
+      "type": "main-cart",
+      "blocks": {
+        "p1": { "type": "perk", "settings": { "icon": "i-check", "title": "Ett exemplar av varje", "text": "Varje plagg finns bara en gång." } },
+        "p2": { "type": "perk", "settings": { "icon": "i-check", "title": "Fri lagning", "text": "Plagg köpta hos oss lagar vi gratis." } },
+        "p3": { "type": "perk", "settings": { "icon": "i-lock", "title": "Säker betalning", "text": "Du betalar i Shopifys kassa." } }
+      },
+      "block_order": ["p1", "p2", "p3"],
+      "settings": { "recs_collection": "all" }
+    }
   },
   "order": ["main"]
 }

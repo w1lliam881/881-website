@@ -1,41 +1,60 @@
 {
   "general": {
-    "skip_to_content": "Hoppa till innehållet"
+    "skip_to_content": "Hoppa till innehållet",
+    "breadcrumbs": "Brödsmulor",
+    "home": "Start",
+    "close": "Stäng",
+    "next": "Nästa",
+    "previous": "Föregående",
+    "page_of": "Sida {{ current }} av {{ total }}",
+    "pagination": "Sidor",
+    "yes": "Ja",
+    "no": "Nej"
   },
   "header": {
     "menu": "Meny",
-    "cart": "Korg"
+    "open_menu": "Öppna menyn",
+    "close_menu": "Stäng menyn",
+    "home": "{{ shop }}, till startsidan",
+    "search": "Sök",
+    "cart": "Varukorg",
+    "cart_count": {
+      "one": "Varukorg, {{ count }} plagg",
+      "other": "Varukorg, {{ count }} plagg"
+    }
   },
-  "footer": {
-    "signup_label": "Få ett mejl inför varje drop",
-    "signup_button": "Skriv upp mig",
-    "signup_success": "Tack, du står på listan.",
-    "signup_error": "Kontrollera e-postadressen och försök igen.",
-    "links": "Länkar"
+  "forms": {
+    "name": "Namn",
+    "email": "Mejladress"
   },
-  "password": {
-    "countdown_label": "Tid kvar till droppen",
-    "days": "dagar",
-    "hours": "timmar",
-    "minutes": "minuter",
-    "seconds": "sekunder",
-    "email_label": "E-post",
-    "email_placeholder": "namn@exempel.se",
-    "signup_button": "Skriv upp mig",
-    "signup_success": "Tack, du står på listan. Vi hörs dagen innan.",
-    "signup_error": "Kontrollera e-postadressen och försök igen.",
-    "login_toggle": "Har du lösenordet? Gå in här",
-    "password_label": "Lösenord",
-    "login_button": "Gå in",
-    "login_error": "Fel lösenord. Försök igen."
-  },
-  "drop": {
-    "left": "{{ left }} av {{ total }} plagg kvar.",
-    "empty": "Plaggen visas här när droppen släpps."
+  "newsletter": {
+    "email": "Mejladress",
+    "placeholder": "Din mejladress",
+    "submit": "Skicka",
+    "success": "Tack! Nu står du på listan.",
+    "error": "Kontrollera mejladressen och försök igen."
   },
   "collection": {
+    "all": "Alla",
+    "apply": "Visa",
+    "categories": "Kategorier",
+    "clear": "Rensa alla",
+    "count": {
+      "one": "{{ count }} plagg",
+      "other": "{{ count }} plagg"
+    },
+    "filter": "Filtrera",
+    "items": "Plagg",
     "empty": "Inga plagg här just nu.",
-    "pages": "Sidor"
+    "next_page": "Nästa sida",
+    "previous_page": "Föregående sida",
+    "older": "Äldre fynd",
+    "page_of": "Sida {{ current }} av {{ total }}",
+    "pages": "Sidor",
+    "remove_filter": "Ta bort filter",
+    "search_placeholder": "Sök plagg eller märke",
+    "show_more": "Visa fler",
+    "sort": "Sortera"
   },
   "collections": {
     "title": "Alla kollektioner"
@@ -43,47 +62,153 @@
   "product": {
     "images": "Bilder",
     "add_to_cart": "Lägg i varukorgen",
-    "one_of_one": "Finns i ett exemplar. Den som betalar först får plagget.",
+    "in_cart": "I varukorgen",
+    "go_to_cart": "Gå till varukorgen",
+    "keep_shopping": "Fortsätt handla",
+    "one_of_one": "Ett exemplar",
     "sold": "Såld",
-    "sold_mark": "såld!",
-    "sold_note": "Det här plagget har hittat en ny ägare.",
-    "measurements": "Mått",
+    "sold_note": "Plagget är sålt och kommer inte tillbaka.",
+    "see_finds": "Se Previous Finds",
+    "not_reserved": "Plagget reserveras inte i varukorgen. Den som betalar först får det.",
+    "just_in": "Nyinkommet",
+    "size": "Storlek",
+    "fit": "Passform",
     "condition": "Skick",
-    "measure": {
-      "midja": "Midja",
-      "ytterben": "Ytterben",
-      "innerben": "Innerben",
-      "benoppning": "Benöppning",
-      "brostbredd": "Bröstbredd",
-      "langd": "Längd",
-      "axelbredd": "Axelbredd",
-      "armlangd": "Ärmlängd",
-      "innersula": "Innersula"
-    }
+    "condition_level": "Skick {{ n }} av 5",
+    "measurements": "Mått",
+    "share": "Dela",
+    "link_copied": "Länken är kopierad",
+    "shop": "Shop",
+    "to_shop": "Till shopen",
+    "zoomed": "Förstorad bild",
+    "zoom_image": "Förstora bild {{ n }} av {{ total }}",
+    "next_image": "Nästa bild",
+    "previous_image": "Föregående bild"
   },
   "cart": {
     "title": "Varukorg",
+    "count": {
+      "one": "{{ count }} plagg",
+      "other": "{{ count }} plagg"
+    },
+    "steps": "Steg i köpet",
+    "step_checkout": "Kassa",
+    "step_done": "Klart",
     "remove": "Ta bort",
-    "subtotal": "Delsumma",
-    "free_shipping_hint": "Lägg till ett plagg till så blir frakten gratis.",
-    "free_shipping": "Fri frakt.",
-    "not_reserved": "Plaggen finns i ett exemplar och reserveras inte. Den som slutför köpet först får plagget.",
+    "removed": "{{ title }} är borttaget.",
+    "removed_toast": "Plagget är borttaget.",
+    "undo": "Ångra",
+    "ago": "lagd nyss|lagd för {n} min sedan|lagd för {n} tim sedan|lagd för {n} dagar sedan",
+    "sold_message": "Någon annan hann före. Ta bort plagget för att gå vidare.",
+    "continue": "Fortsätt handla",
+    "summary": "Sammanfattning",
+    "subtotal_count": {
+      "one": "Delsumma, {{ count }} plagg",
+      "other": "Delsumma, {{ count }} plagg"
+    },
+    "shipping": "Frakt",
+    "shipping_at_checkout": "Räknas i kassan",
+    "total": "Totalt",
     "checkout": "Till kassan",
+    "secure": "Säker betalning via Shopify",
+    "not_reserved": "Plaggen är inte reserverade. Den som betalar först får plagget.",
+    "discount_question": "Har du en rabattkod?",
+    "discount_answer": "Du anger den i kassan.",
+    "more": "Mer i shopen",
+    "recently_viewed": "Nyligen visade",
     "empty": "Varukorgen är tom.",
-    "continue": "Se alla plagg"
+    "empty_text": "Varje plagg finns bara i ett exemplar. Titta in i shopen innan någon annan hinner före.",
+    "latest": "Senaste plaggen",
+    "see_all": "Visa alla",
+    "added": "Plagget ligger i varukorgen.",
+    "sold_out": "Plagget är redan sålt.",
+    "error": "Något gick fel. Försök igen."
   },
   "search": {
     "title": "Sök",
-    "label": "Märke, modell eller plagg",
-    "placeholder": "Till exempel jeans",
-    "submit": "Sök",
-    "results": "{{ count }} träffar",
-    "no_results": "Inga träffar. Prova ett annat ord."
+    "label": "Sök bland plaggen",
+    "placeholder": "Jeans, tröja, W32 …",
+    "clear": "Rensa",
+    "common": "Vanliga sökningar",
+    "results": {
+      "one": "{{ count }} träff för ”{{ terms }}”",
+      "other": "{{ count }} träffar för ”{{ terms }}”"
+    },
+    "whole_shop": "Hela shopen",
+    "none": "Inga träffar.",
+    "none_text": "Varje plagg finns bara i ett exemplar, så det som fanns kan redan vara sålt.",
+    "tip_broad_html": "Prova ett bredare ord, till exempel <i>jeans</i>.",
+    "tip_size_html": "Sök på midjemått, till exempel <i>W32</i>.",
+    "new_in_shop": "Nytt i shopen"
   },
   "not_found": {
-    "title": "Sidan finns inte",
-    "text": "Länken kan vara gammal, eller så har plagget flyttat.",
-    "home": "Till startsidan"
+    "title": "Sidan finns inte.",
+    "text": "Länken kan vara gammal, eller så har plagget redan sålts. Varje plagg finns bara i ett exemplar.",
+    "sold": "Redan såld."
+  },
+  "help": {
+    "title": "Hjälp",
+    "topics": "Ämnen"
+  },
+  "measure": {
+    "waist": "Midja",
+    "waist_how": "Över linningen, knäppt.",
+    "inseam": "Innerben",
+    "inseam_how": "Från grenen till fållen.",
+    "outseam": "Ytterben",
+    "outseam_how": "Från linningens överkant till fållen.",
+    "leg_opening": "Benöppning",
+    "leg_opening_how": "Rakt över fållen.",
+    "chest": "Bröstbredd",
+    "chest_how": "Rakt över, strax under ärmhålen.",
+    "length": "Längd",
+    "length_how": "Från axeln till nederkanten.",
+    "shoulder_sleeve": "Axelbredd och ärmlängd",
+    "shoulder_sleeve_how": "Söm till söm över axlarna, och från axelsömmen till ärmslutet."
+  },
+  "contact": {
+    "about": "Vad gäller det?",
+    "about_item": "Ett plagg",
+    "about_order": "En order",
+    "about_return": "Retur",
+    "about_other": "Något annat",
+    "message": "Meddelande",
+    "submit": "Skicka meddelande",
+    "sent": "Tack, vi har fått ditt meddelande.",
+    "sent_text": "Vi svarar till din mejladress."
+  },
+  "repair": {
+    "send_request": "Skicka en förfrågan",
+    "send_request_title": "Skicka en förfrågan.",
+    "how": "Så går det till",
+    "price": "Pris",
+    "what": "Vad vi lagar",
+    "request": "Förfrågan",
+    "bought_here": "Är plagget köpt hos oss?",
+    "order_number": "Ordernummer",
+    "what_label": "Vad behöver lagas?",
+    "other": "Annat",
+    "describe": "Beskriv skadan",
+    "describe_placeholder": "Till exempel: hål på vänster knä, ungefär 3 cm.",
+    "est_free": "Köpt hos oss: lagningen är gratis.",
+    "est_paid": "Andra jeans: du får ett fast pris innan vi börjar.",
+    "submit": "Skicka förfrågan",
+    "sent": "Tack! Vi har fått din förfrågan och svarar via mejl."
+  },
+  "password": {
+    "countdown_label": "Tid kvar till öppning",
+    "days": "Dagar",
+    "hours": "Timmar",
+    "minutes": "Minuter",
+    "seconds": "Sekunder",
+    "email_placeholder": "Din mejladress",
+    "signup": "Skicka",
+    "signup_success": "Tack! Vi mejlar när butiken öppnar.",
+    "signup_error": "Kontrollera mejladressen och försök igen.",
+    "have_password": "Har du lösenord?",
+    "password": "Lösenord",
+    "enter": "Gå in",
+    "login_error": "Fel lösenord. Försök igen."
   },
   "gift_card": {
     "title": "Presentkort",

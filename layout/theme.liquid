@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#F2EFE7">
+    <meta name="theme-color" content="#F2ECE1">
     <link rel="canonical" href="{{ canonical_url }}">
     <title>
       {{- page_title -}}
@@ -12,19 +12,34 @@
     {%- if page_description -%}
       <meta name="description" content="{{ page_description | escape }}">
     {%- endif -%}
+    <script>document.documentElement.classList.add('js')</script>
     {%- render 'fonts' -%}
     {{ 'base.css' | asset_url | stylesheet_tag }}
-    {%- style -%}
-      :root { --accent: {{ settings.accent_color }}; }
-    {%- endstyle -%}
+    <script>
+      window.theme = {
+        routes: { cart: {{ routes.cart_url | json }}, cartAdd: {{ routes.cart_add_url | json }}, cartChange: {{ routes.cart_change_url | json }}, root: {{ routes.root_url | json }} },
+        money: {{ shop.money_format | json }},
+        t: {
+          added: {{ 'cart.added' | t | json }},
+          sold_out: {{ 'cart.sold_out' | t | json }},
+          error: {{ 'cart.error' | t | json }},
+          cart_label: {{ 'header.cart_count' | t: count: '{n}' | json }},
+          in_cart: {{ 'product.in_cart' | t | json }},
+          copied: {{ 'product.link_copied' | t | json }}
+        }
+      };
+    </script>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
     {{ content_for_header }}
   </head>
   <body class="template-{{ template.name }}">
-    <a class="skip-link" href="#main">{{ 'general.skip_to_content' | t }}</a>
+    <a class="skip" href="#main">{{ 'general.skip_to_content' | t }}</a>
+    {%- render 'icons' -%}
     {% sections 'header-group' %}
     <main id="main" tabindex="-1">
       {{ content_for_layout }}
     </main>
     {% sections 'footer-group' %}
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
   </body>
 </html>

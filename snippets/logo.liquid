@@ -1,0 +1,18 @@
+{% doc %}
+  Renders the 881 Denim patch logo: the image chosen in theme settings, or the bundled patch.
+
+  @param {number} [width] - Display width in pixels used for the image request
+  @param {string} [class] - Class name for the image
+
+  @example
+  {% render 'logo', width: 300, class: 'patch' %}
+{% enddoc %}
+{%- liquid
+  assign w = width | default: 300
+  assign w2 = w | times: 2
+-%}
+{%- if settings.logo != blank -%}
+  {{ settings.logo | image_url: width: w2 | image_tag: alt: shop.name, class: class, widths: w2 }}
+{%- else -%}
+  <img class="{{ class }}" src="{{ 'logo-patch.png' | asset_url }}" alt="{{ shop.name }}" width="600" height="181">
+{%- endif -%}

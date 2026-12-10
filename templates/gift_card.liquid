@@ -5,15 +5,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ 'gift_card.title' | t }} – {{ shop.name }}</title>
+    {%- render 'fonts' -%}
     {{ 'base.css' | asset_url | stylesheet_tag }}
     {{ content_for_header }}
   </head>
   <body>
-    <main class="page-width" style="padding-block: 48px">
-      <h1>{{ 'gift_card.title' | t }}</h1>
-      <p class="num" style="font-size: 56px">{{ gift_card.balance | money }}</p>
+    <main class="wrap" style="padding-block:48px">
+      <h1 class="h1">{{ 'gift_card.title' | t }}</h1>
+      <p style="font:330 56px/1 var(--head)">{{ gift_card.balance | money }}</p>
       <p>{{ 'gift_card.code' | t }}: <strong>{{ gift_card.code | format_code }}</strong></p>
-      <a href="{{ shop.url }}" class="button">{{ 'gift_card.shop' | t }}</a>
+      <a href="{{ shop.url }}" class="btn">{{ 'gift_card.shop' | t }}</a>
     </main>
   </body>
 </html>

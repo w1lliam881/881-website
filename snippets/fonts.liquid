@@ -1,32 +1,12 @@
 {% doc %}
-  Loads the theme's self-hosted fonts: Libre Caslon Display (headings), Archivo (text and numbers) and Caveat Bold (the sold mark).
+  Loads the theme fonts: Newsreader for headings and Hanken Grotesk for text.
 
   @example
   {% render 'fonts' %}
 {% enddoc %}
-{{ 'archivo.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
-{{ 'libre-caslon-display.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
+{{ 'hanken.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{{ 'newsreader.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
 <style>
-  @font-face {
-    font-family: 'Archivo';
-    font-style: normal;
-    font-weight: 400 800;
-    font-stretch: 62% 125%;
-    font-display: swap;
-    src: url('{{ 'archivo.woff2' | asset_url }}') format('woff2');
-  }
-  @font-face {
-    font-family: 'Libre Caslon Display';
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url('{{ 'libre-caslon-display.woff2' | asset_url }}') format('woff2');
-  }
-  @font-face {
-    font-family: 'Caveat';
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: url('{{ 'caveat-bold.woff2' | asset_url }}') format('woff2');
-  }
+  @font-face { font-family: Newsreader; src: url('{{ 'newsreader.woff2' | asset_url }}') format('woff2'); font-weight: 200 800; font-display: swap; }
+  @font-face { font-family: Hanken; src: url('{{ 'hanken.woff2' | asset_url }}') format('woff2'); font-weight: 100 900; font-display: swap; }
 </style>

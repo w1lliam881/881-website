@@ -1,14 +1,18 @@
 {% doc %}
-  Renders one item in a grid: image, brand, title, size and price, or a handwritten sold mark when it is sold.
+  Renders one garment card: flat image with the second image on hover, brand, title, price and size.
+  A sold garment is shown with a "Sold" flag and is not a link.
 
   @param {product} product - The product to show
-  @param {boolean} [eager] - Load the image eagerly (first items on the page)
+  @param {boolean} [eager] - Load the first image eagerly
+  @param {boolean} [is_new] - Show the "Just in" flag
+  @param {string} [sizes] - The sizes attribute for the image
 
   @example
-  {% render 'product-card', product: product, eager: true %}
+  {% render 'product-card', product: product, is_new: forloop.first %}
 {% enddoc %}
 {%- liquid
-  assign size = product.selected_or_first_available_variant.title
+  assign variant = product.selected_or_first_available_variant
+  assign size = variant.title
   if size == 'Default Title'
     assign size = ''
   endif
@@ -16,45 +20,43 @@
   if eager
     assign loading = 'eager'
   endif
+  assign img_sizes = sizes | default: '(min-width: 900px) 25vw, 50vw'
+  assign first = product.featured_media
+  assign second = null
+  for m in product.media
+    if m.media_type == 'image' and m.id != first.id
+      assign second = m
+      break
+    endif
+  endfor
 -%}
-<a href="{{ product.url }}" class="card reveal{% unless product.available %} card--sold{% endunless %}">
-  <div class="card__media slot">
-    {%- if product.featured_media -%}
-      {{
-        product.featured_media
-        | image_url: width: 900
-        | image_tag: loading: loading, sizes: '(min-width: 900px) 25vw, 50vw', widths: '300, 450, 600, 900', alt: product.featured_media.alt
-      }}
-    {%- endif -%}
-    {%- unless product.available -%}
-      <span class="card__sold sold-mark">{{ 'product.sold_mark' | t }}</span>
-    {%- endunless -%}
-  </div>
-  <div class="card__info">
-    {%- if product.vendor != blank -%}
-      <span class="card__vendor">{{ product.vendor }}</span>
-    {%- endif -%}
-    <span class="card__title">{{ product.title }}</span>
-    {%- if size != blank -%}
-      <span class="card__size muted">{{ size }}</span>
-    {%- endif -%}
-    {%- if product.available -%}
-      <span class="card__price">{{ product.price | money }}</span>
+{%- capture media -%}
+  <div class="media">
+    {%- if first -%}
+      {{ first | image_url: width: 900 | image_tag: loading: loading, sizes: img_sizes, widths: '300, 450, 600, 900', alt: product.title }}
     {%- else -%}
-      <span class="visually-hidden">{{ 'product.sold' | t }}</span>
+      <span class="placeholder">{{ 'product-apparel-1' | placeholder_svg_tag }}</span>
+    {%- endif -%}
+    {%- if product.available and second -%}
+      {{ second | image_url: width: 900 | image_tag: class: 'alt', loading: 'lazy', sizes: img_sizes, widths: '300, 450, 600, 900', alt: '' }}
+    {%- endif -%}
+    {%- if product.available == false -%}
+      <span class="flag">{{ 'product.sold' | t }}</span>
+    {%- elsif is_new -%}
+      <span class="flag">{{ 'product.just_in' | t }}</span>
     {%- endif -%}
   </div>
-</a>
-
-{% stylesheet %}
-  .card { display: flex; flex-direction: column; gap: 10px; text-decoration: none; }
-  .card:hover { color: var(--ink); }
-  .card__media { position: relative; aspect-ratio: 3 / 4; overflow: hidden; }
-  .card__media img { width: 100%; height: 100%; object-fit: cover; }
-  .card--sold .card__media img { opacity: 0.55; }
-  .card__sold { position: absolute; right: 8%; bottom: 10%; font-size: clamp(44px, 9vw, 64px); }
-  .card__info { display: flex; flex-direction: column; font-size: 14px; line-height: 1.4; }
-  .card__vendor { font-weight: 700; }
-  .card--sold .card__info { color: var(--muted); }
-  .card:hover .card__title { text-decoration: underline; }
-{% endstylesheet %}
+{%- endcapture -%}
+{%- capture meta -%}
+  <div class="meta">
+    {%- if product.vendor != blank -%}<span class="brand">{{ product.vendor }}</span>{%- endif -%}
+    <span class="name">{{ product.title }}</span>
+    <span class="price">{% if product.available %}{{ product.price | money }}{% else %}{{ 'product.sold' | t }}{% endif %}</span>
+    {%- if size != blank -%}<span class="size">{{ size }}</span>{%- endif -%}
+  </div>
+{%- endcapture -%}
+{%- if product.available -%}
+  <a class="card" href="{{ product.url }}">{{ media }}{{ meta }}</a>
+{%- else -%}
+  <div class="card is-sold">{{ media }}{{ meta }}</div>
+{%- endif -%}

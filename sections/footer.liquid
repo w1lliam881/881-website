@@ -1,57 +1,38 @@
-<footer class="site-footer">
-  <div class="page-width site-footer__inner">
-    <div class="site-footer__about">
-      <span class="stamp">{{ settings.logo_text | default: shop.name | upcase }}</span>
-      {%- if section.settings.about != blank -%}
-        <div class="site-footer__text">{{ section.settings.about }}</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        {% render 'logo', width: 150, class: 'patch' %}
+        {%- if section.settings.about != blank -%}
+          <p class="about">{{ section.settings.about }}</p>
+        {%- endif -%}
+      </div>
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}>
+          <h3>{{ block.settings.heading | default: block.settings.menu.title }}</h3>
+          <ul>
+            {%- for link in block.settings.menu.links -%}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endfor -%}
+    </div>
+    <div class="base">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
+      {%- if section.settings.legal_menu.links.size > 0 -%}
+        <span>
+          {%- for link in section.settings.legal_menu.links -%}
+            <a href="{{ link.url }}">{{ link.title }}</a>{% unless forloop.last %} &nbsp;·&nbsp; {% endunless %}
+          {%- endfor -%}
+        </span>
       {%- endif -%}
     </div>
-
-    {%- form 'customer', class: 'site-footer__signup' -%}
-      <input type="hidden" name="contact[tags]" value="newsletter">
-      {%- if form.posted_successfully? -%}
-        <p class="form-message" role="status">{{ 'footer.signup_success' | t }}</p>
-      {%- else -%}
-        {%- if form.errors -%}
-          <p class="form-message form-message--error" role="alert">{{ 'footer.signup_error' | t }}</p>
-        {%- endif -%}
-        <div class="field">
-          <label for="footer-email">{{ 'footer.signup_label' | t }}</label>
-          <input id="footer-email" type="email" name="contact[email]" autocomplete="email" placeholder="{{ 'password.email_placeholder' | t }}" required>
-        </div>
-        <button type="submit" class="button">{{ 'footer.signup_button' | t }}</button>
-      {%- endif -%}
-    {%- endform -%}
-
-    {%- if section.settings.menu.links.size > 0 -%}
-      <nav aria-label="{{ 'footer.links' | t }}">
-        <ul class="site-footer__links">
-          {%- for link in section.settings.menu.links -%}
-            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
-          {%- endfor -%}
-        </ul>
-      </nav>
-    {%- endif -%}
-
-    <p class="site-footer__legal muted">© {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
   </div>
 </footer>
 
 {% stylesheet %}
-  .site-footer { border-top: 2px solid var(--ink); margin-top: 72px; padding-block: 40px 32px; }
-  .site-footer__inner { display: grid; gap: 36px; }
-  .site-footer__about { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
-  .site-footer__about .stamp { font-size: 15px; }
-  .site-footer__text { max-width: 46ch; color: var(--muted); }
-  .site-footer__text p { margin: 0; }
-  .site-footer__signup { display: flex; flex-direction: column; gap: 12px; max-width: 420px; }
-  .site-footer__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
-  .site-footer__links a { display: inline-flex; min-height: 44px; align-items: center; }
-  .site-footer__legal { margin: 0; font-size: 14px; }
-  @media (min-width: 900px) {
-    .site-footer__inner { grid-template-columns: 1fr 1fr; }
-    .site-footer__links, .site-footer__legal { grid-column: 1 / -1; }
-  }
+  .foot .about { max-width: 34ch; color: #B9B5AC; }
 {% endstylesheet %}
 
 {% schema %}
@@ -60,8 +41,19 @@
   "class": "section-footer",
   "enabled_on": { "groups": ["footer"] },
   "settings": [
-    { "type": "richtext", "id": "about", "label": "Kort om 881", "default": "<p>Utvalda plagg, handplockade ett och ett och släppta i drops. Varje plagg finns i ett exemplar.</p>" },
-    { "type": "link_list", "id": "menu", "label": "Länkar", "default": "footer" }
+    { "type": "text", "id": "about", "label": "Kort text under loggan", "default": "Utvalda secondhand- och vintageplagg. Ett exemplar av varje." },
+    { "type": "link_list", "id": "legal_menu", "label": "Länkar längst ner (köpvillkor, integritet)" }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Länkkolumn",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Rubrik" },
+        { "type": "link_list", "id": "menu", "label": "Meny" }
+      ]
+    }
   ]
 }
 {% endschema %}

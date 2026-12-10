@@ -1,71 +1,50 @@
-<header class="site-header page-width">
-  <details class="site-header__menu">
-    <summary class="site-header__toggle">{{ 'header.menu' | t }}</summary>
-    <nav class="site-header__nav" aria-label="{{ 'header.menu' | t }}">
+{%- liquid
+  assign usps = section.blocks | where: 'type', 'usp'
+-%}
+{%- if usps.size > 0 -%}
+  <div class="topbar">
+    <ul>
+      {%- for block in usps -%}
+        <li {{ block.shopify_attributes }}><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{{ block.settings.text }}</li>
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}
+<header class="head">
+  <div class="wrap">
+    <button class="menu-btn" type="button" data-menu aria-label="{{ 'header.open_menu' | t }}" aria-controls="drawer" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <nav aria-label="{{ 'header.menu' | t }}">
       <ul>
         {%- for link in section.settings.menu.links -%}
-          <li><a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+          <li><a href="{{ link.url }}"{% if link.active or link.child_active %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
         {%- endfor -%}
       </ul>
     </nav>
-  </details>
-
-  <a href="{{ routes.root_url }}" class="stamp site-header__logo">{{ settings.logo_text | default: shop.name | upcase }}</a>
-
-  <a href="{{ routes.cart_url }}" class="site-header__cart">
-    {{ 'header.cart' | t }}
-    {%- if cart.item_count > 0 %} ({{ cart.item_count }}){% endif -%}
-  </a>
+    <a class="logo" href="{{ routes.root_url }}" aria-label="{{ 'header.home' | t: shop: shop.name }}">{% render 'logo', width: 140 %}</a>
+    <div class="tools">
+      <a href="{{ routes.search_url }}"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="lbl">{{ 'header.search' | t }}</span></a>
+      <a href="{{ routes.cart_url }}" data-cart-label aria-label="{{ 'header.cart_count' | t: count: cart.item_count }}"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg><span class="lbl">{{ 'header.cart' | t }}</span> <span class="count">(<span data-cart>{{ cart.item_count }}</span>)</span></a>
+    </div>
+  </div>
 </header>
-
-{% stylesheet %}
-  .site-header {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    min-height: 72px;
-    padding-block: 8px;
-  }
-  .site-header__logo { font-size: 17px; justify-self: center; }
-  .site-header__logo:hover { color: var(--ink); }
-  .site-header__cart {
-    justify-self: end;
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .site-header__menu { position: relative; }
-  .site-header__toggle {
-    list-style: none;
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .site-header__toggle::-webkit-details-marker { display: none; }
-  .site-header__nav {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    z-index: 5;
-    min-width: 220px;
-    background: var(--paper);
-    border: 1px solid var(--ink);
-    padding: 8px 0;
-  }
-  .site-header__nav ul { list-style: none; margin: 0; padding: 0; }
-  .site-header__nav a {
-    display: block;
-    padding: 10px 18px;
-    font-family: var(--font-head);
-    font-size: 24px;
-    text-decoration: none;
-  }
-  .site-header__nav a[aria-current="page"] { color: var(--accent); }
-{% endstylesheet %}
+<div class="drawer" id="drawer" data-drawer>
+  <div class="scrim" data-close></div>
+  <nav class="panel" aria-label="{{ 'header.menu' | t }}">
+    <button class="menu-btn close" type="button" data-close aria-label="{{ 'header.close_menu' | t }}"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <ul>
+      {%- for link in section.settings.menu.links -%}
+        <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+      {%- endfor -%}
+    </ul>
+    <ul class="sub">
+      <li><a href="{{ routes.search_url }}">{{ 'header.search' | t }}</a></li>
+      <li><a href="{{ routes.cart_url }}">{{ 'header.cart' | t }}</a></li>
+      {%- for link in section.settings.drawer_menu.links -%}
+        <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+</div>
 
 {% schema %}
 {
@@ -73,7 +52,18 @@
   "class": "section-header",
   "enabled_on": { "groups": ["header"] },
   "settings": [
-    { "type": "link_list", "id": "menu", "label": "Meny", "default": "main-menu" }
+    { "type": "link_list", "id": "menu", "label": "Huvudmeny", "default": "main-menu" },
+    { "type": "link_list", "id": "drawer_menu", "label": "Extra länkar i mobilmenyn" }
+  ],
+  "blocks": [
+    {
+      "type": "usp",
+      "name": "Text i toppraden",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Ett exemplar av varje plagg" }
+      ]
+    }
   ]
 }
 {% endschema %}

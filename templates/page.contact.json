@@ -1,0 +1,54 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-help",
+      "blocks": {
+        "b1": {
+          "type": "link",
+          "settings": {
+            "title": "Frågor och svar",
+            "text": "Kanske finns svaret redan.",
+            "url": "/pages/fragor"
+          }
+        },
+        "b2": {
+          "type": "link",
+          "settings": {
+            "title": "Retur",
+            "text": "14 dagars ångerrätt.",
+            "url": "/pages/frakt-och-retur"
+          }
+        },
+        "b3": {
+          "type": "link",
+          "settings": {
+            "title": "Lagning",
+            "text": "Skicka en repair-förfrågan.",
+            "url": "/pages/repair"
+          }
+        },
+        "b4": {
+          "type": "contact_form",
+          "settings": {
+            "heading": "Skriv till oss",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "menu": "hjalp",
+        "heading": "<em>Kontakt</em>",
+        "lead": "Skriv till oss om ett plagg, en order eller en lagning. Vi svarar via mejl."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,54 @@
+<section class="hero" aria-labelledby="hero-{{ section.id }}">
+  <figure class="a">{% render 'image', image: section.settings.image_a, eager: true, sizes: '(min-width: 900px) 60vw, 100vw', position: '50% 38%' %}</figure>
+  <figure class="b">{% render 'image', image: section.settings.image_b, sizes: '40vw' %}</figure>
+  <div class="txt edge">
+    {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    <h1 id="hero-{{ section.id }}"><span>{{ section.settings.line_1 }}</span><span>{{ section.settings.line_2 }}</span></h1>
+    {%- if section.settings.lead != blank -%}<p class="lead">{{ section.settings.lead }}</p>{%- endif -%}
+    <div class="acts">
+      {%- if section.settings.button_text != blank -%}<a class="btn btn--thread" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_text }}</a>{%- endif -%}
+      {%- if section.settings.button_2_text != blank -%}<a class="btn btn--ghost" href="{{ section.settings.button_2_link | default: '#senaste' }}">{{ section.settings.button_2_text }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .hero{position:relative;display:grid;height:min(86svh,880px);min-height:540px;background:var(--indigo);color:#F5EFE4;overflow:hidden}
+  .hero figure{position:relative;overflow:hidden}
+  .hero figure img,.hero figure .placeholder{position:absolute;inset:0;animation:hero-img 1.8s cubic-bezier(.2,.7,.2,1) both}
+  .hero figure+figure img{animation-delay:.15s}
+  @keyframes hero-img{from{transform:scale(1.08);opacity:0}}
+  .hero .b{display:none}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,26,0) 40%,rgba(10,14,26,.72));pointer-events:none}
+  .hero .txt{position:absolute;z-index:2;left:0;right:0;bottom:0;padding-bottom:clamp(28px,5vw,64px);display:grid;gap:18px;justify-items:start}
+  .hero .eyebrow{color:var(--thread)}
+  .hero h1{font:330 clamp(64px,11vw,176px)/.86 var(--head);letter-spacing:-.035em;margin:0}
+  .hero h1 span{display:block;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+  .hero h1 span+span{animation-delay:.12s;font-style:italic}
+  @keyframes rise{from{transform:translateY(40%);opacity:0}}
+  .hero .lead{color:#E3DED4;max-width:40ch;margin:0}
+  .hero .acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+  .hero .btn--ghost{color:#F5EFE4;border-color:rgba(245,239,228,.6)}
+  .hero .btn--ghost:hover{background:#F5EFE4;color:var(--ink)}
+  @media(min-width:900px){.hero{grid-template-columns:7fr 5fr;gap:4px}.hero .b{display:block}}
+  @media(prefers-reduced-motion:reduce){.hero figure img,.hero h1 span{animation:none}}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Huvudbild",
+  "settings": [
+    { "type": "image_picker", "id": "image_a", "label": "Stor bild" },
+    { "type": "image_picker", "id": "image_b", "label": "Andra bild (visas på dator)" },
+    { "type": "text", "id": "eyebrow", "label": "Liten text ovanför", "default": "Secondhand och vintage" },
+    { "type": "text", "id": "line_1", "label": "Rubrik, rad 1", "default": "Ett av" },
+    { "type": "text", "id": "line_2", "label": "Rubrik, rad 2 (kursiv)", "default": "varje." },
+    { "type": "text", "id": "lead", "label": "Text", "default": "Plagg utvalda ett och ett. Denim i centrum, men inte bara denim." },
+    { "type": "text", "id": "button_text", "label": "Knapp", "default": "Till shopen" },
+    { "type": "url", "id": "button_link", "label": "Knappens länk" },
+    { "type": "text", "id": "button_2_text", "label": "Andra knappen", "default": "Nyinkommet" },
+    { "type": "url", "id": "button_2_link", "label": "Andra knappens länk" }
+  ],
+  "presets": [{ "name": "Huvudbild" }]
+}
+{% endschema %}
