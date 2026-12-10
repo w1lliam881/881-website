@@ -16,6 +16,8 @@
     {% render 'image', image: section.settings.image, eager: true, sizes: '100vw', position: '50% 45%' %}
   {%- elsif collection.image -%}
     {% render 'image', image: collection.image, eager: true, sizes: '100vw' %}
+  {%- else -%}
+    {% render 'image', fallback: 'flat', eager: true, sizes: '100vw', position: '50% 45%' %}
   {%- endif -%}
   <div class="txt edge">
     <div>
@@ -130,7 +132,7 @@
         <div class="cell" style="--i:{{ forloop.index0 | modulo: 12 }}">{% render 'product-card', product: product, eager: eager %}</div>
         {%- if forloop.index0 == story_after and section.settings.story_heading != blank and paginate.current_page == 1 -%}
           <a class="story" href="{{ section.settings.story_link }}">
-            {% render 'image', image: section.settings.story_image, sizes: '(min-width: 900px) 50vw, 100vw' %}
+            {% render 'image', image: section.settings.story_image, fallback: 'repair-pocket', sizes: '(min-width: 900px) 50vw, 100vw' %}
             <div><h2>{{ section.settings.story_heading }}</h2><span>{{ section.settings.story_link_text }}</span></div>
           </a>
         {%- endif -%}

@@ -23,6 +23,8 @@
   </div>
   {%- if section.settings.image != blank -%}
     <figure>{{ section.settings.image | image_url: width: 900 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 900px) 30vw, 0px', class: section.settings.image_fit }}</figure>
+  {%- elsif section.settings.default_image != 'none' -%}
+    <figure class="fit-{{ section.settings.image_fit }}">{% render 'image', fallback: section.settings.default_image, eager: true, sizes: '(min-width: 900px) 30vw, 0px' %}</figure>
   {%- endif -%}
 </div></section>
 
@@ -192,7 +194,7 @@
 </script>
 
 {% stylesheet %}
-  .htop figure img.cutout{object-fit:contain;object-position:right bottom;mix-blend-mode:multiply}
+  .htop figure.fit-cutout img,.htop figure img.cutout{object-fit:contain;object-position:right bottom;mix-blend-mode:multiply}
   .topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
   .topics a{font-size:14px;text-decoration:none;padding:8px 14px;background:var(--paper);border:1px solid var(--line);transition:border-color .2s}
   .topics a:hover{border-color:var(--ink)}
@@ -260,6 +262,7 @@
     { "type": "text", "id": "lead", "label": "Ingress" },
     { "type": "checkbox", "id": "show_topics", "label": "Visa ämnen överst", "info": "Länkar till rubrikerna för frågor.", "default": false },
     { "type": "image_picker", "id": "image", "label": "Bild" },
+    { "type": "select", "id": "default_image", "label": "Standardbild", "info": "Visas när ingen bild är vald.", "options": [ { "value": "none", "label": "Ingen" }, { "value": "cuffs", "label": "Skjortärmar" }, { "value": "folded", "label": "Hopvikta jeans" }, { "value": "cutout", "label": "Jeans som ligger platt" }, { "value": "shirts", "label": "Skjortor på galgar" } ], "default": "none" },
     { "type": "select", "id": "image_fit", "label": "Bildstil", "options": [ { "value": "cover", "label": "Fyll ytan" }, { "value": "cutout", "label": "Urklippt mot ljus bakgrund" } ], "default": "cover" },
     { "type": "link_list", "id": "menu", "label": "Hjälpmeny", "info": "Menyn till vänster. Samma meny på alla hjälpsidor." }
   ],

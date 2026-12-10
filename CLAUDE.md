@@ -16,7 +16,7 @@ Guidance for Claude when working in this repository. Keep it short and update it
 - Do not activate real payments or open the store for sale until the seller details, payment account and legal setup are confirmed by the owner.
 - Unique items: stock is always 1. An item is listed in one place at a time (site first for 7 days, then Plick, Tradera or Vinted).
 - Never mention Japan anywhere on the site (copy, product texts, alt texts, metadata).
-- Write "hos oss", never "hos 881", in site copy. Campaign photos from other brands or photographers must never be shipped in the theme: use image settings.
+- Write "hos oss", never "hos 881", in site copy. The owner has confirmed permission for the environment photos bundled in `assets/img-*.jpg` (10 December 2026). They are fallbacks: an image chosen in the theme editor always replaces them. Do not add other outside photos without the same confirmation.
 - Never link between the site and Vinted. The owner sets all prices. Do not show the owner, partner, town or start year in brand copy.
 
 ## Working principles

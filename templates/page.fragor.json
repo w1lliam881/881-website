@@ -110,7 +110,8 @@
         "menu": "hjalp",
         "heading": "Frågor och <em>svar</em>",
         "lead": "Det mesta folk undrar över, samlat på ett ställe.",
-        "show_topics": true
+        "show_topics": true,
+        "default_image": "cuffs"
       }
     },
     "cta": {

@@ -114,7 +114,7 @@
   {%- else -%}
     <div class="cart-empty">
       <div class="box">
-        <figure>{% render 'image', image: section.settings.empty_image, sizes: '(min-width: 900px) 40vw, 100vw' %}</figure>
+        <figure>{% render 'image', image: section.settings.empty_image, fallback: 'selvedge', sizes: '(min-width: 900px) 40vw, 100vw' %}</figure>
         <div class="body"><h2>{{ 'cart.empty' | t }}</h2><p>{{ 'cart.empty_text' | t }}</p><a class="btn btn--light" href="{{ routes.all_products_collection_url }}">{{ 'product.to_shop' | t }}</a></div>
       </div>
       {%- if section.settings.recs_collection != blank -%}

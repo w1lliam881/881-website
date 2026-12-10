@@ -1,6 +1,6 @@
 {%- assign c = section.settings.collection -%}
 <section class="feat on-dark" aria-labelledby="feat-{{ section.id }}">
-  <figure class="wipe" data-reveal>{% render 'image', image: section.settings.image, sizes: '(min-width: 900px) 42vw, 100vw', position: '50% 30%' %}</figure>
+  <figure class="wipe" data-reveal>{% render 'image', image: section.settings.image, fallback: 'hanging', sizes: '(min-width: 900px) 42vw, 100vw', position: '50% 30%' %}</figure>
   <div class="body">
     <p class="eyebrow">{{ section.settings.eyebrow }}</p>
     <h2 class="h1" id="feat-{{ section.id }}">{{ section.settings.heading }}</h2>

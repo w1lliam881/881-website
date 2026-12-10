@@ -85,7 +85,8 @@
         "menu": "hjalp",
         "heading": "Frakt och <em>retur</em>",
         "lead": "Så skickas plaggen, och så lämnar du tillbaka om något inte blev rätt.",
-        "image_fit": "cutout"
+        "image_fit": "cutout",
+        "default_image": "folded"
       }
     },
     "cta": {

@@ -13,9 +13,9 @@
     <div class="acts"><a class="btn btn--light" href="#forfragan">{{ 'repair.send_request' | t }}</a>{% if steps.size > 0 %}<a class="btn btn--ghost" href="#sa-gar-det-till">{{ 'repair.how' | t }}</a>{% endif %}</div>
   </div>
   <div class="pics" aria-hidden="true">
-    <figure class="a">{% render 'image', image: section.settings.image_1, sizes: '(min-width: 900px) 50vw, 80vw', eager: true %}</figure>
-    <figure class="b">{% render 'image', image: section.settings.image_2, sizes: '(min-width: 900px) 18vw, 42vw' %}</figure>
-    <figure class="c">{% render 'image', image: section.settings.image_3, sizes: '14vw' %}</figure>
+    <figure class="a">{% render 'image', image: section.settings.image_1, fallback: 'repair-front', sizes: '(min-width: 900px) 50vw, 80vw', eager: true %}</figure>
+    <figure class="b">{% render 'image', image: section.settings.image_2, fallback: 'repair-pocket', sizes: '(min-width: 900px) 18vw, 42vw' %}</figure>
+    <figure class="c">{% render 'image', image: section.settings.image_3, fallback: 'repair-back', sizes: '14vw' %}</figure>
   </div>
 </section>
 
@@ -78,13 +78,11 @@
   </div></section>
 {%- endif -%}
 
-{%- if section.settings.band_1 != blank or section.settings.band_2 != blank or section.settings.band_3 != blank -%}
-  <div class="rp-band wrap" aria-hidden="true">
-    {%- if section.settings.band_1 != blank -%}<figure class="zoom wipe" data-reveal>{% render 'image', image: section.settings.band_1, sizes: '(min-width: 900px) 42vw, 100vw' %}</figure>{%- endif -%}
-    {%- if section.settings.band_2 != blank -%}<figure class="zoom wipe" data-reveal>{% render 'image', image: section.settings.band_2, sizes: '(min-width: 900px) 28vw, 50vw' %}</figure>{%- endif -%}
-    {%- if section.settings.band_3 != blank -%}<figure class="zoom wipe" data-reveal>{% render 'image', image: section.settings.band_3, sizes: '(min-width: 900px) 28vw, 50vw' %}</figure>{%- endif -%}
-  </div>
-{%- endif -%}
+<div class="rp-band wrap" aria-hidden="true">
+  <figure class="zoom wipe" data-reveal>{% render 'image', image: section.settings.band_1, fallback: 'repair-back', sizes: '(min-width: 900px) 42vw, 100vw' %}</figure>
+  <figure class="zoom wipe" data-reveal>{% render 'image', image: section.settings.band_2, fallback: 'repair-pocket', sizes: '(min-width: 900px) 28vw, 50vw' %}</figure>
+  <figure class="zoom wipe" data-reveal>{% render 'image', image: section.settings.band_3, fallback: 'selvedge', sizes: '(min-width: 900px) 28vw, 50vw' %}</figure>
+</div>
 
 {%- if steps.size > 0 -%}
   <section class="rp-steps wrap" id="sa-gar-det-till" aria-labelledby="steps-h-{{ section.id }}" data-steps>
