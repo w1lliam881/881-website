@@ -1,6 +1,16 @@
 {
   "sections": {
-    "main": { "type": "main-collection", "settings": {} }
+    "main": {
+      "type": "main-collection",
+      "blocks": {
+        "p1": { "type": "price", "settings": { "label": "Under 500 kr", "min": 0, "max": 499 } },
+        "p2": { "type": "price", "settings": { "label": "500–999 kr", "min": 500, "max": 999 } },
+        "p3": { "type": "price", "settings": { "label": "1 000 kr och mer", "min": 1000, "max": 0 } }
+      },
+      "block_order": ["p1", "p2", "p3"],
+      "settings": {}
+    },
+    "finds": { "type": "pf-line", "settings": { "gap_bottom": true } }
   },
-  "order": ["main"]
+  "order": ["main", "finds"]
 }

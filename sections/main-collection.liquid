@@ -1,34 +1,270 @@
-<section class="collection page-width">
-  <div class="collection__head">
-    <h1 class="collection__heading">{{ collection.title }}</h1>
-    {%- if collection.description != blank -%}
-      <div class="collection__desc muted">{{ collection.description }}</div>
-    {%- endif -%}
+{%- liquid
+  assign story_after = section.settings.story_after | minus: 1
+  assign active_count = 0
+  for filter in collection.filters
+    if filter.type == 'price_range'
+      if filter.min_value.value != blank or filter.max_value.value != blank
+        assign active_count = active_count | plus: 1
+      endif
+    else
+      assign active_count = active_count | plus: filter.active_values.size
+    endif
+  endfor
+-%}
+<section class="ctop" aria-labelledby="shop-h">
+  {%- if section.settings.image != blank -%}
+    {% render 'image', image: section.settings.image, eager: true, sizes: '100vw', position: '50% 45%' %}
+  {%- elsif collection.image -%}
+    {% render 'image', image: collection.image, eager: true, sizes: '100vw' %}
+  {%- endif -%}
+  <div class="txt edge">
+    <div>
+      <nav class="crumbs" aria-label="{{ 'general.breadcrumbs' | t }}"><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a> / {{ collection.title }}</nav>
+      <h1 id="shop-h">{{ collection.title }}</h1>
+      {%- if collection.description != blank -%}<div class="desc">{{ collection.description }}</div>{%- elsif section.settings.lead != blank -%}<p>{{ section.settings.lead }}</p>{%- endif -%}
+    </div>
+    <span class="count">{{ 'collection.count' | t: count: collection.products_count }}</span>
   </div>
+</section>
 
-  {%- paginate collection.products by 48 -%}
-    {%- if collection.products.size > 0 -%}
-      {% render 'product-grid', products: collection.products %}
-    {%- else -%}
-      <p class="muted">{{ 'collection.empty' | t }}</p>
+{%- if section.settings.categories.links.size > 0 -%}
+  <nav class="cats edge" aria-label="{{ 'collection.categories' | t }}">
+    {%- for link in section.settings.categories.links -%}
+      <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}{% if link.type == 'collection_link' %}<sup>{{ link.object.products_count }}</sup>{% endif %}</a>
+    {%- endfor -%}
+  </nav>
+{%- endif -%}
+
+<div class="bar" data-bar><div class="wrap">
+  <form class="search" action="{{ routes.search_url }}" role="search">
+    <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+    <label class="vh" for="shop-q">{{ 'search.label' | t }}</label>
+    <input id="shop-q" type="search" name="q" placeholder="{{ 'collection.search_placeholder' | t }}" autocomplete="off">
+    <input type="hidden" name="type" value="product">
+  </form>
+  <form class="filters" id="filters" data-filters>
+    {%- if collection.filters.size > 0 -%}
+      <button class="filt-btn" type="button" data-filt-btn aria-expanded="false" aria-controls="fields">{{ 'collection.filter' | t }} <b>{% if active_count > 0 %}{{ active_count }}{% endif %}</b></button>
+      <div class="fields" id="fields">
+        {%- for filter in collection.filters -%}
+          {%- case filter.type -%}
+            {%- when 'list', 'boolean' -%}
+              {%- assign on = '' -%}
+              {%- if filter.active_values.size > 0 -%}{%- assign on = 'on' -%}{%- endif -%}
+              <div class="sel"><label class="vh" for="f-{{ forloop.index }}">{{ filter.label }}</label>
+                <select id="f-{{ forloop.index }}" name="{{ filter.param_name }}" class="{{ on }}">
+                  <option value="">{{ filter.label }}</option>
+                  {%- for value in filter.values -%}
+                    <option value="{{ value.value | escape }}"{% if value.active %} selected{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>{{ value.label }}</option>
+                  {%- endfor -%}
+                </select>
+              </div>
+            {%- when 'price_range' -%}
+              {%- liquid
+                assign gte = ''
+                assign lte = ''
+                if filter.min_value.value != blank
+                  assign gte = filter.min_value.value | divided_by: 100
+                endif
+                if filter.max_value.value != blank
+                  assign lte = filter.max_value.value | divided_by: 100
+                endif
+                assign cur = ''
+                if gte != '' or lte != ''
+                  assign cur = gte | default: 0 | append: '-' | append: lte
+                endif
+              -%}
+              <div class="sel"><label class="vh" for="f-price">{{ filter.label }}</label>
+                <select id="f-price" data-price class="{% if cur != '' %}on{% endif %}">
+                  <option value="">{{ filter.label }}</option>
+                  {%- for block in section.blocks -%}
+                    {%- capture v %}{{ block.settings.min }}-{% if block.settings.max > 0 %}{{ block.settings.max }}{% endif %}{% endcapture -%}
+                    <option value="{{ v }}"{% if v == cur %} selected{% endif %} {{ block.shopify_attributes }}>{{ block.settings.label }}</option>
+                  {%- endfor -%}
+                </select>
+                <input type="hidden" name="{{ filter.min_value.param_name }}" value="{{ gte }}" data-gte>
+                <input type="hidden" name="{{ filter.max_value.param_name }}" value="{{ lte }}" data-lte>
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
     {%- endif -%}
+    <div class="sort"><label for="sort">{{ 'collection.sort' | t }}</label>
+      <div class="sel"><select id="sort" name="sort_by">
+        {%- for option in collection.sort_options -%}
+          <option value="{{ option.value }}"{% if option.value == collection.sort_by %} selected{% endif %}>{{ option.name }}</option>
+        {%- endfor -%}
+      </select></div>
+    </div>
+    <noscript><button class="btn btn--ghost" type="submit">{{ 'collection.apply' | t }}</button></noscript>
+  </form>
+</div></div>
+
+<section class="list wrap" aria-label="{{ 'collection.items' | t }}">
+  {%- if active_count > 0 -%}
+    <div class="pills">
+      {%- for filter in collection.filters -%}
+        {%- if filter.type == 'price_range' -%}
+          {%- if filter.min_value.value != blank or filter.max_value.value != blank -%}
+            <a href="{{ filter.url_to_remove }}">{{ filter.min_value.value | default: 0 | money_without_trailing_zeros }}–{% if filter.max_value.value %}{{ filter.max_value.value | money_without_trailing_zeros }}{% endif %} <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span class="vh">{{ 'collection.remove_filter' | t }}</span></a>
+          {%- endif -%}
+        {%- else -%}
+          {%- for value in filter.active_values -%}
+            <a href="{{ value.url_to_remove }}">{{ value.label }} <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span class="vh">{{ 'collection.remove_filter' | t }}</span></a>
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endfor -%}
+      <a class="clear" href="{{ collection.url }}?sort_by={{ collection.sort_by }}">{{ 'collection.clear' | t }}</a>
+    </div>
+  {%- endif -%}
+
+  {%- paginate collection.products by section.settings.per_page -%}
+    <div class="grid" style="margin-top:24px">
+      {%- for product in collection.products -%}
+        {%- liquid
+          assign eager = false
+          if forloop.index <= 4
+            assign eager = true
+          endif
+        -%}
+        <div class="cell" style="--i:{{ forloop.index0 | modulo: 12 }}">{% render 'product-card', product: product, eager: eager %}</div>
+        {%- if forloop.index0 == story_after and section.settings.story_heading != blank and paginate.current_page == 1 -%}
+          <a class="story" href="{{ section.settings.story_link }}">
+            {% render 'image', image: section.settings.story_image, sizes: '(min-width: 900px) 50vw, 100vw' %}
+            <div><h2>{{ section.settings.story_heading }}</h2><span>{{ section.settings.story_link_text }}</span></div>
+          </a>
+        {%- endif -%}
+      {%- else -%}
+        <div class="empty"><p>{{ 'collection.empty' | t }}</p>
+          {%- if active_count > 0 -%}<a class="btn" href="{{ collection.url }}">{{ 'collection.clear' | t }}</a>{%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
     {%- if paginate.pages > 1 -%}
-      <nav class="collection__pages" aria-label="{{ 'collection.pages' | t }}">{{ paginate | default_pagination }}</nav>
+      <nav class="pages" aria-label="{{ 'collection.pages' | t }}">
+        {%- if paginate.previous -%}<a class="btn btn--ghost" href="{{ paginate.previous.url }}">{{ 'collection.previous_page' | t }}</a>{%- endif -%}
+        <span>{{ 'collection.page_of' | t: current: paginate.current_page, total: paginate.pages }}</span>
+        {%- if paginate.next -%}<a class="btn" href="{{ paginate.next.url }}">{{ 'collection.next_page' | t }}</a>{%- endif -%}
+      </nav>
     {%- endif -%}
   {%- endpaginate -%}
 </section>
 
+<script>
+  (() => {
+    const form = document.querySelector('[data-filters]');
+    if (!form) return;
+    const price = form.querySelector('[data-price]');
+    const send = () => {
+      if (price) {
+        const [a, b] = price.value.split('-');
+        form.querySelector('[data-gte]').value = a || '';
+        form.querySelector('[data-lte]').value = b || '';
+      }
+      const params = new URLSearchParams();
+      new FormData(form).forEach((v, k) => { if (v !== '') params.append(k, v); });
+      location.search = params.toString();
+    };
+    form.addEventListener('change', send);
+    form.addEventListener('submit', e => { e.preventDefault(); send(); });
+    const btn = form.querySelector('[data-filt-btn]');
+    const bar = document.querySelector('[data-bar]');
+    btn && btn.addEventListener('click', () => { const o = bar.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+  })();
+</script>
+
 {% stylesheet %}
-  .collection { display: flex; flex-direction: column; gap: 28px; padding-top: 16px; }
-  .collection__head { display: flex; flex-direction: column; gap: 8px; }
-  .collection__heading { font-size: clamp(36px, 8vw, 64px); }
-  .collection__desc p { margin: 0; }
-  .collection__pages { display: flex; gap: 12px; }
+  .ctop{position:relative;display:grid;align-items:end;min-height:clamp(260px,30vw,400px);background:var(--indigo);color:#F5EFE4;overflow:hidden}
+  .ctop>img,.ctop>.placeholder{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:top-in 1.6s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes top-in{from{transform:scale(1.06);opacity:0}}
+  .ctop::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,18,32,.82),rgba(13,18,32,.25) 70%),linear-gradient(0deg,rgba(13,18,32,.5),transparent 60%)}
+  .ctop .txt{position:relative;z-index:1;padding-block:28px clamp(28px,4vw,48px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+  .ctop .crumbs{font-size:12px;letter-spacing:.04em;color:#CFCBC2;margin-bottom:12px}
+  .ctop h1{font:330 clamp(56px,8vw,128px)/.88 var(--head);letter-spacing:-.035em;margin:0}
+  .ctop p,.ctop .desc{color:#E3DED4;margin:14px 0 0;max-width:40ch}
+  .ctop .desc p{margin:0}
+  .ctop .count{font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--thread)}
+  .cats{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);background:var(--bg)}
+  .cats::-webkit-scrollbar{display:none}
+  .cats a{flex:none;padding:18px 14px 16px;font:500 15px var(--sans);position:relative;color:var(--ink-2);text-decoration:none}
+  .cats a:first-child{margin-left:-14px}
+  .cats a::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:var(--ink);transform:scaleX(0);transition:transform .25s}
+  .cats a:hover,.cats a[aria-current]{color:var(--ink)}
+  .cats a[aria-current]::after{transform:none}
+  .cats sup{font-size:10px;color:var(--ink-3);margin-left:3px}
+  .bar{position:sticky;top:68px;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar .wrap{display:flex;gap:10px;align-items:center;padding-block:12px;flex-wrap:wrap}
+  .bar .filters{display:contents}
+  .bar .search{position:relative;flex:1 1 220px;max-width:320px}
+  .bar .search .icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--ink-2)}
+  .bar .search input[type=search]{width:100%;min-height:42px;border:1px solid var(--line);background:var(--paper);padding:0 12px 0 38px;font:400 14px var(--sans);color:var(--ink);border-radius:0}
+  .bar .search input:focus{outline:none;border-color:var(--ink)}
+  .sel{position:relative}
+  .sel select{appearance:none;min-height:42px;border:1px solid var(--line);background:var(--paper);padding:0 34px 0 14px;font:500 14px var(--sans);color:var(--ink);cursor:pointer;border-radius:0}
+  .sel::after{content:"";position:absolute;right:14px;top:50%;width:6px;height:6px;border:solid var(--ink);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+  .sel select:hover,.sel select:focus{border-color:var(--ink);outline:none}
+  .sel select.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .sel:has(select.on)::after{border-color:var(--paper)}
+  .bar .sort{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+  .filt-btn{display:none;align-items:center;gap:8px;min-height:42px;padding:0 16px;border:1px solid var(--ink);background:none;font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+  .filt-btn b{background:var(--thread);color:var(--ink);font-size:11px;min-width:20px;height:20px;display:inline-grid;place-items:center;border-radius:10px}
+  .filt-btn b:empty{display:none}
+  .fields{display:contents}
+  @media(max-width:899px){
+    .bar{top:58px}
+    .bar .search{max-width:none;flex-basis:100%}
+    .filt-btn{display:inline-flex}
+    .fields{display:none;flex-basis:100%;gap:8px;flex-wrap:wrap;order:5}
+    .bar.open .fields{display:flex}
+    .fields .sel{flex:1 1 calc(50% - 4px)}.fields .sel select{width:100%}
+  }
+  .pills{display:flex;gap:8px;flex-wrap:wrap;padding-top:18px}
+  .pills a{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 10px 0 12px;background:var(--sky);font:500 13px var(--sans);text-decoration:none}
+  .pills a svg{width:12px;height:12px}
+  .pills a:hover{background:var(--ink);color:var(--paper)}
+  .pills .clear{background:none;text-decoration:underline;text-underline-offset:3px;padding:0 6px}
+  .list{padding-block:28px 0}
+  .list .cell{animation:card-in .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+  @keyframes card-in{from{opacity:0;transform:translateY(12px)}}
+  .story{grid-column:span 2;position:relative;background:var(--denim);color:#F5EFE4;overflow:hidden;display:grid;align-content:end;min-height:100%;text-decoration:none}
+  .story img,.story .placeholder{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .story::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,14,26,.65))}
+  .story div{position:relative;z-index:1;padding:clamp(20px,2.4vw,32px)}
+  .story h2{font:350 clamp(26px,2.6vw,40px)/1.02 var(--head);letter-spacing:-.02em;margin:0 0 12px;max-width:16ch}
+  .story span{font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--thread);padding-bottom:3px}
+  @media(hover:hover){.story:hover img{transform:scale(1.04)}}
+  @media(max-width:899px){.story{aspect-ratio:4/3;min-height:0}}
+  .empty{grid-column:1/-1;padding:72px 0;text-align:center}
+  .empty p{margin:0 auto 20px;font:350 28px/1.2 var(--head)}
+  .pages{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:48px;font-size:14px;color:var(--ink-2)}
+  @media(prefers-reduced-motion:reduce){.ctop>img,.list .cell{animation:none}}
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name": "Kollektion",
-  "settings": []
+  "name": "Shop",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Bild i toppen", "info": "Annars används kollektionens bild." },
+    { "type": "text", "id": "lead", "label": "Text i toppen", "default": "Secondhand och vintage. Varje plagg finns i ett exemplar.", "info": "Visas när kollektionen saknar beskrivning." },
+    { "type": "link_list", "id": "categories", "label": "Kategoriflikar", "info": "En meny med länkar till kollektioner, till exempel Alla, Jeans, Tröjor." },
+    { "type": "range", "id": "per_page", "label": "Plagg per sida", "min": 12, "max": 48, "step": 4, "default": 24 },
+    { "type": "header", "content": "Repair-ruta i rutnätet" },
+    { "type": "range", "id": "story_after", "label": "Visas efter plagg nummer", "min": 2, "max": 12, "step": 1, "default": 4 },
+    { "type": "image_picker", "id": "story_image", "label": "Bild" },
+    { "type": "text", "id": "story_heading", "label": "Rubrik", "default": "Köpt hos oss? Vi lagar det gratis." },
+    { "type": "text", "id": "story_link_text", "label": "Länktext", "default": "Så funkar repair" },
+    { "type": "url", "id": "story_link", "label": "Länk" }
+  ],
+  "blocks": [
+    {
+      "type": "price",
+      "name": "Prisintervall",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Text", "default": "Under 500 kr" },
+        { "type": "number", "id": "min", "label": "Från (kr)", "default": 0 },
+        { "type": "number", "id": "max", "label": "Till (kr), 0 betyder ingen övre gräns", "default": 499 }
+      ]
+    }
+  ]
 }
 {% endschema %}

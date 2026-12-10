@@ -1,7 +1,29 @@
 {
   "sections": {
-    "drop": { "type": "drop-grid", "settings": {} },
-    "trust": { "type": "trust-text", "settings": {} }
+    "hero": { "type": "home-hero", "settings": {} },
+    "latest": { "type": "home-latest", "settings": { "collection": "all" } },
+    "featured": { "type": "home-featured", "settings": {} },
+    "mosaic": {
+      "type": "home-mosaic",
+      "blocks": {
+        "l1": { "type": "link", "settings": { "text": "Jeans" } },
+        "l2": { "type": "link", "settings": { "text": "Tröjor" } },
+        "l3": { "type": "link", "settings": { "text": "Alla plagg", "link": "shopify://collections/all" } }
+      },
+      "block_order": ["l1", "l2", "l3"],
+      "settings": {}
+    },
+    "repair": {
+      "type": "home-repair",
+      "blocks": {
+        "r1": { "type": "row", "settings": { "label": "Köpt hos oss", "value": "Gratis" } },
+        "r2": { "type": "row", "settings": { "label": "Andra jeans", "value": "Mot en kostnad" } }
+      },
+      "block_order": ["r1", "r2"],
+      "settings": {}
+    },
+    "finds": { "type": "pf-line", "settings": {} },
+    "news": { "type": "home-newsletter", "settings": {} }
   },
-  "order": ["drop", "trust"]
+  "order": ["hero", "latest", "featured", "mosaic", "repair", "finds", "news"]
 }

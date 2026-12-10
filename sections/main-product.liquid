@@ -2,157 +2,383 @@
   assign variant = product.selected_or_first_available_variant
   assign size = variant.title
   if size == 'Default Title'
-    assign size = ''
+    assign size = product.metafields.custom.storlek.value
   endif
-  assign measure_keys = 'midja,ytterben,innerben,benoppning,brostbredd,langd,axelbredd,armlangd,innersula' | split: ','
-  assign has_measures = false
-  for key in measure_keys
+  assign fit = product.metafields.custom.passform.value
+  assign condition = product.metafields.custom.skick.value
+  assign condition_text = product.metafields.custom.skick_text.value
+  assign condition_level = 0
+  case condition
+    when 'Nyskick', 'Som ny'
+      assign condition_level = 5
+    when 'Mycket bra'
+      assign condition_level = 5
+    when 'Bra'
+      assign condition_level = 4
+    when 'Använt', 'Använd'
+      assign condition_level = 3
+    when 'Slitet', 'Sliten'
+      assign condition_level = 2
+  endcase
+  assign jeans_keys = 'midja,innerben,ytterben,benoppning' | split: ','
+  assign letters = 'A,B,C,D' | split: ','
+  assign other_keys = 'brostbredd,langd,axelbredd,armlangd,innersula' | split: ','
+  assign has_jeans = false
+  if product.metafields.custom.midja != blank
+    assign has_jeans = true
+  endif
+  assign has_measures = has_jeans
+  for key in other_keys
     if product.metafields.custom[key] != blank
       assign has_measures = true
     endif
   endfor
-  assign condition = product.metafields.custom.skick.value
-  assign condition_text = product.metafields.custom.skick_text.value
+  assign in_cart = false
+  for item in cart.items
+    if item.variant_id == variant.id
+      assign in_cart = true
+    endif
+  endfor
+  assign images = product.media | where: 'media_type', 'image'
+  assign type_collection = null
+  for c in product.collections
+    if c.handle != 'all' and c.handle != 'previous-finds'
+      assign type_collection = c
+      break
+    endif
+  endfor
 -%}
-<section class="product page-width">
-  <div class="product__media" aria-label="{{ 'product.images' | t }}">
-    {%- for media in product.media -%}
-      {%- if media.media_type == 'image' -%}
-        <div class="product__image slot">
+<div class="wrap" data-seen="{{ product.handle }}">
+  <nav class="crumbs pcrumbs" aria-label="{{ 'general.breadcrumbs' | t }}">
+    <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a> /
+    <a href="{{ routes.all_products_collection_url }}">{{ 'product.shop' | t }}</a>
+    {%- if type_collection %} / <a href="{{ type_collection.url }}">{{ type_collection.title }}</a>{% endif %}
+  </nav>
+  <div class="pdp">
+    <div class="gallery">
+      <div class="stage" data-stage aria-label="{{ 'product.images' | t }}">
+        {%- for media in images -%}
           {%- liquid
             assign loading = 'lazy'
+            assign priority = 'auto'
             if forloop.first
               assign loading = 'eager'
+              assign priority = 'high'
             endif
           -%}
-          {{
-            media
-            | image_url: width: 1400
-            | image_tag: loading: loading, sizes: '(min-width: 900px) 55vw, 100vw', widths: '400, 700, 1000, 1400', alt: media.alt
-          }}
-        </div>
-      {%- endif -%}
-    {%- else -%}
-      <div class="product__image slot"></div>
-    {%- endfor -%}
-  </div>
-
-  <div class="product__info">
-    <div class="product__titles">
-      {%- if product.vendor != blank -%}
-        <p class="product__vendor">{{ product.vendor }}</p>
-      {%- endif -%}
-      <h1 class="product__title">{{ product.title }}</h1>
-      {%- if size != blank -%}
-        <p class="product__size">{{ size }}</p>
+          <button type="button" data-i="{{ forloop.index0 }}" data-full="{{ media | image_url: width: 2000 }}" aria-label="{{ 'product.zoom_image' | t: n: forloop.index, total: images.size }}">
+            {{ media | image_url: width: 1400 | image_tag: class: 'cover', loading: loading, fetchpriority: priority, sizes: '(min-width: 900px) 55vw, 100vw', widths: '450, 700, 1000, 1400', alt: media.alt | default: product.title }}
+          </button>
+        {%- else -%}
+          <button type="button" disabled><span class="placeholder">{{ 'product-apparel-1' | placeholder_svg_tag }}</span></button>
+        {%- endfor -%}
+      </div>
+      {%- if images.size > 1 -%}
+        <div class="pager" data-pager aria-hidden="true">{% for media in images %}<i{% if forloop.first %} class="on"{% endif %}></i>{% endfor %}</div>
       {%- endif -%}
     </div>
 
-    {%- if product.available -%}
-      <p class="product__price">{{ variant.price | money }}</p>
-      {%- form 'product', product, class: 'product__form' -%}
+    <div class="info">
+      {%- if product.vendor != blank -%}<p class="brand">{{ product.vendor }}</p>{%- endif -%}
+      <h1>{{ product.title }}</h1>
+      <div class="price-row">
+        <span class="pprice">{% if product.available %}{{ variant.price | money }}{% else %}{{ 'product.sold' | t }}{% endif %}</span>
+        {%- if product.available -%}<span class="one">{{ 'product.one_of_one' | t }}</span>{%- endif -%}
+      </div>
+      {%- if size != blank or fit != blank or condition != blank -%}
+        <dl class="specs">
+          <div><dt>{{ 'product.size' | t }}</dt><dd>{{ size | default: '–' }}</dd></div>
+          <div><dt>{{ 'product.fit' | t }}</dt><dd>{{ fit | default: '–' }}</dd></div>
+          <div><dt>{{ 'product.condition' | t }}</dt><dd>{{ condition | default: '–' }}</dd></div>
+        </dl>
+      {%- endif -%}
+
+      {%- form 'product', product, class: 'buy', data-add: '', data-fly: '[data-stage] img' -%}
         <input type="hidden" name="id" value="{{ variant.id }}">
         <input type="hidden" name="quantity" value="1">
-        <button type="submit" class="button button--accent button--full">{{ 'product.add_to_cart' | t }}</button>
-      {%- endform -%}
-      <p class="product__note muted">{{ 'product.one_of_one' | t }}</p>
-    {%- else -%}
-      <p class="product__sold sold-mark">{{ 'product.sold_mark' | t }}</p>
-      <p class="product__note muted">{{ 'product.sold_note' | t }}</p>
-    {%- endif -%}
-
-    {%- if product.description != blank -%}
-      <div class="product__desc">{{ product.description }}</div>
-    {%- endif -%}
-
-    {%- if has_measures -%}
-      <div class="product__block">
-        <h2 class="product__block-title">{{ 'product.measurements' | t }}</h2>
-        <dl class="product__measures">
-          {%- for key in measure_keys -%}
-            {%- if product.metafields.custom[key] != blank -%}
-              {%- assign label_key = 'product.measure.' | append: key -%}
-              <div>
-                <dt class="muted">{{ label_key | t }}</dt>
-                <dd class="num">{{ product.metafields.custom[key].value }} cm</dd>
-              </div>
-            {%- endif -%}
-          {%- endfor -%}
-        </dl>
-      </div>
-    {%- endif -%}
-
-    {%- if condition != blank -%}
-      <div class="product__block">
-        <div class="product__condition-head">
-          <h2 class="product__block-title">{{ 'product.condition' | t }}</h2>
-          <span class="product__condition">{{ condition }}</span>
-        </div>
-        {%- if condition_text != blank -%}
-          <p class="product__condition-text">{{ condition_text }}</p>
+        {%- if product.available -%}
+          <button class="btn btn--full{% if in_cart %} added{% endif %}" type="submit" data-add-btn{% if in_cart %} disabled{% endif %}>
+            <span class="go"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>{{ 'product.add_to_cart' | t }}</span>
+            <span class="done"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{{ 'product.in_cart' | t }}</span>
+          </button>
+        {%- else -%}
+          <button class="btn btn--full" type="button" disabled>{{ 'product.sold' | t }}</button>
         {%- endif -%}
-      </div>
-    {%- endif -%}
+        <button class="icon-btn" type="button" data-share aria-label="{{ 'product.share' | t }}"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></button>
+      {%- endform -%}
+      <p class="after-add{% if in_cart %} on{% endif %}" data-after-add role="status"><a class="link" href="{{ routes.cart_url }}">{{ 'product.go_to_cart' | t }}</a><a class="link" href="{{ routes.all_products_collection_url }}" style="color:var(--ink-2)">{{ 'product.keep_shopping' | t }}</a></p>
+      {%- if product.available -%}
+        <p class="hint">{{ 'product.not_reserved' | t }}</p>
+      {%- else -%}
+        <p class="hint">{{ 'product.sold_note' | t }}{% if section.settings.finds_link != blank %} <a class="link" href="{{ section.settings.finds_link }}">{{ 'product.see_finds' | t }}</a>{% endif %}</p>
+      {%- endif -%}
 
-    {%- if section.settings.promise != blank -%}
-      <div class="product__promise muted">{{ section.settings.promise }}</div>
-    {%- endif -%}
+      {%- if product.description != blank -%}<div class="desc rte">{{ product.description }}</div>{%- endif -%}
+      {%- if section.settings.usp != blank -%}
+        <ul class="usp"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{{ section.settings.usp }}</li></ul>
+      {%- endif -%}
+
+      {%- if has_measures -%}
+        <div class="measure{% unless has_jeans %} no-fig{% endunless %}"><h2>{{ 'product.measurements' | t }}</h2>
+          {%- if has_jeans -%}
+            <svg viewBox="0 0 120 170" aria-hidden="true">
+              <path d="M22 12h76l6 150H70L60 60 50 162H16z"/><path d="M22 22h76"/>
+              <path class="m" d="M22 6h76"/><text x="56" y="4">A</text>
+              <path class="m" d="M60 64 66 160"/><text x="68" y="112">B</text>
+              <path class="m" d="M10 12 10 162"/><text x="1" y="90">C</text>
+              <path class="m" d="M70 167h34"/><text x="84" y="169">D</text>
+            </svg>
+          {%- endif -%}
+          <dl class="mlist">
+            {%- for key in jeans_keys -%}
+              {%- if product.metafields.custom[key] != blank -%}
+                {%- assign label_key = 'product.measure.' | append: key -%}
+                <div><dt><span class="k">{{ letters[forloop.index0] }}</span>{{ label_key | t }}</dt><dd>{{ product.metafields.custom[key].value }} cm</dd></div>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- for key in other_keys -%}
+              {%- if product.metafields.custom[key] != blank -%}
+                {%- assign label_key = 'product.measure.' | append: key -%}
+                <div><dt>{{ label_key | t }}</dt><dd>{{ product.metafields.custom[key].value }} cm</dd></div>
+              {%- endif -%}
+            {%- endfor -%}
+          </dl>
+        </div>
+      {%- endif -%}
+
+      <div class="acc">
+        {%- if condition != blank or condition_text != blank -%}
+          <details open><summary>{{ 'product.condition' | t }} <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div>
+            {%- if condition_level > 0 -%}
+              <div class="cond" role="img" aria-label="{{ 'product.condition_level' | t: n: condition_level }}">{% for i in (1..5) %}<i{% if i <= condition_level %} class="on"{% endif %}></i>{% endfor %}</div>
+            {%- endif -%}
+            {%- if condition_text != blank -%}<p>{{ condition_text }}</p>{%- endif -%}
+          </div></details>
+        {%- endif -%}
+        {%- for block in section.blocks -%}
+          <details {{ block.shopify_attributes }}><summary>{{ block.settings.title }} <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><div>
+            {{ block.settings.text }}
+            {%- if block.settings.link_text != blank -%}<a class="link" href="{{ block.settings.link }}">{{ block.settings.link_text }}</a>{%- endif -%}
+          </div></details>
+        {%- endfor -%}
+      </div>
+    </div>
   </div>
-</section>
+</div>
+
+{%- if section.settings.repair_heading != blank -%}
+  <section class="prep" aria-labelledby="prep-{{ section.id }}">
+    <figure>{% render 'image', image: section.settings.repair_image, sizes: '(min-width: 900px) 42vw, 100vw' %}</figure>
+    <div class="body">
+      <p class="eyebrow">{{ section.settings.repair_eyebrow }}</p>
+      <h2 id="prep-{{ section.id }}">{{ section.settings.repair_heading }} <em>{{ section.settings.repair_heading_em }}</em></h2>
+      {%- if section.settings.repair_text != blank -%}<p>{{ section.settings.repair_text }}</p>{%- endif -%}
+      {%- if section.settings.repair_button != blank -%}<a class="btn btn--light" href="{{ section.settings.repair_link }}">{{ section.settings.repair_button }}</a>{%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{%- if product.available -%}
+  <div class="sticky-buy" data-sticky aria-hidden="true">
+    {%- if product.featured_media -%}{{ product.featured_media | image_url: width: 120 | image_tag: alt: '', loading: 'lazy' }}{%- endif -%}
+    <div class="t"><b>{{ product.title }}</b><span>{{ variant.price | money }}</span></div>
+    <button class="btn" type="button" data-sticky-add tabindex="-1">{% if in_cart %}{{ 'product.in_cart' | t }}{% else %}{{ 'product.add_to_cart' | t }}{% endif %}</button>
+  </div>
+{%- endif -%}
+
+<dialog class="pzoom" data-zoom aria-label="{{ 'product.zoomed' | t }}">
+  <img alt="" width="1600" height="2133">
+  <button class="x" type="button" data-x aria-label="{{ 'general.close' | t }}"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  {%- if images.size > 1 -%}
+    <button class="nav p" type="button" data-z="-1" aria-label="{{ 'product.previous_image' | t }}"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <button class="nav n" type="button" data-z="1" aria-label="{{ 'product.next_image' | t }}"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  {%- endif -%}
+</dialog>
 
 <script type="application/ld+json">
   {{ product | structured_data }}
 </script>
 
+<script>
+  (() => {
+    const T = window.theme, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stage = $('[data-stage]');
+    const btns = [...stage.querySelectorAll('button[data-i]')];
+    const pager = $('[data-pager]');
+    if (pager) stage.addEventListener('scroll', () => {
+      const k = Math.round(stage.scrollLeft / stage.clientWidth);
+      [...pager.children].forEach((d, i) => d.classList.toggle('on', i === k));
+    }, { passive: true });
+    if (!calm && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -5% 0px' });
+      btns.forEach(b => io.observe(b));
+    } else btns.forEach(b => b.classList.add('seen'));
+
+    const zoom = $('[data-zoom]'), zimg = zoom.querySelector('img');
+    let zi = 0;
+    const show = i => { zi = (i + btns.length) % btns.length; zimg.src = btns[zi].dataset.full; zimg.alt = btns[zi].querySelector('img').alt; };
+    btns.forEach(b => b.addEventListener('click', () => { show(Number(b.dataset.i)); zoom.showModal(); }));
+    zoom.querySelector('[data-x]').addEventListener('click', () => zoom.close());
+    $$('[data-z]').forEach(b => b.addEventListener('click', () => show(zi + Number(b.dataset.z))));
+    zoom.addEventListener('click', e => { if (e.target === zoom || e.target === zimg) zoom.close(); });
+    zoom.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(zi + 1); if (e.key === 'ArrowLeft') show(zi - 1); });
+
+    const add = $('[data-add-btn]'), sticky = $('[data-sticky]'), stickyAdd = $('[data-sticky-add]');
+    document.addEventListener('cart:added', () => {
+      add && add.classList.add('added');
+      $('[data-after-add]').classList.add('on');
+      if (stickyAdd) stickyAdd.textContent = T.t.in_cart;
+    });
+    if (stickyAdd) stickyAdd.addEventListener('click', () => {
+      if (add.classList.contains('added')) { location.href = T.routes.cart; return; }
+      add.closest('form').requestSubmit();
+    });
+    if (sticky && add) new IntersectionObserver(([e]) => {
+      const on = !e.isIntersecting && e.boundingClientRect.top < 0;
+      sticky.classList.toggle('on', on);
+      sticky.setAttribute('aria-hidden', !on);
+      stickyAdd.tabIndex = on ? 0 : -1;
+    }).observe(add);
+
+    $('[data-share]').addEventListener('click', async () => {
+      try {
+        if (navigator.share) await navigator.share({ title: document.title, url: location.href });
+        else { await navigator.clipboard.writeText(location.href); T.say(T.t.copied); }
+      } catch {}
+    });
+  })();
+</script>
+
 {% stylesheet %}
-  .product { display: grid; gap: 24px; padding-top: 8px; }
-  .product__media {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    margin-inline: calc(var(--page-pad) * -1);
-    padding-inline: var(--page-pad);
-    scrollbar-width: none;
+  .pcrumbs{padding:18px 0 22px}
+  .pdp{display:grid;gap:28px}
+  @media(min-width:900px){.pdp{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(40px,5vw,80px);align-items:start}}
+  .gallery{position:relative;margin-inline:calc(var(--pad)*-1)}
+  .stage{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .stage::-webkit-scrollbar{display:none}
+  .stage button{position:relative;flex:0 0 100%;scroll-snap-align:start;border:0;padding:0;background:var(--surface);cursor:zoom-in;aspect-ratio:3/4;overflow:hidden}
+  .stage img{transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .5s}
+  @media(hover:hover){.stage button:hover img{transform:scale(1.03)}}
+  .pager{position:absolute;right:var(--pad);bottom:14px;display:flex;gap:6px;align-items:center}
+  .pager i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);transition:width .3s,background .3s}
+  .pager i.on{width:18px;border-radius:3px;background:#fff}
+  @media(min-width:900px){
+    .gallery{margin:0}
+    .stage{display:grid;grid-template-columns:1fr 1fr;gap:10px;overflow:visible}
+    .stage button:first-child{grid-column:1/-1;aspect-ratio:4/5}
+    .stage button:last-child:nth-child(even){grid-column:1/-1;aspect-ratio:16/10}
+    html.js .stage button{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+    html.js .stage button.seen{opacity:1;transform:none}
+    .pager{display:none}
   }
-  .product__image { flex: 0 0 88%; aspect-ratio: 4 / 5; scroll-snap-align: center; overflow: hidden; }
-  .product__image img { width: 100%; height: 100%; object-fit: cover; }
-  .product__info { display: flex; flex-direction: column; gap: 18px; max-width: 520px; }
-  .product__titles { display: flex; flex-direction: column; gap: 4px; }
-  .product__vendor { margin: 0; font-weight: 700; }
-  .product__title { font-size: clamp(32px, 7vw, 48px); }
-  .product__size { margin: 4px 0 0; font-size: 17px; }
-  .product__price { margin: 0; font-stretch: 125%; font-weight: 700; font-size: 22px; }
-  .product__note { margin: -6px 0 0; font-size: 14px; }
-  .product__sold { margin: 0; font-size: 64px; align-self: flex-start; }
-  .product__desc p { margin: 0 0 12px; }
-  .product__block { border-top: 2px solid var(--ink); padding-top: 14px; display: flex; flex-direction: column; gap: 12px; }
-  .product__block-title { font-size: 24px; }
-  .product__measures { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
-  .product__measures dt { font-size: 13px; }
-  .product__measures dd { margin: 2px 0 0; font-size: 34px; }
-  .product__condition-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .product__condition { color: var(--accent); font-weight: 600; }
-  .product__condition-text { margin: 0; }
-  .product__promise { font-size: 14px; }
-  .product__promise p { margin: 0; }
-  @media (min-width: 900px) {
-    .product { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: start; }
-    .product__media { flex-direction: column; overflow: visible; margin: 0; padding: 0; }
-    .product__image { flex: none; width: 100%; }
-    .product__info { position: sticky; top: 24px; }
-  }
+  .info{padding-bottom:8px}
+  @media(min-width:900px){.info{position:sticky;top:100px}}
+  .info .brand{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:0 0 10px}
+  .info h1{font:350 clamp(32px,3.4vw,48px)/1.04 var(--head);letter-spacing:-.02em;margin:0 0 16px}
+  .price-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .pprice{font:500 24px/1 var(--sans);font-variant-numeric:tabular-nums}
+  .one{display:inline-flex;align-items:center;gap:6px;background:var(--thread);font:600 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:7px 9px}
+  .specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:24px 0;border-block:1px solid var(--line)}
+  .specs div{padding:14px 0}
+  .specs div+div{padding-left:16px;border-left:1px solid var(--line)}
+  .specs dt{font:600 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
+  .specs dd{margin:0;font-weight:500}
+  .buy{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:24px}
+  .specs+.buy{margin-top:0}
+  .buy .btn{min-height:56px;position:relative;overflow:hidden}
+  .buy .go{display:inline-flex;gap:10px;align-items:center}
+  .buy .done{display:none}
+  .buy .btn.added{background:var(--denim);border-color:var(--denim);color:var(--paper);opacity:1;cursor:default}
+  .buy .btn.added .go{display:none}
+  .buy .btn.added .done{display:inline-flex;gap:8px;align-items:center;animation:p-in .35s cubic-bezier(.3,1.4,.5,1)}
+  @keyframes p-in{from{transform:translateY(60%);opacity:0}}
+  .icon-btn{width:56px;height:56px;border:1px solid var(--ink);background:none;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+  .icon-btn:hover{background:var(--ink);color:var(--paper)}
+  .buy .btn[disabled]:not(.added){background:var(--surface);border-color:var(--surface);color:var(--ink-2);cursor:default}
+  .hint{font-size:13px;color:var(--ink-2);margin:12px 0 0}
+  .after-add{display:none;margin-top:10px;font-size:14px}
+  .after-add.on{display:flex;gap:14px;align-items:center;animation:p-in .35s ease}
+  .info .desc{margin:28px 0 0}
+  .usp{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:8px;font-size:14px;color:var(--ink-2)}
+  .usp li{display:flex;gap:10px;align-items:center}
+  .usp .icon{width:16px;height:16px;color:var(--denim);stroke-width:2}
+  .measure{background:var(--denim);color:#F5EFE4;padding:22px;margin:28px 0 8px;display:grid;grid-template-columns:96px 1fr;gap:22px;align-items:center}
+  .measure.no-fig{grid-template-columns:1fr}
+  .measure h2{grid-column:1/-1;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--thread);margin:0}
+  .measure svg{width:100%;height:auto}
+  .measure svg path{fill:none;stroke:#F5EFE4;stroke-width:1.3}
+  .measure svg .m{stroke:var(--thread);stroke-width:1.5;stroke-dasharray:3 3;stroke-dashoffset:60;animation:dash 1.4s ease forwards .3s}
+  @keyframes dash{to{stroke-dashoffset:0}}
+  .measure svg text{font:600 9px var(--sans);fill:var(--thread)}
+  .mlist{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin:0}
+  .mlist div{display:flex;justify-content:space-between;border-bottom:1px solid rgba(245,239,228,.2);padding-bottom:5px;font-size:14px}
+  .mlist dt{color:#C9D2E1}.mlist dd{margin:0;font-variant-numeric:tabular-nums}
+  .mlist .k{color:var(--thread);font-weight:600;margin-right:6px}
+  @media(max-width:599px){.mlist{grid-template-columns:1fr}}
+  .acc{margin-top:18px;border-top:1px solid var(--line)}
+  .acc details{border-bottom:1px solid var(--line)}
+  .acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:17px 0;font-weight:500;cursor:pointer}
+  .acc summary::-webkit-details-marker{display:none}
+  .acc summary .icon{transition:transform .3s}
+  .acc details[open] summary .icon{transform:rotate(45deg)}
+  .acc details>div{padding:0 0 18px;color:var(--ink-2);animation:p-in .3s ease}
+  .acc details>div p{margin:0 0 8px}
+  .cond{display:flex;gap:4px;margin:2px 0 12px;max-width:240px}
+  .cond i{flex:1;height:5px;background:var(--line)}
+  .cond i.on{background:var(--ink)}
+  .prep{margin-top:clamp(64px,8vw,104px);background:var(--cognac);color:#F7EDE3;display:grid}
+  .prep figure{position:relative;min-height:240px;overflow:hidden}
+  .prep figure img,.prep figure .placeholder{position:absolute;inset:0}
+  .prep .body{padding:clamp(36px,4vw,64px) var(--pad);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px}
+  .prep .eyebrow{color:#F2C58A}
+  .prep h2{font:330 clamp(34px,3.8vw,56px)/.98 var(--head);letter-spacing:-.025em;margin:0}
+  .prep h2 em{font-style:italic}
+  .prep p{color:#F0DCCB;margin:0 0 6px;max-width:42ch}
+  @media(min-width:900px){.prep{grid-template-columns:5fr 7fr}.prep .body{padding-right:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}}
+  .sticky-buy{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:1px solid var(--line);padding:10px var(--pad) 12px;display:flex;gap:14px;align-items:center;transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .sticky-buy.on{transform:none}
+  .sticky-buy img{width:40px;height:52px;object-fit:cover}
+  .sticky-buy .t{flex:1;font-size:13px;line-height:1.3;color:var(--ink-2)}
+  .sticky-buy .t b{display:block;font-size:15px;color:var(--ink);font-weight:500}
+  .sticky-buy .btn{min-height:46px;padding:0 18px}
+  @media(min-width:900px){.sticky-buy{display:none}}
+  dialog.pzoom{border:0;padding:0;max-width:100vw;max-height:100vh;width:100vw;height:100vh;background:rgba(14,18,32,.96)}
+  dialog.pzoom::backdrop{background:transparent}
+  dialog.pzoom img{width:100%;height:100%;object-fit:contain}
+  dialog.pzoom .x{position:absolute;top:14px;right:14px;background:var(--paper);border:0;width:46px;height:46px;display:grid;place-items:center;cursor:pointer}
+  dialog.pzoom .nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;background:var(--paper);border:0;display:grid;place-items:center;cursor:pointer}
+  dialog.pzoom .nav.p{left:14px}
+  dialog.pzoom .nav.p svg{transform:scaleX(-1)}
+  dialog.pzoom .nav.n{right:14px}
+  @media(prefers-reduced-motion:reduce){html.js .stage button{opacity:1;transform:none}.measure svg .m{animation:none;stroke-dashoffset:0}}
 {% endstylesheet %}
 
 {% schema %}
 {
   "name": "Plagg",
   "settings": [
+    { "type": "text", "id": "usp", "label": "Löfte under beskrivningen", "default": "Fri lagning av plagg köpta hos oss" },
+    { "type": "url", "id": "finds_link", "label": "Länk till Previous Finds (visas när plagget är sålt)" },
+    { "type": "header", "content": "Repair-band" },
+    { "type": "image_picker", "id": "repair_image", "label": "Bild" },
+    { "type": "text", "id": "repair_eyebrow", "label": "Liten text", "default": "881 Repair" },
+    { "type": "text", "id": "repair_heading", "label": "Rubrik", "default": "Går något sönder?" },
+    { "type": "text", "id": "repair_heading_em", "label": "Rubrik, kursiv del", "default": "Vi lagar det." },
+    { "type": "text", "id": "repair_text", "label": "Text", "default": "Plagg köpta hos oss lagar vi gratis." },
+    { "type": "text", "id": "repair_button", "label": "Knapp", "default": "Så funkar repair" },
+    { "type": "url", "id": "repair_link", "label": "Knappens länk" }
+  ],
+  "blocks": [
     {
-      "type": "richtext",
-      "id": "promise",
-      "label": "Löften under plagget",
-      "default": "<p>14 dagars ångerrätt. Fri frakt från två plagg.</p>"
+      "type": "info",
+      "name": "Utfällbar rad",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Rubrik", "default": "Frakt och retur" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "text", "id": "link_text", "label": "Länktext" },
+        { "type": "url", "id": "link", "label": "Länk" }
+      ]
     }
   ]
 }

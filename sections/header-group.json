@@ -2,7 +2,16 @@
   "type": "header",
   "name": "Sidhuvud",
   "sections": {
-    "header": { "type": "header", "settings": {} }
+    "header": {
+      "type": "header",
+      "blocks": {
+        "usp_1": { "type": "usp", "settings": { "text": "Ett exemplar av varje plagg" } },
+        "usp_2": { "type": "usp", "settings": { "text": "Fri lagning av plagg köpta hos oss" } },
+        "usp_3": { "type": "usp", "settings": { "text": "Drop 01 släpps 27 december kl 19" } }
+      },
+      "block_order": ["usp_1", "usp_2", "usp_3"],
+      "settings": { "menu": "main-menu" }
+    }
   },
   "order": ["header"]
 }

@@ -2,7 +2,16 @@
   "type": "footer",
   "name": "Sidfot",
   "sections": {
-    "footer": { "type": "footer", "settings": {} }
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "col_1": { "type": "menu", "settings": { "heading": "Handla" } },
+        "col_2": { "type": "menu", "settings": { "heading": "Repair" } },
+        "col_3": { "type": "menu", "settings": { "heading": "Hjälp" } }
+      },
+      "block_order": ["col_1", "col_2", "col_3"],
+      "settings": {}
+    }
   },
   "order": ["footer"]
 }

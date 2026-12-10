@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "881 Denim",
-    "theme_version": "0.1.0",
+    "theme_version": "0.2.0",
     "theme_author": "881 Denim",
     "theme_documentation_url": "https://github.com/w1lliam881/881-website",
     "theme_support_url": "https://github.com/w1lliam881/881-website"
@@ -10,8 +10,7 @@
   {
     "name": "Varumärke",
     "settings": [
-      { "type": "text", "id": "logo_text", "label": "Logotyp (text i stämpeln)", "default": "881 Denim" },
-      { "type": "color", "id": "accent_color", "label": "Accentfärg", "default": "#24305E" }
+      { "type": "image_picker", "id": "logo", "label": "Logotyp", "info": "Lämna tom för att visa 881-lappen som följer med temat." }
     ]
   }
 ]

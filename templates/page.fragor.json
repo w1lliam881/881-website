@@ -1,0 +1,127 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-help",
+      "blocks": {
+        "b1": {
+          "type": "faq_heading",
+          "settings": {
+            "heading": "Köpa"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "Varför finns det bara ett av varje plagg?",
+            "answer": "<p>Varje plagg väljs ut ett och ett. När det är sålt är det borta, och det kommer inte tillbaka.</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "Kan jag reservera ett plagg?",
+            "answer": "<p>Nej. Plagget är ditt först när du har betalat, även om det ligger i din varukorg.</p>"
+          }
+        },
+        "b4": {
+          "type": "question",
+          "settings": {
+            "question": "Hur betalar jag?",
+            "answer": "<p>Du betalar i Shopifys kassa.</p>"
+          }
+        },
+        "b5": {
+          "type": "faq_heading",
+          "settings": {
+            "heading": "Storlek och skick"
+          }
+        },
+        "b6": {
+          "type": "question",
+          "settings": {
+            "question": "Hur vet jag att plagget passar?",
+            "answer": "<p>Alla plagg är uppmätta liggande, i centimeter. Måtten står på varje plaggsida. Jämför med ett plagg du redan har och som sitter bra. <a href=\"/pages/sa-mater-vi\">Så mäter vi</a>.</p>"
+          }
+        },
+        "b7": {
+          "type": "question",
+          "settings": {
+            "question": "Hur beskriver ni skicket?",
+            "answer": "<p>Varje plagg har en skickbeskrivning och bilder på slitage, lagningar och eventuella fläckar.</p>"
+          }
+        },
+        "b8": {
+          "type": "faq_heading",
+          "settings": {
+            "heading": "Frakt och retur"
+          }
+        },
+        "b9": {
+          "type": "question",
+          "settings": {
+            "question": "Vad kostar frakten?",
+            "answer": "<p>Frakten är fri när du köper två plagg eller fler. För ett plagg visas priset i kassan.</p>"
+          }
+        },
+        "b10": {
+          "type": "question",
+          "settings": {
+            "question": "Kan jag lämna tillbaka?",
+            "answer": "<p>Ja, du har 14 dagars ångerrätt från att du har fått plagget. Du betalar returfrakten. <a href=\"/pages/frakt-och-retur\">Frakt och retur</a>.</p>"
+          }
+        },
+        "b11": {
+          "type": "faq_heading",
+          "settings": {
+            "heading": "Repair"
+          }
+        },
+        "b12": {
+          "type": "question",
+          "settings": {
+            "question": "Lagar ni jeans?",
+            "answer": "<p>Ja. Plagg köpta hos oss lagar vi gratis, andra jeans mot en kostnad. Läs mer på <a href=\"/pages/repair\">repair-sidan</a>.</p>"
+          }
+        },
+        "b13": {
+          "type": "question",
+          "settings": {
+            "question": "Kommer sålda plagg tillbaka?",
+            "answer": "<p>Nej. Varje plagg finns i ett exemplar. Sålda plagg visas under <a href=\"/collections/previous-finds\">Previous Finds</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13"
+      ],
+      "settings": {
+        "menu": "hjalp",
+        "heading": "Frågor och <em>svar</em>",
+        "lead": "Det mesta folk undrar över, samlat på ett ställe.",
+        "show_topics": true
+      }
+    },
+    "cta": {
+      "type": "help-cta",
+      "settings": {
+        "button_url": "/pages/kontakt"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "cta"
+  ]
+}

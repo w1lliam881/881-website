@@ -1,0 +1,61 @@
+{%- liquid
+  assign c = section.settings.collection
+  assign all_url = c.url | default: routes.all_products_collection_url
+-%}
+<section class="latest" id="senaste" aria-labelledby="lat-{{ section.id }}" data-rail-root>
+  <div class="wrap sec-head">
+    <div><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2 class="h1" id="lat-{{ section.id }}" style="margin-top:10px">{{ section.settings.heading }}</h2></div>
+    <div class="rail-ctl"><a class="link" href="{{ all_url }}">{{ section.settings.all_text }}</a>
+      <button class="prev" type="button" data-rail="-1" aria-label="{{ 'general.previous' | t }}"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="next" type="button" data-rail="1" aria-label="{{ 'general.next' | t }}"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+  </div>
+  <div class="rail edge" data-rail-track>
+    {%- if section.settings.tile_heading != blank -%}
+      <a class="tile zoom" href="{{ section.settings.tile_link | default: all_url }}">{% render 'image', image: section.settings.tile_image, sizes: '600px' %}<div><h3>{{ section.settings.tile_heading }}</h3><span>{{ section.settings.tile_link_text }}</span></div></a>
+    {%- endif -%}
+    {%- assign shown = 0 -%}
+    {%- for product in c.products limit: 24 -%}
+      {%- if product.available -%}
+        {%- liquid
+          assign is_new = false
+          if shown < 2
+            assign is_new = true
+          endif
+          assign shown = shown | plus: 1
+        -%}
+        {% render 'product-card', product: product, is_new: is_new, sizes: '300px' %}
+      {%- endif -%}
+      {%- if shown >= section.settings.limit -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  </div>
+  <div class="wrap"><div class="progress" aria-hidden="true"><i data-rail-bar></i></div></div>
+</section>
+
+{% stylesheet %}
+  .latest{padding-block:clamp(64px,8vw,112px) 0}
+  .rail .tile{position:relative;width:min(84vw,calc(var(--cw)*2 + var(--g)));height:calc(var(--cw)*4/3);background:var(--indigo);color:#F5EFE4;text-decoration:none;overflow:hidden}
+  .rail .tile img,.rail .tile .placeholder{position:absolute;inset:0}
+  .rail .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,26,0) 35%,rgba(10,14,26,.6))}
+  .rail .tile div{position:absolute;z-index:1;left:24px;right:24px;bottom:22px}
+  .rail .tile h3{font:350 clamp(28px,2.6vw,40px)/1.02 var(--head);letter-spacing:-.02em;margin:0 0 14px;max-width:14ch}
+  .rail .tile span{font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--thread);padding-bottom:3px}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Nyinkommet",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Kollektion", "info": "Sortera kollektionen på senast tillagd." },
+    { "type": "range", "id": "limit", "label": "Antal plagg", "min": 4, "max": 16, "step": 1, "default": 10 },
+    { "type": "text", "id": "eyebrow", "label": "Liten text", "default": "Nyinkommet" },
+    { "type": "text", "id": "heading", "label": "Rubrik", "default": "Senaste plaggen" },
+    { "type": "text", "id": "all_text", "label": "Länktext", "default": "Se alla plagg" },
+    { "type": "header", "content": "Bildruta först i raden" },
+    { "type": "image_picker", "id": "tile_image", "label": "Bild" },
+    { "type": "text", "id": "tile_heading", "label": "Rubrik", "default": "Varje plagg finns i ett exemplar." },
+    { "type": "text", "id": "tile_link_text", "label": "Länktext", "default": "Hela shopen" },
+    { "type": "url", "id": "tile_link", "label": "Länk" }
+  ],
+  "presets": [{ "name": "Nyinkommet" }]
+}
+{% endschema %}

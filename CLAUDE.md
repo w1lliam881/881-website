@@ -4,9 +4,9 @@ Guidance for Claude when working in this repository. Keep it short and update it
 
 ## Project overview
 
-- Website for **881 Denim** (short form **881**), an independent fashion and vintage concept. Unique garments, sourced one by one in Japan, released in curated drops.
+- Website for **881 Denim** (short form **881**), an independent fashion and vintage concept. Unique garments, sourced one by one, released in curated drops.
 - Not a pure denim shop: denim is an important part of the range, but the identity must hold a broader selection of interesting fashion.
-- Status (8 December 2026): planning. Three visual directions have been sketched; **none is chosen yet**.
+- Status (10 December 2026): the v5 design (all pages) is approved by the owner and is being built into the Liquid theme.
 - Background: the owner's knowledge export (company, brand, audience, business model, products, marketing). It lives in `docs/kunskap/` (start with its `README.md`). Respect its markers [SAKNAS], [OSÄKERT], [VÄNTAR PÅ SVAR] and "Intern".
 
 ## Decisions so far
@@ -15,6 +15,8 @@ Guidance for Claude when working in this repository. Keep it short and update it
 - First drop on the site: **Sunday 27 December 2026 at 19:00**. Features needed for that drop come before future extras.
 - Do not activate real payments or open the store for sale until the seller details, payment account and legal setup are confirmed by the owner.
 - Unique items: stock is always 1. An item is listed in one place at a time (site first for 7 days, then Plick, Tradera or Vinted).
+- Never mention Japan anywhere on the site (copy, product texts, alt texts, metadata).
+- Write "hos oss", never "hos 881", in site copy. Campaign photos from other brands or photographers must never be shipped in the theme: use image settings.
 - Never link between the site and Vinted. The owner sets all prices. Do not show the owner, partner, town or start year in brand copy.
 
 ## Working principles

@@ -1,0 +1,56 @@
+{%- assign c = section.settings.collection -%}
+<section class="feat on-dark" aria-labelledby="feat-{{ section.id }}">
+  <figure class="wipe" data-reveal>{% render 'image', image: section.settings.image, sizes: '(min-width: 900px) 42vw, 100vw', position: '50% 30%' %}</figure>
+  <div class="body">
+    <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    <h2 class="h1" id="feat-{{ section.id }}">{{ section.settings.heading }}</h2>
+    {%- if section.settings.lead != blank -%}<p class="lead">{{ section.settings.lead }}</p>{%- endif -%}
+    <div class="cards">
+      {%- assign shown = 0 -%}
+      {%- for product in c.products limit: 12 -%}
+        {%- if product.available -%}
+          {% render 'product-card', product: product, sizes: '(min-width: 900px) 18vw, 62vw' %}
+          {%- assign shown = shown | plus: 1 -%}
+          {%- if shown == 3 -%}{%- break -%}{%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <a class="link more" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.link_text }}</a>
+  </div>
+</section>
+
+{% stylesheet %}
+  .feat{background:var(--denim);color:#F5EFE4;margin-top:clamp(64px,8vw,112px);display:grid}
+  .feat figure{position:relative;min-height:420px}
+  .feat figure img,.feat figure .placeholder{position:absolute;inset:0}
+  .feat .body{padding:clamp(48px,6vw,96px) var(--pad)}
+  .feat .eyebrow{color:var(--thread)}
+  .feat h2{margin:12px 0 14px}
+  .feat .lead{color:#D5DCE8;margin-bottom:36px}
+  .feat .cards{display:grid;grid-auto-flow:column;grid-auto-columns:62vw;gap:14px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-snap-type:x mandatory}
+  .feat .cards>*{scroll-snap-align:start}
+  .feat .more{display:inline-block;margin-top:36px;color:#F5EFE4}
+  @media(min-width:900px){
+    .feat{grid-template-columns:5fr 7fr}
+    .feat .body{padding-right:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
+    .feat .cards{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0;padding:0;overflow:visible}
+    .feat .cards>:nth-child(2){margin-top:64px}
+    .feat .cards>:nth-child(3){margin-top:128px}
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Utvalt",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Kollektion med utvalda plagg", "info": "De tre första plaggen som finns kvar visas." },
+    { "type": "image_picker", "id": "image", "label": "Bild" },
+    { "type": "text", "id": "eyebrow", "label": "Liten text", "default": "Utvalt" },
+    { "type": "text", "id": "heading", "label": "Rubrik", "default": "Plagg vi tycker lite extra om." },
+    { "type": "text", "id": "lead", "label": "Text", "default": "Ett urval ur shopen just nu." },
+    { "type": "text", "id": "link_text", "label": "Länktext", "default": "Till shopen" },
+    { "type": "url", "id": "link", "label": "Länk" }
+  ],
+  "presets": [{ "name": "Utvalt" }]
+}
+{% endschema %}

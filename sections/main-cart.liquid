@@ -1,77 +1,363 @@
-<section class="cart page-width">
-  <h1 class="cart__heading">{{ 'cart.title' | t }}</h1>
+{%- liquid
+  assign buyable = 0
+  assign sold_lines = 0
+  for item in cart.items
+    if item.variant.available
+      assign buyable = buyable | plus: item.quantity
+    else
+      assign sold_lines = sold_lines | plus: 1
+    endif
+  endfor
+  assign in_cart_ids = cart.items | map: 'product_id'
+-%}
+<div class="wrap" data-cart-root data-section="{{ section.id }}">
+  <nav class="crumbs ccrumbs" aria-label="{{ 'general.breadcrumbs' | t }}"><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a> / {{ 'cart.title' | t }}</nav>
+  <div class="page-h"><h1>{{ 'cart.title' | t }}</h1>{%- if cart.item_count > 0 -%}<span class="n">{{ 'cart.count' | t: count: cart.item_count }}</span>{%- endif -%}</div>
 
   {%- if cart.item_count > 0 -%}
-    {%- form 'cart', cart, class: 'cart__form' -%}
-      <ul class="cart__items" role="list">
-        {%- for item in cart.items -%}
-          <li class="cart__item">
-            <a href="{{ item.url }}" class="cart__thumb slot">
-              {%- if item.image -%}
-                {{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: item.product.title }}
-              {%- endif -%}
-            </a>
-            <div class="cart__item-info">
-              {%- if item.vendor != blank -%}<span class="cart__vendor">{{ item.vendor }}</span>{%- endif -%}
-              <a href="{{ item.url }}">{{ item.product.title }}</a>
-              {%- unless item.variant.title == 'Default Title' -%}
-                <span class="muted">{{ item.variant.title }}</span>
-              {%- endunless -%}
-              <a href="{{ item.url_to_remove }}" class="cart__remove">{{ 'cart.remove' | t }}</a>
-            </div>
-            <span class="cart__price">{{ item.final_line_price | money }}</span>
-          </li>
-        {%- endfor -%}
-      </ul>
-
-      <div class="cart__summary">
-        <div class="cart__total">
-          <span>{{ 'cart.subtotal' | t }}</span>
-          <span class="cart__total-value">{{ cart.total_price | money }}</span>
-        </div>
-        {%- if cart.item_count < 2 -%}
-          <p class="cart__shipping muted">{{ 'cart.free_shipping_hint' | t }}</p>
-        {%- else -%}
-          <p class="cart__shipping">{{ 'cart.free_shipping' | t }}</p>
-        {%- endif -%}
-        <p class="cart__note muted">{{ 'cart.not_reserved' | t }}</p>
-        <button type="submit" name="checkout" class="button button--accent button--full">{{ 'cart.checkout' | t }}</button>
+    <ol class="steps" aria-label="{{ 'cart.steps' | t }}"><li class="on" aria-current="step"><b>1</b>{{ 'cart.title' | t }}</li><i></i><li><b>2</b>{{ 'cart.step_checkout' | t }}</li><i></i><li><b>3</b>{{ 'cart.step_done' | t }}</li></ol>
+    <div data-undo-slot></div>
+    {%- form 'cart', cart, class: 'cart', id: 'cart' -%}
+      <div>
+        <ul class="lines">
+          {%- for item in cart.items -%}
+            {%- liquid
+              assign size = item.variant.title
+              if size == 'Default Title'
+                assign size = item.product.metafields.custom.storlek.value
+              endif
+              assign sold = false
+              if item.variant.available == false
+                assign sold = true
+              endif
+            -%}
+            <li class="line{% if sold %} sold{% endif %}" style="--i:{{ forloop.index0 }}" data-line="{{ item.variant_id }}">
+              <a class="img" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+                {%- if item.image -%}{{ item.image | image_url: width: 300 | image_tag: alt: '', loading: 'lazy', data-fly: '' }}{%- endif -%}
+              </a>
+              <div>
+                {%- if item.vendor != blank -%}<p class="brand">{{ item.vendor }}</p>{%- endif -%}
+                <a class="t" href="{{ item.url }}">{{ item.product.title }}</a>
+                {%- capture specs -%}
+                  {%- if size != blank -%}{{ 'product.size' | t }} {{ size }}{%- endif -%}
+                  {%- if item.product.metafields.custom.passform != blank %} · {{ item.product.metafields.custom.passform.value }}{%- endif -%}
+                  {%- if item.product.metafields.custom.skick != blank %} · {{ 'product.condition' | t }}: {{ item.product.metafields.custom.skick.value }}{%- endif -%}
+                {%- endcapture -%}
+                {%- if specs != blank -%}<p class="s">{{ specs }}</p>{%- endif -%}
+                <span class="one">{% if sold %}{{ 'product.sold' | t }}{% else %}{{ 'product.one_of_one' | t }}{% endif %}</span>
+                {%- unless sold -%}<p class="when" data-when="{{ item.variant_id }}" hidden><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span></span></p>{%- endunless -%}
+                <a class="rm" href="{{ item.url_to_remove }}" data-rm="{{ item.key }}" data-variant="{{ item.variant_id }}" data-title="{{ item.product.title | escape }}">{{ 'cart.remove' | t }}</a>
+              </div>
+              <div class="p">{% if sold %}{{ 'product.sold' | t }}{% else %}{{ item.final_line_price | money }}{% endif %}</div>
+              {%- if sold -%}<p class="sold-msg">{{ 'cart.sold_message' | t }}</p>{%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+        <div class="keep"><a class="link" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a></div>
       </div>
+      <aside class="sum" aria-labelledby="sum-{{ section.id }}"><h2 id="sum-{{ section.id }}">{{ 'cart.summary' | t }}</h2>
+        <dl>
+          <div><dt>{{ 'cart.subtotal_count' | t: count: buyable }}</dt><dd>{{ cart.items_subtotal_price | money }}</dd></div>
+          {%- for discount in cart.cart_level_discount_applications -%}
+            <div><dt>{{ discount.title }}</dt><dd>−{{ discount.total_allocated_amount | money }}</dd></div>
+          {%- endfor -%}
+          <div><dt>{{ 'cart.shipping' | t }}</dt><dd>{{ 'cart.shipping_at_checkout' | t }}</dd></div>
+          <div class="tot"><dt>{{ 'cart.total' | t }}</dt><dd data-total>{{ cart.total_price | money }}</dd></div>
+        </dl>
+        <button class="btn btn--full" type="submit" name="checkout" data-pay{% if buyable == 0 %} disabled{% endif %}>{{ 'cart.checkout' | t }}</button>
+        <p class="secure"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>{{ 'cart.secure' | t }}</p>
+        <p class="warn"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>{{ 'cart.not_reserved' | t }}</span></p>
+        {%- if section.settings.usp != blank -%}<ul class="usp"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{{ section.settings.usp }}</li></ul>{%- endif -%}
+        <details class="code"><summary>{{ 'cart.discount_question' | t }} <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>{{ 'cart.discount_answer' | t }}</p></details>
+      </aside>
     {%- endform -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="perks">
+        {%- for block in section.blocks -%}
+          <div {{ block.shopify_attributes }}><span class="ic"><svg class="icon" aria-hidden="true"><use href="#{{ block.settings.icon }}"/></svg></span><p><b>{{ block.settings.title }}</b><span>{{ block.settings.text }}</span></p></div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- assign recs = section.settings.recs_collection -%}
+    {%- if recs != blank -%}
+      {%- capture rec_cards -%}
+        {%- assign shown = 0 -%}
+        {%- for product in recs.products limit: 30 -%}
+          {%- unless product.available == false or in_cart_ids contains product.id -%}
+            <div class="quick">
+              {% render 'product-card', product: product, sizes: '(min-width: 900px) 22vw, 62vw' %}
+              {%- form 'product', product, data-add: '', data-fly: '' -%}
+                <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                <button class="add" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>{{ 'product.add_to_cart' | t }}</button>
+              {%- endform -%}
+            </div>
+            {%- assign shown = shown | plus: 1 -%}
+            {%- if shown == 4 -%}{%- break -%}{%- endif -%}
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if shown > 0 -%}
+        <section class="recs" aria-labelledby="rec-{{ section.id }}">
+          <div class="sec-head"><div><p class="eyebrow">{{ 'cart.more' | t }}</p><h2 class="h2" id="rec-{{ section.id }}" style="margin-top:8px">{{ section.settings.recs_heading }}</h2></div><a class="link" href="{{ routes.all_products_collection_url }}">{{ 'product.to_shop' | t }}</a></div>
+          <div class="row">{{ rec_cards }}</div>
+        </section>
+      {%- endif -%}
+    {%- endif -%}
+    <section class="recs recent" aria-labelledby="rv-{{ section.id }}" data-recent="{{ cart.items | map: 'product' | map: 'handle' | join: ',' }}" hidden>
+      <div class="sec-head"><h2 class="h3" id="rv-{{ section.id }}">{{ 'cart.recently_viewed' | t }}</h2></div>
+      <div class="row" data-recent-row></div>
+    </section>
+
+    <div class="paybar" data-paybar aria-hidden="true"><div class="t">{{ 'cart.total' | t }}<b>{{ cart.total_price | money }}</b></div><button class="btn" type="submit" form="cart" name="checkout" tabindex="-1"{% if buyable == 0 %} disabled{% endif %}>{{ 'cart.checkout' | t }}</button></div>
   {%- else -%}
-    <p>{{ 'cart.empty' | t }}</p>
-    <a href="{{ routes.all_products_collection_url }}" class="button">{{ 'cart.continue' | t }}</a>
+    <div class="cart-empty">
+      <div class="box">
+        <figure>{% render 'image', image: section.settings.empty_image, sizes: '(min-width: 900px) 40vw, 100vw' %}</figure>
+        <div class="body"><h2>{{ 'cart.empty' | t }}</h2><p>{{ 'cart.empty_text' | t }}</p><a class="btn btn--light" href="{{ routes.all_products_collection_url }}">{{ 'product.to_shop' | t }}</a></div>
+      </div>
+      {%- if section.settings.recs_collection != blank -%}
+        <div>
+          <div class="sec-head"><h2 class="h2">{{ 'cart.latest' | t }}</h2><a class="link" href="{{ routes.all_products_collection_url }}">{{ 'cart.see_all' | t }}</a></div>
+          <div class="grid">
+            {%- assign shown = 0 -%}
+            {%- for product in section.settings.recs_collection.products limit: 20 -%}
+              {%- if product.available -%}
+                {% render 'product-card', product: product %}
+                {%- assign shown = shown | plus: 1 -%}
+                {%- if shown == 4 -%}{%- break -%}{%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
   {%- endif -%}
-</section>
+</div>
+
+<script>
+  (() => {
+    const T = window.theme;
+    let undo = null, undoT, lastTotal = null;
+    const ago = t => {
+      const m = Math.round((Date.now() - t) / 60000);
+      const L = {{ 'cart.ago' | t | json }};
+      return m < 1 ? L.split('|')[0] : m < 60 ? L.split('|')[1].replace('{n}', m) : m < 1440 ? L.split('|')[2].replace('{n}', Math.round(m / 60)) : L.split('|')[3].replace('{n}', Math.round(m / 1440));
+    };
+    const undoText = {{ 'cart.removed' | t: title: '{title}' | json }};
+    const undoBtn = {{ 'cart.undo' | t | json }};
+
+    const rerender = async () => {
+      const root = document.querySelector('[data-cart-root]');
+      const html = await fetch(`${T.routes.cart}?section_id=${root.dataset.section}`).then(r => r.text());
+      const next = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-cart-root]');
+      const total = next.querySelector('[data-total]')?.textContent;
+      root.innerHTML = next.innerHTML;
+      init(total);
+    };
+
+    function init(total) {
+      const root = document.querySelector('[data-cart-root]');
+      const count = root.querySelectorAll('[data-line]').length;
+      T.cart.get().then(c => T.setCount(c.item_count));
+      const times = T.cart.times();
+      root.querySelectorAll('[data-when]').forEach(p => {
+        const t = times[p.dataset.when];
+        if (t) { p.querySelector('span').textContent = ago(t); p.hidden = false; }
+      });
+      if (undo) {
+        const slot = root.querySelector('[data-undo-slot]') || root.querySelector('.page-h');
+        const bar = document.createElement('div');
+        bar.className = 'undo'; bar.setAttribute('role', 'status');
+        bar.innerHTML = `<span></span><button type="button"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg></button>`;
+        bar.querySelector('span').textContent = undoText.replace('{title}', undo.title);
+        bar.querySelector('button').append(undoBtn);
+        bar.querySelector('button').addEventListener('click', async () => {
+          const u = undo; undo = null; clearTimeout(undoT);
+          try { await T.cart.add(u.variant, 1); T.cart.stamp(u.variant); } catch { T.say(T.t.sold_out); }
+          await rerender();
+          root.querySelector(`[data-line="${u.variant}"]`)?.classList.add('new');
+        });
+        slot.after ? slot.after(bar) : slot.append(bar);
+      }
+      root.querySelectorAll('[data-rm]').forEach(a => a.addEventListener('click', async e => {
+        e.preventDefault();
+        const li = a.closest('.line');
+        if (!T.calm) { li.classList.add('gone'); await new Promise(r => setTimeout(r, 260)); }
+        try { await T.cart.change(a.dataset.rm, 0); } catch { li.classList.remove('gone'); T.say(T.t.error); return; }
+        T.cart.unstamp(a.dataset.variant);
+        undo = { variant: Number(a.dataset.variant), title: a.dataset.title };
+        clearTimeout(undoT);
+        undoT = setTimeout(() => { undo = null; document.querySelector('.undo')?.remove(); }, 8000);
+        await rerender();
+        T.say({{ 'cart.removed_toast' | t | json }});
+      }));
+      const tot = root.querySelector('[data-total]');
+      if (tot && total !== undefined && lastTotal !== null && lastTotal !== tot.textContent && !T.calm) tot.classList.add('pop');
+      lastTotal = tot ? tot.textContent : null;
+
+      const pay = root.querySelector('.sum [data-pay]'), bar = root.querySelector('[data-paybar]');
+      if (pay && bar) new IntersectionObserver(([e]) => {
+        const on = !e.isIntersecting;
+        bar.classList.toggle('on', on);
+        bar.setAttribute('aria-hidden', !on);
+        bar.querySelector('button').tabIndex = on ? 0 : -1;
+      }).observe(pay);
+
+      const recent = root.querySelector('[data-recent]');
+      if (recent) {
+        const skip = recent.dataset.recent.split(',');
+        const handles = T.seen.get().filter(h => !skip.includes(h)).slice(0, 6);
+        Promise.all(handles.map(h => fetch(`${T.routes.root.replace(/\/$/, '')}/products/${h}?section_id=card`).then(r => r.ok ? r.text() : '').then(t => t && new DOMParser().parseFromString(t, 'text/html').querySelector('.shopify-section')?.innerHTML || '').catch(() => ''))).then(list => {
+          const html = list.filter(Boolean).join('');
+          if (!html) return;
+          recent.querySelector('[data-recent-row]').innerHTML = html;
+          recent.hidden = false;
+        });
+      }
+      if (count === 0) undo = null;
+    }
+
+    document.addEventListener('cart:added', async e => {
+      if (!e.target.closest('[data-cart-root]')) return;
+      await rerender();
+      const line = document.querySelector(`[data-line="${e.detail.id}"]`);
+      line && line.classList.add('new');
+      scrollTo({ top: 0, behavior: T.calm ? 'auto' : 'smooth' });
+    });
+    init();
+  })();
+</script>
 
 {% stylesheet %}
-  .cart { display: flex; flex-direction: column; gap: 28px; padding-top: 16px; max-width: 760px; }
-  .cart__heading { font-size: clamp(36px, 8vw, 56px); }
-  .cart__items { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
-  .cart__item {
-    display: grid;
-    grid-template-columns: 80px minmax(0, 1fr) auto;
-    gap: 14px;
-    align-items: start;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .cart__thumb { display: block; aspect-ratio: 3 / 4; overflow: hidden; }
-  .cart__thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .cart__item-info { display: flex; flex-direction: column; gap: 2px; font-size: 15px; }
-  .cart__item-info a { text-decoration: none; }
-  .cart__vendor { font-weight: 700; }
-  .cart__remove { margin-top: 6px; font-size: 14px; color: var(--muted); text-decoration: underline !important; min-height: 44px; display: inline-flex; align-items: center; }
-  .cart__price { font-weight: 600; }
-  .cart__summary { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
-  .cart__total { display: flex; justify-content: space-between; align-items: baseline; font-size: 18px; }
-  .cart__total-value { font-stretch: 125%; font-weight: 700; }
-  .cart__shipping, .cart__note { margin: 0; font-size: 14px; }
+  .ccrumbs{padding:18px 0 0}
+  .page-h{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:18px 0 32px}
+  .page-h h1{font:330 clamp(48px,6vw,88px)/.9 var(--head);letter-spacing:-.03em;margin:0}
+  .page-h .n{font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .cart{display:grid;gap:40px;padding-bottom:clamp(48px,5vw,72px)}
+  @media(min-width:900px){.cart{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(40px,5vw,72px);align-items:start}}
+  .lines{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+  .line{display:grid;grid-template-columns:96px 1fr auto;gap:16px 20px;padding:20px 0;border-bottom:1px solid var(--line);animation:line-in .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+  @keyframes line-in{from{opacity:0;transform:translateY(10px)}}
+  @media(min-width:600px){.line{grid-template-columns:128px 1fr auto}}
+  .line .img{position:relative;aspect-ratio:3/4;background:var(--surface);overflow:hidden;display:block}
+  .line .img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  @media(hover:hover){.line .img:hover img{transform:scale(1.04)}}
+  .line .brand{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:0 0 4px}
+  .line .t{font:350 22px/1.15 var(--head);text-decoration:none;display:inline-block;margin-bottom:8px}
+  .line .t:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  .line .s{font-size:14px;color:var(--ink-2);margin:0}
+  .line .one{display:inline-block;margin-top:10px;background:var(--thread);font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px}
+  .line .rm{display:block;width:max-content;margin-top:14px;padding:4px 0;font:500 13px var(--sans);color:var(--ink-2);text-underline-offset:3px}
+  .line .rm:hover{color:var(--ink)}
+  .line .p{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+  .line.gone{animation:none;transition:opacity .25s,transform .3s;opacity:0;transform:translateX(16px)}
+  .line.sold .img img{filter:grayscale(.9)}
+  .line.sold .t{color:var(--ink-2)}
+  .line.sold .one{background:var(--rust);color:var(--paper)}
+  .line.sold .p{color:var(--rust)}
+  .sold-msg{grid-column:1/-1;background:color-mix(in srgb,var(--rust) 9%,var(--bg));border-left:3px solid var(--rust);padding:10px 14px;font-size:14px;margin:0}
+  .keep{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:20px;font-size:14px}
+  .sum{background:var(--paper);border:1px solid var(--line);padding:clamp(22px,2.6vw,32px)}
+  @media(min-width:900px){.sum{position:sticky;top:96px}}
+  .sum h2{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:0 0 18px}
+  .sum dl{margin:0 0 22px}
+  .sum dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:15px}
+  .sum dt{color:var(--ink-2)}.sum dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
+  .sum .tot{border-top:1px solid var(--ink);margin-top:10px;padding-top:16px}
+  .sum .tot dt{color:var(--ink);font-weight:500}
+  .sum .tot dd{font:500 24px/1 var(--sans)}
+  .sum .btn{min-height:56px}
+  .sum .btn[disabled]{opacity:.4;cursor:default}
+  .warn{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;padding:12px 14px;background:color-mix(in srgb,var(--thread) 22%,var(--paper));font-size:13px;line-height:1.5}
+  .warn .icon{width:16px;height:16px;flex:none;margin-top:2px}
+  .sum .usp{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;font-size:13px;color:var(--ink-2)}
+  .sum .usp li{display:flex;gap:10px;align-items:center}
+  .sum .usp .icon{width:15px;height:15px;color:var(--denim);stroke-width:2}
+  .cart-empty{display:grid;gap:28px;padding:8px 0 clamp(56px,7vw,96px)}
+  .cart-empty .box{background:var(--denim);color:#F5EFE4;display:grid;overflow:hidden}
+  .cart-empty .box figure{position:relative;min-height:220px}
+  .cart-empty .box img,.cart-empty .box .placeholder{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cart-empty .box .body{padding:clamp(32px,4vw,56px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px}
+  .cart-empty .box h2{font:330 clamp(34px,3.6vw,52px)/1 var(--head);letter-spacing:-.025em;margin:0}
+  .cart-empty .box p{color:#D5DCE8;margin:0 0 6px}
+  @media(min-width:900px){.cart-empty .box{grid-template-columns:5fr 7fr}}
+  .cart-empty .sec-head{margin:28px 0 20px}
+  .paybar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:1px solid var(--line);padding:10px var(--pad) 12px;display:flex;gap:14px;align-items:center;transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .paybar.on{transform:none}
+  .paybar .t{flex:1;font-size:13px;color:var(--ink-2);line-height:1.3}
+  .paybar .t b{display:block;color:var(--ink);font-size:17px;font-weight:500}
+  .paybar .btn{min-height:46px;padding:0 22px}
+  @media(min-width:900px){.paybar{display:none}}
+  .steps{display:flex;align-items:center;gap:10px;list-style:none;margin:-8px 0 28px;padding:0;font-size:13px;color:var(--ink-3);flex-wrap:wrap}
+  .steps li{display:flex;align-items:center;gap:8px}
+  .steps b{width:22px;height:22px;border-radius:50%;border:1px solid currentColor;display:inline-grid;place-items:center;font:600 11px var(--sans)}
+  .steps .on{color:var(--ink);font-weight:500}.steps .on b{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .steps i{width:clamp(20px,4vw,48px);height:1px;background:var(--line)}
+  .line .when{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--ink-3);margin:8px 0 0}
+  .line .when[hidden]{display:none}
+  .line .when .icon{width:13px;height:13px}
+  .line.new{animation:line-in .5s cubic-bezier(.2,.7,.2,1) both,flash 1.6s ease .2s}
+  @keyframes flash{0%{background:transparent}20%{background:color-mix(in srgb,var(--thread) 25%,transparent)}100%{background:transparent}}
+  .undo{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--sky);padding:12px 16px;margin-bottom:14px;font-size:14px;animation:line-in .3s ease}
+  .undo button{display:inline-flex;gap:6px;align-items:center;border:0;background:none;font:600 13px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px}
+  .undo .icon{width:15px;height:15px}
+  .pop{display:inline-block;animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
+  @keyframes pop{40%{transform:scale(1.12)}}
+  .secure{display:flex;gap:8px;align-items:center;justify-content:center;font-size:12px;color:var(--ink-2);margin:12px 0 0}
+  .secure .icon{width:14px;height:14px}
+  .code{margin-top:16px;border-top:1px solid var(--line);font-size:14px}
+  .code summary{list-style:none;cursor:pointer;padding:14px 0 0;display:flex;justify-content:space-between;align-items:center}
+  .code summary::-webkit-details-marker{display:none}
+  .code summary .icon{width:16px;height:16px;transition:transform .3s}
+  .code[open] summary .icon{transform:rotate(45deg)}
+  .code p{margin:8px 0 0;color:var(--ink-2);font-size:13px}
+  .perks{display:grid;gap:1px;background:var(--line);border-block:1px solid var(--line);margin:0 0 clamp(56px,7vw,88px)}
+  .perks>div{background:var(--bg);padding:22px 4px;display:flex;gap:14px;align-items:center}
+  .perks p{margin:0}
+  .perks .ic{width:42px;height:42px;border-radius:50%;background:var(--denim);color:#F5EFE4;display:grid;place-items:center;flex:none}
+  .perks .ic .icon{width:18px;height:18px}
+  .perks b{display:block;font-weight:500}
+  .perks p span{font-size:13px;color:var(--ink-2)}
+  @media(min-width:900px){.perks{grid-template-columns:repeat(3,1fr)}.perks>div{padding:26px 24px}}
+  .recs{padding-bottom:clamp(56px,7vw,88px)}
+  .recs[hidden]{display:none}
+  .recs .row{display:grid;grid-auto-flow:column;grid-auto-columns:62vw;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .recs .row::-webkit-scrollbar{display:none}
+  .recs .row>*{scroll-snap-align:start}
+  @media(min-width:900px){.recs .row{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
+  .quick{display:flex;flex-direction:column;gap:10px}
+  .quick form{display:block}
+  .quick .add{width:100%;min-height:42px;border:1px solid var(--ink);background:none;font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;transition:background .2s,color .2s}
+  .quick .add:hover{background:var(--ink);color:var(--paper)}
+  .quick .add .icon{width:16px;height:16px}
+  .quick .add[disabled]{background:var(--denim);border-color:var(--denim);color:#F5EFE4}
+  .recent .row{grid-auto-columns:40vw}
+  @media(min-width:900px){.recent .row{grid-template-columns:repeat(6,minmax(0,1fr))}}
+  @media(prefers-reduced-motion:reduce){.line,.line.new,.undo,.pop{animation:none}}
 {% endstylesheet %}
 
 {% schema %}
 {
   "name": "Varukorg",
-  "settings": []
+  "settings": [
+    { "type": "text", "id": "usp", "label": "Löfte i sammanfattningen", "default": "Fri lagning av plagg köpta hos oss" },
+    { "type": "collection", "id": "recs_collection", "label": "Kollektion för förslag", "info": "Används för \"Passar bra ihop med\" och för tom varukorg." },
+    { "type": "text", "id": "recs_heading", "label": "Rubrik för förslag", "default": "Passar bra ihop med" },
+    { "type": "image_picker", "id": "empty_image", "label": "Bild när varukorgen är tom" }
+  ],
+  "blocks": [
+    {
+      "type": "perk",
+      "name": "Fördel",
+      "limit": 3,
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Ikon", "options": [ { "value": "i-check", "label": "Bock" }, { "value": "i-lock", "label": "Lås" }, { "value": "i-clock", "label": "Klocka" } ], "default": "i-check" },
+        { "type": "text", "id": "title", "label": "Rubrik", "default": "Ett exemplar av varje" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Varje plagg finns bara en gång." }
+      ]
+    }
+  ]
 }
 {% endschema %}
