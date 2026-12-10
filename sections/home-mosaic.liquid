@@ -1,6 +1,6 @@
 <section class="mosaic wrap" aria-labelledby="mos-{{ section.id }}">
   <div class="grid6">
-    <figure class="a zoom wipe" data-reveal>{% render 'image', image: section.settings.image_a, sizes: '(min-width: 900px) 28vw, 50vw' %}</figure>
+    <figure class="a zoom wipe" data-reveal>{% render 'image', image: section.settings.image_a, fallback: 'collars', sizes: '(min-width: 900px) 28vw, 50vw' %}</figure>
     <div class="say">
       <h2 id="mos-{{ section.id }}">{{ section.settings.heading }} <em>{{ section.settings.heading_em }}</em></h2>
       <ul>
@@ -9,9 +9,9 @@
         {%- endfor -%}
       </ul>
     </div>
-    <figure class="b zoom wipe" data-reveal>{% render 'image', image: section.settings.image_b, sizes: '(min-width: 900px) 22vw, 50vw' %}</figure>
-    <figure class="c zoom wipe" data-reveal>{% render 'image', image: section.settings.image_c, sizes: '(min-width: 900px) 22vw, 50vw' %}</figure>
-    <figure class="d zoom wipe" data-reveal>{% render 'image', image: section.settings.image_d, sizes: '(min-width: 900px) 28vw, 50vw' %}</figure>
+    <figure class="b zoom wipe" data-reveal>{% render 'image', image: section.settings.image_b, fallback: 'cuffs', sizes: '(min-width: 900px) 22vw, 50vw' %}</figure>
+    <figure class="c zoom wipe" data-reveal>{% render 'image', image: section.settings.image_c, fallback: 'label', sizes: '(min-width: 900px) 22vw, 50vw' %}</figure>
+    <figure class="d zoom wipe" data-reveal>{% render 'image', image: section.settings.image_d, fallback: 'herringbone', sizes: '(min-width: 900px) 28vw, 50vw' %}</figure>
   </div>
 </section>
 

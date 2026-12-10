@@ -1,5 +1,5 @@
 <section class="news" id="nyhetsbrev" aria-labelledby="news-{{ section.id }}">
-  <figure class="wipe" data-reveal>{% render 'image', image: section.settings.image, sizes: '(min-width: 900px) 50vw, 100vw' %}</figure>
+  <figure class="wipe" data-reveal>{% render 'image', image: section.settings.image, fallback: 'folded', sizes: '(min-width: 900px) 50vw, 100vw' %}</figure>
   <div class="body">
     <p class="eyebrow">{{ section.settings.eyebrow }}</p>
     <h2 class="h1" id="news-{{ section.id }}">{{ section.settings.heading }}</h2>

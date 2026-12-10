@@ -168,7 +168,7 @@
 
 {%- if section.settings.repair_heading != blank -%}
   <section class="prep" aria-labelledby="prep-{{ section.id }}">
-    <figure>{% render 'image', image: section.settings.repair_image, sizes: '(min-width: 900px) 42vw, 100vw' %}</figure>
+    <figure>{% render 'image', image: section.settings.repair_image, fallback: 'repair-front', sizes: '(min-width: 900px) 42vw, 100vw' %}</figure>
     <div class="body">
       <p class="eyebrow">{{ section.settings.repair_eyebrow }}</p>
       <h2 id="prep-{{ section.id }}">{{ section.settings.repair_heading }} <em>{{ section.settings.repair_heading_em }}</em></h2>

@@ -44,7 +44,8 @@
       "settings": {
         "menu": "hjalp",
         "heading": "<em>Kontakt</em>",
-        "lead": "Skriv till oss om ett plagg, en order eller en lagning. Vi svarar via mejl."
+        "lead": "Skriv till oss om ett plagg, en order eller en lagning. Vi svarar via mejl.",
+        "default_image": "shirts"
       }
     }
   },

@@ -1,6 +1,6 @@
 <section class="hero" aria-labelledby="hero-{{ section.id }}">
-  <figure class="a">{% render 'image', image: section.settings.image_a, eager: true, sizes: '(min-width: 900px) 60vw, 100vw', position: '50% 38%' %}</figure>
-  <figure class="b">{% render 'image', image: section.settings.image_b, sizes: '40vw' %}</figure>
+  <figure class="a">{% render 'image', image: section.settings.image_a, fallback: 'studio', eager: true, sizes: '(min-width: 900px) 60vw, 100vw', position: '50% 38%' %}</figure>
+  <figure class="b">{% render 'image', image: section.settings.image_b, fallback: 'dusk', sizes: '40vw' %}</figure>
   <div class="txt edge">
     {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
     <h1 id="hero-{{ section.id }}"><span>{{ section.settings.line_1 }}</span><span>{{ section.settings.line_2 }}</span></h1>

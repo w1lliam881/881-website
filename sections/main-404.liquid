@@ -5,9 +5,13 @@
     <p>{{ 'not_found.text' | t }}</p>
     <div class="acts"><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'product.to_shop' | t }}</a><a class="btn btn--ghost" href="{{ routes.search_url }}"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>{{ 'search.title' | t }}</a></div>
   </div>
-  {%- if section.settings.image != blank -%}
-    <figure aria-hidden="true"><div class="tag">{{ section.settings.image | image_url: width: 600 | image_tag: alt: '', loading: 'eager', sizes: '26vw' }}<span>{{ 'not_found.sold' | t }}</span></div></figure>
-  {%- endif -%}
+  <figure aria-hidden="true"><div class="tag">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 600 | image_tag: alt: '', loading: 'eager', sizes: '26vw' }}
+    {%- else -%}
+      <img src="{{ 'img-cutout-800.jpg' | asset_url }}" alt="" width="793" height="1600" loading="eager">
+    {%- endif -%}
+    <span>{{ 'not_found.sold' | t }}</span></div></figure>
 </div></section>
 {%- if section.settings.collection != blank -%}
   <section class="wrap nf-more" aria-labelledby="nfm-{{ section.id }}">

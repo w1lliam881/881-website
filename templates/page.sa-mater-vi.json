@@ -55,7 +55,8 @@
         "menu": "hjalp",
         "heading": "Så mäter <em>vi</em>",
         "lead": "Alla plagg ligger platt och mäts rakt över, i centimeter. Mät ett plagg du själv gillar på samma sätt, så kan du jämföra direkt.",
-        "image_fit": "cutout"
+        "image_fit": "cutout",
+        "default_image": "cutout"
       }
     },
     "cta": {

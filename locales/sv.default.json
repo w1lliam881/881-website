@@ -214,5 +214,22 @@
     "title": "Presentkort",
     "code": "Kod",
     "shop": "Till butiken"
+  },
+  "images": {
+    "collars": "Tre randiga skjortor med kragar uppvikta",
+    "cuffs": "Staplade skjortärmar i rutigt och randigt",
+    "cutout": "Ett par slitna jeans som ligger platt",
+    "dusk": "Väl använda jeans i skymningsljus",
+    "flat": "Slitna jeans som ligger platt med uppvikta fållar",
+    "folded": "Hopvikta slitna jeans med lagat knä",
+    "hanging": "Slitna jeans som hänger på klämmor",
+    "herringbone": "Kavaj i fiskbensmönster över jeansskjorta",
+    "label": "Rutig skjorta med vävd etikett",
+    "repair_back": "Slitna jeans bakifrån med lagningar",
+    "repair_front": "Jeans med handsydda lagningar vid fickan",
+    "repair_pocket": "Bakficka med liten lapp och handstygn",
+    "selvedge": "Uppvikta selvedge-fållar staplade på varandra",
+    "shirts": "Rutiga och randiga skjortor på galgar",
+    "studio": "Slitna jeans bakifrån med brunt läderbälte"
   }
 }

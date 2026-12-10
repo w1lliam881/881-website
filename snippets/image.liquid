@@ -1,10 +1,11 @@
 {% doc %}
   Renders an image chosen in the theme editor as a covering image, or a neutral placeholder when none is chosen.
 
-  @param {image} image - The image to render
+  @param {image} [image] - The image to render
   @param {string} [sizes] - The sizes attribute
   @param {boolean} [eager] - Load the image eagerly
   @param {string} [position] - CSS object-position, for example 50% 30%
+  @param {string} [fallback] - A bundled image used when no image is chosen, for example 'studio'
 
   @example
   {% render 'image', image: section.settings.image, sizes: '50vw' %}
@@ -23,6 +24,55 @@
 -%}
 {%- if image != blank -%}
   {{ image | image_url: width: 2000 | image_tag: class: 'cover', loading: loading, fetchpriority: priority, sizes: sizes, widths: '400, 600, 900, 1200, 1600, 2000', style: style }}
+{%- elsif fallback != blank -%}
+  {%- liquid
+    case fallback
+      when 'collars'
+        assign w = 1299
+        assign h = 1600
+      when 'cuffs'
+        assign w = 1233
+        assign h = 1600
+      when 'cutout'
+        assign w = 793
+        assign h = 1600
+      when 'dusk', 'selvedge', 'studio'
+        assign w = 1280
+        assign h = 1600
+      when 'flat'
+        assign w = 1600
+        assign h = 1200
+      when 'folded'
+        assign w = 1600
+        assign h = 1600
+      when 'hanging'
+        assign w = 1067
+        assign h = 1600
+      when 'herringbone'
+        assign w = 987
+        assign h = 1600
+      when 'label'
+        assign w = 1068
+        assign h = 1600
+      when 'repair-back'
+        assign w = 1600
+        assign h = 1594
+      when 'repair-front'
+        assign w = 1600
+        assign h = 1598
+      when 'repair-pocket'
+        assign w = 1600
+        assign h = 1580
+      else
+        assign w = 1200
+        assign h = 1600
+    endcase
+    assign small = 'img-' | append: fallback | append: '-800.jpg' | asset_url
+    assign large = 'img-' | append: fallback | append: '-1600.jpg' | asset_url
+    assign w_small = w | at_most: 800
+    assign alt_key = 'images.' | append: fallback | replace: '-', '_'
+  -%}
+  <img class="cover" src="{{ large }}" srcset="{{ small }} {{ w_small }}w{% if w > 800 %}, {{ large }} {{ w }}w{% endif %}" sizes="{{ sizes | default: '100vw' }}" width="{{ w }}" height="{{ h }}" alt="{{ alt_key | t | escape }}" loading="{{ loading }}" fetchpriority="{{ priority }}"{% if style != blank %} style="{{ style }}"{% endif %}>
 {%- else -%}
   <span class="placeholder">{{ 'lifestyle-1' | placeholder_svg_tag }}</span>
 {%- endif -%}

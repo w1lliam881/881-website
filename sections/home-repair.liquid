@@ -16,8 +16,8 @@
     </div>
   </div>
   <div class="pics">
-    <figure class="big zoom wipe" data-reveal>{% render 'image', image: section.settings.image_a, sizes: '(min-width: 900px) 45vw, 82vw' %}</figure>
-    <figure class="sm zoom wipe" data-reveal>{% render 'image', image: section.settings.image_b, sizes: '(min-width: 900px) 25vw, 46vw' %}</figure>
+    <figure class="big zoom wipe" data-reveal>{% render 'image', image: section.settings.image_a, fallback: 'repair-front', sizes: '(min-width: 900px) 45vw, 82vw' %}</figure>
+    <figure class="sm zoom wipe" data-reveal>{% render 'image', image: section.settings.image_b, fallback: 'repair-pocket', sizes: '(min-width: 900px) 25vw, 46vw' %}</figure>
   </div>
 </div></section>
 

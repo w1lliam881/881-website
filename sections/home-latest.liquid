@@ -11,7 +11,7 @@
   </div>
   <div class="rail edge" data-rail-track>
     {%- if section.settings.tile_heading != blank -%}
-      <a class="tile zoom" href="{{ section.settings.tile_link | default: all_url }}">{% render 'image', image: section.settings.tile_image, sizes: '600px' %}<div><h3>{{ section.settings.tile_heading }}</h3><span>{{ section.settings.tile_link_text }}</span></div></a>
+      <a class="tile zoom" href="{{ section.settings.tile_link | default: all_url }}">{% render 'image', image: section.settings.tile_image, fallback: 'selvedge', sizes: '600px' %}<div><h3>{{ section.settings.tile_heading }}</h3><span>{{ section.settings.tile_link_text }}</span></div></a>
     {%- endif -%}
     {%- assign shown = 0 -%}
     {%- for product in c.products limit: 24 -%}
