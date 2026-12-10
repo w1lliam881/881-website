@@ -1,29 +1,145 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "hero": { "type": "home-hero", "settings": {} },
-    "latest": { "type": "home-latest", "settings": { "collection": "all" } },
-    "featured": { "type": "home-featured", "settings": {} },
+    "hero": {
+      "type": "home-hero",
+      "settings": {
+        "eyebrow": "Secondhand och vintage",
+        "line_1": "Ett av",
+        "line_2": "varje.",
+        "lead": "Plagg utvalda ett och ett. Denim i centrum, men inte bara denim.",
+        "button_text": "Till shopen",
+        "button_link": "",
+        "button_2_text": "Nyinkommet",
+        "button_2_link": ""
+      }
+    },
+    "latest": {
+      "type": "home-latest",
+      "settings": {
+        "collection": "all",
+        "limit": 10,
+        "eyebrow": "Nyinkommet",
+        "heading": "Senaste plaggen",
+        "all_text": "Se alla plagg",
+        "tile_heading": "Varje plagg finns i ett exemplar.",
+        "tile_link_text": "Hela shopen",
+        "tile_link": ""
+      }
+    },
+    "featured": {
+      "type": "home-featured",
+      "settings": {
+        "collection": "",
+        "eyebrow": "Utvalt",
+        "heading": "Plagg vi tycker lite extra om.",
+        "lead": "Ett urval ur shopen just nu.",
+        "link_text": "Till shopen",
+        "link": ""
+      }
+    },
     "mosaic": {
       "type": "home-mosaic",
       "blocks": {
-        "l1": { "type": "link", "settings": { "text": "Jeans" } },
-        "l2": { "type": "link", "settings": { "text": "Tröjor" } },
-        "l3": { "type": "link", "settings": { "text": "Alla plagg", "link": "shopify://collections/all" } }
+        "l1": {
+          "type": "link",
+          "settings": {
+            "text": "Jeans",
+            "link": ""
+          }
+        },
+        "l2": {
+          "type": "link",
+          "settings": {
+            "text": "Tröjor",
+            "link": ""
+          }
+        },
+        "l3": {
+          "type": "link",
+          "settings": {
+            "text": "Alla plagg",
+            "link": "shopify://collections/all"
+          }
+        }
       },
-      "block_order": ["l1", "l2", "l3"],
-      "settings": {}
+      "block_order": [
+        "l1",
+        "l2",
+        "l3"
+      ],
+      "settings": {
+        "heading": "Mer än bara denim.",
+        "heading_em": "Utforska sortimentet."
+      }
     },
     "repair": {
       "type": "home-repair",
       "blocks": {
-        "r1": { "type": "row", "settings": { "label": "Köpt hos oss", "value": "Gratis" } },
-        "r2": { "type": "row", "settings": { "label": "Andra jeans", "value": "Mot en kostnad" } }
+        "r1": {
+          "type": "row",
+          "settings": {
+            "label": "Köpt hos oss",
+            "value": "Gratis"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "label": "Andra jeans",
+            "value": "Mot en kostnad"
+          }
+        }
       },
-      "block_order": ["r1", "r2"],
-      "settings": {}
+      "block_order": [
+        "r1",
+        "r2"
+      ],
+      "settings": {
+        "eyebrow": "881 Repair",
+        "heading": "Vi lagar dina jeans,",
+        "heading_em": "gratis.",
+        "text": "Bra jeans ska användas länge. Därför lagar vi dem, både plagg du har köpt hos oss och dina egna.",
+        "button_text": "Så funkar repair",
+        "button_link": "",
+        "link_text": "Skicka en förfrågan",
+        "link": ""
+      }
     },
-    "finds": { "type": "pf-line", "settings": {} },
-    "news": { "type": "home-newsletter", "settings": {} }
+    "finds": {
+      "type": "pf-line",
+      "settings": {
+        "label": "Previous Finds",
+        "text": "Plagg som redan har sålts.",
+        "link_text": "Se dem här",
+        "link": "",
+        "gap_bottom": false
+      }
+    },
+    "news": {
+      "type": "home-newsletter",
+      "settings": {
+        "eyebrow": "Nyhetsbrev",
+        "heading": "Ställ dig först i kön.",
+        "text": "Få ett mejl när det kommer nya plagg."
+      }
+    }
   },
-  "order": ["hero", "latest", "featured", "mosaic", "repair", "finds", "news"]
+  "order": [
+    "hero",
+    "latest",
+    "featured",
+    "mosaic",
+    "repair",
+    "finds",
+    "news"
+  ]
 }
