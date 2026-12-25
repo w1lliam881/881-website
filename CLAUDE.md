@@ -12,7 +12,8 @@ Guidance for Claude when working in this repository. Keep it short and update it
 ## Decisions so far
 
 - Platform: **Shopify (Basic) with a custom Liquid theme**, built for simple administration and minimal maintenance. No headless setup, no Vercel.
-- First drop on the site: **Sunday 27 December 2026 at 19:00**. Features needed for that drop come before future extras.
+- First drop on the site: **date not set**. The garments have not arrived; the owner guesses early January 2027 (25 December 2026). Do not show a date on the site until the owner confirms one.
+- Design: the v5 design stays. `webbdemo/` is a static copy of it, shown on Vercel for review only. The store itself is still Shopify.
 - Do not activate real payments or open the store for sale until the seller details, payment account and legal setup are confirmed by the owner.
 - Unique items: stock is always 1. An item is listed in one place at a time (site first for 7 days, then Plick, Tradera or Vinted).
 - Never mention Japan anywhere on the site (copy, product texts, alt texts, metadata).

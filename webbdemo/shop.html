@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Shop – 881 Denim</title>
+<link rel="stylesheet" href="site.css">
+<style>
+.edge{padding-inline:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
+
+/* 1. sidtopp: bildband med rubrik */
+.top{position:relative;display:grid;align-items:end;min-height:clamp(260px,30vw,400px);background:var(--indigo);color:#F5EFE4;overflow:hidden}
+.top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;animation:top-in 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes top-in{from{transform:scale(1.06);opacity:0}}
+.top::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,18,32,.82),rgba(13,18,32,.25) 70%),linear-gradient(0deg,rgba(13,18,32,.5),transparent 60%)}
+.top .txt{position:relative;z-index:1;padding-block:28px clamp(28px,4vw,48px);display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.crumbs{font-size:12px;letter-spacing:.04em;color:#CFCBC2;margin-bottom:12px}
+.crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.top h1{font:330 clamp(56px,8vw,128px)/.88 var(--head);letter-spacing:-.035em;margin:0}
+.top p{color:#E3DED4;margin:14px 0 0;max-width:40ch}
+.top .count{font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--thread)}
+
+/* 2. kategorier och filter */
+.cats{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);background:var(--bg)}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;border:0;background:none;padding:18px 14px 16px;font:500 15px var(--sans);cursor:pointer;position:relative;color:var(--ink-2)}
+.cats button:first-child{margin-left:-14px}
+.cats button::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:var(--ink);transform:scaleX(0);transition:transform .25s}
+.cats button:hover{color:var(--ink)}
+.cats button[aria-pressed=true]{color:var(--ink)}
+.cats button[aria-pressed=true]::after{transform:none}
+.cats sup{font-size:10px;color:var(--ink-3);margin-left:3px}
+
+.bar{position:sticky;top:68px;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:10px;align-items:center;padding-block:12px;flex-wrap:wrap}
+.search{position:relative;flex:1 1 220px;max-width:320px}
+.search .icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--ink-2)}
+.search input{width:100%;min-height:42px;border:1px solid var(--line);background:var(--paper);padding:0 12px 0 38px;font:400 14px var(--sans);color:var(--ink);border-radius:0}
+.search input:focus{outline:none;border-color:var(--ink)}
+.sel{position:relative}
+.sel select{appearance:none;min-height:42px;border:1px solid var(--line);background:var(--paper);padding:0 34px 0 14px;font:500 14px var(--sans);color:var(--ink);cursor:pointer;border-radius:0}
+.sel::after{content:"";position:absolute;right:14px;top:50%;width:6px;height:6px;border:solid var(--ink);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.sel select:hover,.sel select:focus{border-color:var(--ink);outline:none}
+.sel select.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sel:has(select.on)::after{border-color:var(--paper)}
+.bar .sort{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+.filt-btn{display:none;align-items:center;gap:8px;min-height:42px;padding:0 16px;border:1px solid var(--ink);background:none;font:600 13px var(--sans);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.filt-btn b{background:var(--thread);color:var(--ink);font-size:11px;min-width:20px;height:20px;display:inline-grid;place-items:center;border-radius:10px}
+.filt-btn b:empty{display:none}
+.fields{display:contents}
+@media(max-width:899px){
+  .bar{top:58px}
+  .search{max-width:none;flex-basis:100%}
+  .filt-btn{display:inline-flex}
+  .fields{display:none;flex-basis:100%;gap:8px;flex-wrap:wrap}
+  .bar.open .fields{display:flex}
+  .fields .sel{flex:1 1 calc(50% - 4px)}.fields .sel select{width:100%}
+  .bar .sort{margin-left:auto}
+}
+.pills{display:flex;gap:8px;flex-wrap:wrap;padding-top:18px}
+.pills:empty{display:none}
+.pills button{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 10px 0 12px;border:0;background:var(--sky);font:500 13px var(--sans);cursor:pointer}
+.pills button svg{width:12px;height:12px}
+.pills button:hover{background:var(--ink);color:var(--paper)}
+.pills .clear{background:none;text-decoration:underline;text-underline-offset:3px;padding:0 6px}
+
+/* 3. plaggrutnät med en bildruta inskjuten */
+.list{padding-block:28px 0}
+.grid .card{animation:card-in .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+@keyframes card-in{from{opacity:0;transform:translateY(12px)}}
+.story{grid-column:span 2;position:relative;background:var(--denim);color:#F5EFE4;overflow:hidden;display:grid;align-content:end;min-height:100%;text-decoration:none}
+.story img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.story::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,14,26,.65))}
+.story div{position:relative;z-index:1;padding:clamp(20px,2.4vw,32px)}
+.story h2{font:350 clamp(26px,2.6vw,40px)/1.02 var(--head);letter-spacing:-.02em;margin:0 0 12px;max-width:16ch}
+.story span{font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--thread);padding-bottom:3px}
+@media(hover:hover){.story:hover img{transform:scale(1.04)}}
+@media(max-width:899px){.story{aspect-ratio:4/3;min-height:0}}
+.empty{grid-column:1/-1;padding:72px 0;text-align:center}
+.empty p{margin:0 auto 20px;font:350 28px/1.2 var(--head)}
+.note{font-size:12px;color:var(--ink-3);margin:40px 0 0}
+
+/* 4. vidare till previous finds */
+.onward{margin-top:clamp(64px,8vw,112px);background:var(--thread);display:grid}
+.onward figure{position:relative;min-height:240px;overflow:hidden}
+.onward figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:grayscale(.2)}
+.onward .body{padding:clamp(40px,5vw,80px) var(--pad);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px}
+.onward h2{font:350 clamp(34px,3.8vw,56px)/1 var(--head);letter-spacing:-.025em;margin:0}
+.onward h2 em{font-style:italic}
+.onward p{margin:0 0 8px;color:#3A2E1A}
+@media(min-width:900px){.onward{grid-template-columns:1fr 1fr}.onward .body{padding-right:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}}
+@media(prefers-reduced-motion:reduce){.top img,.grid .card{animation:none}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</svg>
+
+<div class="topbar"><ul>
+  <li><svg class="icon"><use href="#i-check"/></svg>Ett exemplar av varje plagg</li>
+  <li><svg class="icon"><use href="#i-check"/></svg>Fri lagning av plagg köpta hos oss</li>
+  <li><svg class="icon"><use href="#i-check"/></svg>Drop 01 släpps inom kort</li>
+</ul></div>
+<header class="head"><div class="wrap">
+  <button class="menu-btn" data-menu aria-label="Öppna meny"><svg class="icon"><use href="#i-menu"/></svg></button>
+  <nav aria-label="Huvudmeny"><ul>
+    <li><a href="shop.html" aria-current="page">Shop</a></li>
+    <li><a href="previous-finds.html" >Previous Finds</a></li>
+    <li><a href="repair.html" >Repair</a></li>
+    <li><a href="fragor.html" >Frågor</a></li>
+  </ul></nav>
+  <a class="logo" href="index.html"><img src="img/logo-patch-600.png" alt="881 Denim, till startsidan" width="600" height="181"></a>
+  <div class="tools">
+    <a href="sok.html"><svg class="icon"><use href="#i-search"/></svg><span class="lbl">Sök</span></a>
+    <a href="varukorg.html" data-cart-label aria-label="Varukorg"><svg class="icon"><use href="#i-bag"/></svg><span class="lbl">Varukorg</span> <span class="count">(<span data-cart>0</span>)</span></a>
+  </div>
+</div></header>
+<div class="drawer" id="drawer"><div class="scrim" data-close></div>
+  <nav class="panel" aria-label="Meny">
+    <button class="menu-btn close" data-close aria-label="Stäng meny"><svg class="icon"><use href="#i-close"/></svg></button>
+    <ul><li><a href="shop.html">Shop</a></li><li><a href="previous-finds.html">Previous Finds</a></li><li><a href="repair.html">Repair</a></li><li><a href="fragor.html">Frågor</a></li></ul>
+    <ul class="sub"><li><a href="sok.html">Sök</a></li><li><a href="varukorg.html">Varukorg</a></li><li><a href="kontakt.html">Kontakt</a></li></ul>
+  </nav>
+</div>
+
+<main>
+<section class="top" aria-labelledby="shop-h">
+  <img src="img/m-apc-flat.jpg" alt="" fetchpriority="high">
+  <div class="txt edge">
+    <div>
+      <nav class="crumbs" aria-label="Brödsmulor"><a href="index.html">Start</a> / Shop</nav>
+      <h1 id="shop-h">Shop</h1>
+      <p>Secondhand och vintage. Varje plagg finns i ett exemplar.</p>
+    </div>
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+</section>
+
+<div class="cats edge" role="group" aria-label="Kategori" id="cats"></div>
+
+<div class="bar" id="bar"><div class="wrap">
+  <div class="search"><svg class="icon"><use href="#i-search"/></svg><label class="vh" for="q">Sök bland plaggen</label><input id="q" type="search" placeholder="Sök plagg eller märke" autocomplete="off"></div>
+  <button class="filt-btn" type="button" id="filt-btn" aria-expanded="false" aria-controls="fields">Filter <b id="n-on"></b></button>
+  <div class="fields" id="fields">
+    <div class="sel"><label class="vh" for="f-brand">Märke</label><select id="f-brand" data-f="brand" data-name="Märke"><option value="">Märke</option></select></div>
+    <div class="sel"><label class="vh" for="f-size">Storlek</label><select id="f-size" data-f="size" data-name="Storlek"><option value="">Storlek</option></select></div>
+    <div class="sel"><label class="vh" for="f-cut">Passform</label><select id="f-cut" data-f="cut" data-name="Passform"><option value="">Passform</option></select></div>
+    <div class="sel"><label class="vh" for="f-price">Pris</label><select id="f-price" data-name="Pris"><option value="">Pris</option><option value="0-499">Under 500 kr</option><option value="500-999">500–999 kr</option><option value="1000-999999">1 000 kr och mer</option></select></div>
+  </div>
+  <div class="sort"><label for="sort">Sortera</label><div class="sel"><select id="sort"><option value="new">Senast inlagt</option><option value="low">Pris, lägst först</option><option value="high">Pris, högst först</option></select></div></div>
+</div></div>
+
+<section class="list wrap" aria-label="Plagg">
+  <div class="pills" id="pills"></div>
+  <div class="grid" id="grid" style="margin-top:24px"></div>
+  <p class="note">Märken, mått och priser i demon är platshållare. Pris-filtret och prissorteringen fungerar när priserna är satta.</p>
+</section>
+
+<p class="pf-line wrap" style="margin-bottom:clamp(56px,7vw,96px)"><span>Previous Finds</span> Plagg som redan har sålts. <a href="previous-finds.html">Se dem här <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><img class="patch" src="img/logo-patch-600.png" alt="881 Denim" width="600" height="181" loading="lazy"><p style="max-width:34ch;color:#B9B5AC">Utvalda secondhand- och vintageplagg. Ett exemplar av varje.</p></div>
+    <div><h3>Handla</h3><ul><li><a href="shop.html">Shop</a></li><li><a href="previous-finds.html">Previous Finds</a></li><li><a href="sok.html">Sök</a></li><li><a href="varukorg.html">Varukorg</a></li></ul></div>
+    <div><h3>Repair</h3><ul><li><a href="repair.html">Så funkar repair</a></li><li><a href="repair.html#forfragan">Skicka en förfrågan</a></li></ul></div>
+    <div><h3>Hjälp</h3><ul><li><a href="fragor.html">Frågor och svar</a></li><li><a href="frakt-och-retur.html">Frakt och retur</a></li><li><a href="sa-mater-vi.html">Så mäter vi</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></div>
+  </div>
+  <div class="base"><span>© 2026 881 Denim. Demo, inget är till salu ännu.</span><span><a href="kopvillkor.html">Köpvillkor</a> &nbsp;·&nbsp; <a href="integritet.html">Integritet</a></span></div>
+</div></footer>
+
+<script src="app.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const all=live();
+const TYPES={jeans:'Jeans',trojor:'Tröjor',skjortor:'Skjortor',jackor:'Jackor'};
+const grid=$('#grid'),q=$('#q'),sort=$('#sort'),pr=$('#f-price'),pills=$('#pills'),bar=$('#bar');
+const sels=$$('[data-f]');
+let type=new URLSearchParams(location.search).get('typ')||'alla';
+
+/* kategorier och filtervärden bara från de plagg som finns */
+const types=[...new Set(all.map(x=>x.type))];
+$('#cats').innerHTML=[['alla','Alla plagg',all.length],...types.map(t=>[t,TYPES[t]||t,all.filter(x=>x.type===t).length])]
+  .map(([k,l,n])=>`<button type="button" data-type="${k}" aria-pressed="${k===type}">${l}<sup>${n}</sup></button>`).join('');
+sels.forEach(s=>[...new Set(all.map(x=>x[s.dataset.f]))].sort((a,b)=>a.localeCompare(b,'sv',{numeric:true})).forEach(v=>s.add(new Option(v,v))));
+
+/* bildruta som skjuts in i rutnätet */
+const story=`<a class="story" href="repair.html"><img src="img/m-repair-pocket.jpg" alt="Bakficka med handsydd lagning" loading="lazy"><div><h2>Köpt hos oss? Vi lagar det gratis.</h2><span>Så funkar repair</span></div></a>`;
+
+function render(){
+  const [lo,hi]=(pr.value||'0-999999').split('-').map(Number);
+  const term=q.value.trim().toLowerCase();
+  let list=all.filter(x=>(type==='alla'||x.type===type)
+    &&sels.every(s=>!s.value||x[s.dataset.f]===s.value)
+    &&(x.price==null||(x.price>=lo&&x.price<=hi))
+    &&(!term||(x.title+' '+x.brand).toLowerCase().includes(term)));
+  const p=x=>x.price??0;
+  if(sort.value==='new')list.sort((a,b)=>b.added-a.added);
+  if(sort.value==='low')list.sort((a,b)=>p(a)-p(b));
+  if(sort.value==='high')list.sort((a,b)=>p(b)-p(a));
+  const newest=[...all].sort((a,b)=>b.added-a.added).slice(0,2).map(x=>x.id);
+  const html=list.map((x,i)=>card(x,{isNew:newest.includes(x.id)}).replace('class="card"',`class="card" style="--i:${i}"`));
+  if(html.length>4)html.splice(4,0,story);
+  grid.innerHTML=html.length?html.join(''):`<div class="empty"><p>Inga plagg matchar just nu.</p><button class="btn btn--ghost" type="button" data-reset>Rensa filter</button></div>`;
+  $('#count').textContent=`${list.length} plagg`;
+  /* aktiva filter som knappar */
+  const on=[...sels,pr].filter(s=>s.value);
+  sels.concat(pr).forEach(s=>s.classList.toggle('on',!!s.value));
+  $('#n-on').textContent=on.length||'';
+  const chips=on.map(s=>`<button type="button" data-clear="${s.id}">${s.dataset.name}: ${s.selectedOptions[0].text}<svg class="icon"><use href="#i-close"/></svg></button>`);
+  if(term)chips.unshift(`<button type="button" data-clear="q">”${esc(q.value.trim())}”<svg class="icon"><use href="#i-close"/></svg></button>`);
+  if(chips.length>1)chips.push(`<button type="button" class="clear" data-reset>Rensa alla</button>`);
+  pills.innerHTML=chips.join('');
+  $$('[data-clear]').forEach(b=>b.onclick=()=>{$('#'+b.dataset.clear).value='';render()});
+  $$('[data-reset]').forEach(b=>b.onclick=reset);
+  const u=new URL(location);type==='alla'?u.searchParams.delete('typ'):u.searchParams.set('typ',type);history.replaceState(null,'',u);
+}
+function setType(t){type=t;$$('[data-type]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.type===t))}
+function reset(){setType('alla');sels.forEach(s=>s.value='');pr.value='';q.value='';render()}
+$$('[data-type]').forEach(b=>b.onclick=()=>{setType(b.dataset.type);render()});
+[...sels,pr,sort].forEach(s=>s.onchange=render);
+q.oninput=render;
+$('#filt-btn').onclick=()=>{const o=bar.classList.toggle('open');$('#filt-btn').setAttribute('aria-expanded',o)};
+render();
+}
+</script>
+</body></html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Frakt och retur – 881 Denim</title>
+<link rel="stylesheet" href="site.css">
+<style>
+.facts{display:grid;gap:12px;margin-bottom:clamp(40px,5vw,60px)}
+@media(min-width:640px){.facts{grid-template-columns:repeat(3,1fr)}}
+.fact{padding:22px 20px;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.fact b{font:380 28px/1 var(--head);letter-spacing:-.01em}
+.fact span{font-size:14px}
+.fact:nth-child(1){background:var(--sky)}
+.fact:nth-child(2){background:var(--thread)}
+.fact:nth-child(3){background:var(--cognac);color:var(--paper)}
+.fact .eyebrow{color:inherit;opacity:.75;margin-bottom:14px}
+.retur{list-style:none;padding:0;margin:18px 0 0;counter-reset:s;display:grid;gap:14px}
+.retur li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start}
+.retur li::before{content:counter(s);width:36px;height:36px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:500 14px var(--sans)}
+.retur li p{margin:6px 0 0}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</svg>
+
+<div class="topbar"><ul>
+  <li><svg class="icon"><use href="#i-check"/></svg>Ett exemplar av varje plagg</li>
+  <li><svg class="icon"><use href="#i-check"/></svg>Fri lagning av plagg köpta hos oss</li>
+  <li><svg class="icon"><use href="#i-check"/></svg>Drop 01 släpps inom kort</li>
+</ul></div>
+<header class="head"><div class="wrap">
+  <button class="menu-btn" data-menu aria-label="Öppna meny"><svg class="icon"><use href="#i-menu"/></svg></button>
+  <nav aria-label="Huvudmeny"><ul>
+    <li><a href="shop.html" >Shop</a></li>
+    <li><a href="previous-finds.html" >Previous Finds</a></li>
+    <li><a href="repair.html" >Repair</a></li>
+    <li><a href="fragor.html" >Frågor</a></li>
+  </ul></nav>
+  <a class="logo" href="index.html"><img src="img/logo-patch-600.png" alt="881 Denim, till startsidan" width="600" height="181"></a>
+  <div class="tools">
+    <a href="sok.html"><svg class="icon"><use href="#i-search"/></svg><span class="lbl">Sök</span></a>
+    <a href="varukorg.html" data-cart-label aria-label="Varukorg"><svg class="icon"><use href="#i-bag"/></svg><span class="lbl">Varukorg</span> <span class="count">(<span data-cart>0</span>)</span></a>
+  </div>
+</div></header>
+<div class="drawer" id="drawer"><div class="scrim" data-close></div>
+  <nav class="panel" aria-label="Meny">
+    <button class="menu-btn close" data-close aria-label="Stäng meny"><svg class="icon"><use href="#i-close"/></svg></button>
+    <ul><li><a href="shop.html">Shop</a></li><li><a href="previous-finds.html">Previous Finds</a></li><li><a href="repair.html">Repair</a></li><li><a href="fragor.html">Frågor</a></li></ul>
+    <ul class="sub"><li><a href="sok.html">Sök</a></li><li><a href="varukorg.html">Varukorg</a></li><li><a href="kontakt.html">Kontakt</a></li></ul>
+  </nav>
+</div>
+
+<main>
+<section class="htop" aria-labelledby="h"><div class="wrap">
+  <div class="txt">
+    <nav class="crumbs" aria-label="Brödsmulor"><a href="index.html">Start</a> / <a href="fragor.html">Hjälp</a> / Frakt och retur</nav>
+    <h1 id="h">Frakt och <em>retur</em></h1>
+    <p class="lead">Så skickas plaggen, och så lämnar du tillbaka om något inte blev rätt.</p>
+  </div>
+  <figure><img src="img/m-folded.jpg" alt="Hopvikta jeans" fetchpriority="high" style="object-fit:contain;object-position:right bottom;mix-blend-mode:multiply"></figure>
+</div></section>
+
+<div class="wrap hbody">
+  <nav class="hnav" aria-label="Hjälp"><ul>
+  <li><a href="fragor.html" >Frågor och svar</a></li>
+  <li><a href="frakt-och-retur.html" aria-current="page">Frakt och retur</a></li>
+  <li><a href="sa-mater-vi.html" >Så mäter vi</a></li>
+  <li><a href="kontakt.html" >Kontakt</a></li>
+  <li><a href="kopvillkor.html" >Köpvillkor</a></li>
+  <li><a href="integritet.html" >Integritet</a></li>
+</ul></nav>
+<script>{const n=document.querySelector('.hnav'),a=n.querySelector('[aria-current]'),u=n.querySelector('ul');if(a&&u.scrollWidth>u.clientWidth)u.scrollLeft=a.offsetLeft-16}</script>
+
+  <div class="hmain">
+    <div class="facts">
+      <div class="fact"><span class="eyebrow">Frakt</span><b>Fri frakt</b><span>när du köper två plagg eller fler.</span></div>
+      <div class="fact"><span class="eyebrow">Retur</span><b>14 dagar</b><span>ångerrätt från att du har fått plagget.</span></div>
+      <div class="fact"><span class="eyebrow">Repair</span><b>Fri lagning</b><span>av plagg köpta hos oss.</span></div>
+    </div>
+    <section id="frakt"><h2>Frakt</h2>
+      <p>Frakten är fri när du köper två plagg eller fler. För ett plagg räknas frakten fram i kassan.</p>
+      <p class="fill"><b>Text från dig:</b> fraktsätt, pris för ett plagg och leveranstid.</p>
+    </section>
+    <section id="retur"><h2>Ångerrätt och retur</h2>
+      <p>Du har 14 dagars ångerrätt från att du har fått plagget. Du betalar returfrakten.</p>
+      <ol class="retur">
+        <li><div><b>Meddela oss</b><p class="fill"><b>Text från dig:</b> hur kunden anmäler en retur.</p></div></li>
+        <li><div><b>Skicka tillbaka plagget</b><p class="fill"><b>Text från dig:</b> vart plagget skickas och hur det ska packas.</p></div></li>
+        <li><div><b>Pengarna tillbaka</b><p class="fill"><b>Text från dig:</b> när och hur pengarna betalas tillbaka.</p></div></li>
+      </ol>
+    </section>
+    <section id="lagning"><h2>Fri lagning</h2>
+      <p>Plagg köpta hos oss lagar vi gratis. <a href="repair.html">Så funkar repair</a>.</p>
+    </section>
+  </div>
+</div>
+<section class="hcta" aria-labelledby="hc-h"><div class="wrap">
+  <div><h2 id="hc-h">Hittade du inte <em>svaret?</em></h2><p>Skriv till oss om ett plagg, en order eller en lagning.</p></div>
+  <a class="btn btn--light" href="kontakt.html">Kontakta oss</a>
+</div></section>
+
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><img class="patch" src="img/logo-patch-600.png" alt="881 Denim" width="600" height="181" loading="lazy"><p style="max-width:34ch;color:#B9B5AC">Utvalda secondhand- och vintageplagg. Ett exemplar av varje.</p></div>
+    <div><h3>Handla</h3><ul><li><a href="shop.html">Shop</a></li><li><a href="previous-finds.html">Previous Finds</a></li><li><a href="sok.html">Sök</a></li><li><a href="varukorg.html">Varukorg</a></li></ul></div>
+    <div><h3>Repair</h3><ul><li><a href="repair.html">Så funkar repair</a></li><li><a href="repair.html#forfragan">Skicka en förfrågan</a></li></ul></div>
+    <div><h3>Hjälp</h3><ul><li><a href="fragor.html">Frågor och svar</a></li><li><a href="frakt-och-retur.html">Frakt och retur</a></li><li><a href="sa-mater-vi.html">Så mäter vi</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></div>
+  </div>
+  <div class="base"><span>© 2026 881 Denim. Demo, inget är till salu ännu.</span><span><a href="kopvillkor.html">Köpvillkor</a> &nbsp;·&nbsp; <a href="integritet.html">Integritet</a></span></div>
+</div></footer>
+
+<script src="app.js"></script>
+</body></html>

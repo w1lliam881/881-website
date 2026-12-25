@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>881 Denim – secondhand och vintage, ett exemplar av varje</title>
+<meta name="claude:search" content="Klickbar förhandsvisning av webbutiken 881 Denim: startsida, shop, produktsida, varukorg, repair, hjälpsidor, sök, 404 och lösenordssida. Jeans och plagg i ett exemplar på varm beige bakgrund med indigoblå och konjaksbruna fält.">
+<link rel="stylesheet" href="site.css">
+<style>
+/* gemensamt för startsidan */
+.edge{padding-inline:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
+.zoom{overflow:hidden}
+.zoom img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.zoom:hover img{transform:scale(1.04)}}
+/* bilder dras fram uppifrån när de syns */
+.wipe{overflow:hidden}
+.wipe img{clip-path:inset(0 0 100% 0);transform:scale(1.12);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1),transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.wipe.seen img{clip-path:inset(0);transform:none}
+.zoom.wipe.seen:hover img{transform:scale(1.04)}
+.cover{width:100%;height:100%;object-fit:cover}
+
+/* 1. huvudbild: två kampanjbilder kant i kant */
+.hero{position:relative;display:grid;height:min(86svh,880px);min-height:540px;background:var(--indigo);color:#F5EFE4;overflow:hidden}
+.hero figure{position:relative;overflow:hidden}
+.hero figure img{position:absolute;inset:0;animation:hero-img 1.8s cubic-bezier(.2,.7,.2,1) both}
+.hero figure+figure img{animation-delay:.15s}
+@keyframes hero-img{from{transform:scale(1.08);opacity:0}}
+.hero .b{display:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,26,0) 40%,rgba(10,14,26,.72));pointer-events:none}
+.hero .txt{position:absolute;z-index:2;left:0;right:0;bottom:0;padding-bottom:clamp(28px,5vw,64px);display:grid;gap:18px;justify-items:start}
+.hero .eyebrow{color:var(--thread)}
+.hero h1{font:330 clamp(64px,11vw,176px)/.86 var(--head);letter-spacing:-.035em;margin:0}
+.hero h1 span{display:block;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 span+span{animation-delay:.12s;font-style:italic}
+@keyframes rise{from{transform:translateY(40%);opacity:0}}
+.hero .lead{color:#E3DED4;max-width:40ch;margin:0}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
+.hero .btn--ghost{color:#F5EFE4;border-color:rgba(245,239,228,.6)}
+.hero .btn--ghost:hover{background:#F5EFE4;color:var(--ink)}
+@media(min-width:900px){
+  .hero{grid-template-columns:7fr 5fr;gap:4px}
+  .hero .b{display:block}
+}
+
+/* 2. nyinkommet: kampanjruta + karusell */
+.latest{padding-block:clamp(64px,8vw,112px) 0}
+.rail-ctl{display:flex;gap:8px;align-items:center}
+.rail-ctl button{width:46px;height:46px;border:1px solid var(--ink);background:none;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+.rail-ctl button:hover{background:var(--ink);color:var(--paper)}
+.rail-ctl button:disabled{opacity:.3;pointer-events:none}
+.rail-ctl .prev svg{transform:scaleX(-1)}
+.rail-ctl .link{margin-right:16px}
+.rail{--cw:clamp(200px,62vw,300px);--g:14px;scroll-padding-inline:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));display:flex;gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{flex:none;width:var(--cw);scroll-snap-align:start}
+@media(min-width:900px){.rail{--cw:clamp(240px,19vw,300px);--g:20px}}
+.rail .tile{position:relative;width:min(84vw,calc(var(--cw)*2 + var(--g)));height:calc(var(--cw)*4/3);background:var(--indigo);color:#F5EFE4;text-decoration:none;overflow:hidden}
+.rail .tile img{position:absolute;inset:0}
+.rail .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,26,0) 35%,rgba(10,14,26,.6))}
+.rail .tile div{position:absolute;z-index:1;left:24px;right:24px;bottom:22px}
+.rail .tile h3{font:350 clamp(28px,2.6vw,40px)/1.02 var(--head);letter-spacing:-.02em;margin:0 0 14px;max-width:14ch}
+.rail .tile span{font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--thread);padding-bottom:3px}
+.progress{height:2px;background:var(--line);margin-top:28px;position:relative;overflow:hidden}
+.progress i{position:absolute;left:0;top:0;height:100%;width:20%;background:var(--ink);transition:transform .2s}
+
+/* 3. utvalt: blått fält med stor bild */
+.feat{background:var(--denim);color:#F5EFE4;margin-top:clamp(64px,8vw,112px);display:grid}
+.feat figure{position:relative;min-height:420px}
+.feat figure img{position:absolute;inset:0}
+.feat .body{padding:clamp(48px,6vw,96px) var(--pad)}
+.feat .eyebrow{color:var(--thread)}
+.feat h2{margin:12px 0 14px}
+.feat .lead{color:#D5DCE8;margin-bottom:36px}
+.feat .cards{display:grid;grid-auto-flow:column;grid-auto-columns:62vw;gap:14px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-snap-type:x mandatory}
+.feat .cards>*{scroll-snap-align:start}
+.feat .more{display:inline-block;margin-top:36px;color:#F5EFE4}
+@media(min-width:900px){
+  .feat{grid-template-columns:5fr 7fr}
+  .feat .body{padding-right:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
+  .feat .cards{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0;padding:0;overflow:visible}
+  .feat .cards>:nth-child(2){margin-top:64px}
+  .feat .cards>:nth-child(3){margin-top:128px}
+}
+
+/* 4. mer än denim: bildmosaik med kategorier */
+.mosaic{padding-block:clamp(64px,8vw,112px)}
+.mosaic .grid6{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.mosaic figure{position:relative;aspect-ratio:3/4}
+.mosaic figure img{position:absolute;inset:0}
+.mosaic .say{grid-column:1/-1;background:var(--thread);padding:clamp(28px,3.4vw,52px);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.mosaic .say h2{font:350 clamp(34px,3.6vw,56px)/1 var(--head);letter-spacing:-.025em;margin:0}
+.mosaic .say h2 em{font-style:italic}
+.mosaic .say ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.mosaic .say a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border:1px solid var(--ink);text-decoration:none;font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;transition:background .2s,color .2s}
+.mosaic .say a:hover{background:var(--ink);color:var(--thread)}
+@media(min-width:900px){
+  .mosaic .grid6{grid-template-columns:1.15fr 1fr 1fr 1.15fr;grid-template-rows:repeat(2,clamp(240px,22vw,330px))}
+  .mosaic figure{aspect-ratio:auto}
+  .mosaic .a{grid-row:1/3}
+  .mosaic .say{grid-column:2/4;grid-row:1}
+  .mosaic .d{grid-column:4;grid-row:1/3}
+}
+
+/* 5. repair: konjakfärgat fält */
+.rep{background:var(--cognac);color:#F7EDE3;padding-block:clamp(64px,8vw,120px);overflow:hidden}
+.rep .wrap{display:grid;gap:48px;align-items:center}
+.rep .eyebrow{color:#F2C58A}
+.rep h2{font:330 clamp(44px,6vw,96px)/.92 var(--head);letter-spacing:-.03em;margin:14px 0 22px}
+.rep h2 em{font-style:italic}
+.rep p{color:#F0DCCB;max-width:44ch}
+.rep dl{display:grid;margin:30px 0 34px;max-width:440px;border-top:1px solid rgba(255,255,255,.25)}
+.rep dl div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.25)}
+.rep dt{font-weight:500}.rep dd{margin:0;font-family:var(--head);font-size:20px}
+.rep .acts{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.rep .acts .link{color:#F7EDE3}
+.rep .pics{position:relative;padding:0 0 18% 0}
+.rep .pics .big{aspect-ratio:1/1;width:82%;margin-left:auto}
+.rep .pics .sm{position:absolute;left:0;bottom:0;width:46%;aspect-ratio:1/1;outline:8px solid var(--cognac)}
+@media(min-width:900px){.rep .wrap{grid-template-columns:5fr 6fr;gap:clamp(48px,7vw,120px)}}
+
+/* 6. previous finds: liten rad */
+.finds{padding-block:clamp(64px,8vw,112px) 0}
+.finds .row{display:grid;grid-template-columns:1fr 1fr;gap:28px 12px}
+.finds .txt{grid-column:1/-1}
+.finds .txt p{color:var(--ink-2);margin:10px 0 18px;max-width:34ch}
+.finds figure{grid-column:1/-1;position:relative;aspect-ratio:16/10}
+.finds figure img{position:absolute;inset:0;object-position:50% 40%}
+@media(min-width:900px){
+  .finds .row{grid-template-columns:1.1fr 1fr 1fr 1.6fr;gap:20px;align-items:stretch}
+  .finds .txt{grid-column:auto;padding-top:4px}
+  .finds figure{grid-column:auto;aspect-ratio:auto}
+}
+
+/* 7. nyhetsbrev: ljusblått fält */
+.news{margin-top:clamp(64px,8vw,112px);background:var(--sky);display:grid}
+.news figure{position:relative;aspect-ratio:16/11}
+.news figure img{position:absolute;inset:0}
+.news .body{padding:clamp(48px,6vw,96px) var(--pad);display:flex;flex-direction:column;justify-content:center}
+.news .eyebrow{color:#3B465A}
+.news h2{margin:12px 0 12px}
+.news p{color:#3B465A}
+.news form{display:flex;border-bottom:1.5px solid var(--ink);max-width:480px;margin-top:18px}
+.news input{flex:1;border:0;background:none;font:400 16px var(--sans);padding:14px 0;color:var(--ink)}
+.news input::placeholder{color:#4F5B70}
+.news input:focus{outline:none}
+.news button{border:0;background:none;display:inline-flex;gap:8px;align-items:center;font:600 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:0 0 0 12px}
+.news button svg{transition:transform .2s}
+.news button:hover svg{transform:translateX(4px)}
+@media(min-width:900px){
+  .news{grid-template-columns:1fr 1fr}
+  .news figure{aspect-ratio:auto;min-height:460px}
+  .news .body{padding-right:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
+}
+.note{font-size:12px;margin-top:14px}
+@media(prefers-reduced-motion:reduce){.wipe,.wipe img,.hero figure img,.hero h1 span{clip-path:none!important;transform:none!important;animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</svg>
+
+<div class="topbar"><ul>
+  <li><svg class="icon"><use href="#i-check"/></svg>Ett exemplar av varje plagg</li>
+  <li><svg class="icon"><use href="#i-check"/></svg>Fri lagning av plagg köpta hos oss</li>
+  <li><svg class="icon"><use href="#i-check"/></svg>Drop 01 släpps inom kort</li>
+</ul></div>
+<header class="head"><div class="wrap">
+  <button class="menu-btn" data-menu aria-label="Öppna meny"><svg class="icon"><use href="#i-menu"/></svg></button>
+  <nav aria-label="Huvudmeny"><ul>
+    <li><a href="shop.html" >Shop</a></li>
+    <li><a href="previous-finds.html" >Previous Finds</a></li>
+    <li><a href="repair.html" >Repair</a></li>
+    <li><a href="fragor.html" >Frågor</a></li>
+  </ul></nav>
+  <a class="logo" href="index.html"><img src="img/logo-patch-600.png" alt="881 Denim, till startsidan" width="600" height="181"></a>
+  <div class="tools">
+    <a href="sok.html"><svg class="icon"><use href="#i-search"/></svg><span class="lbl">Sök</span></a>
+    <a href="varukorg.html" data-cart-label aria-label="Varukorg"><svg class="icon"><use href="#i-bag"/></svg><span class="lbl">Varukorg</span> <span class="count">(<span data-cart>0</span>)</span></a>
+  </div>
+</div></header>
+<div class="drawer" id="drawer"><div class="scrim" data-close></div>
+  <nav class="panel" aria-label="Meny">
+    <button class="menu-btn close" data-close aria-label="Stäng meny"><svg class="icon"><use href="#i-close"/></svg></button>
+    <ul><li><a href="shop.html">Shop</a></li><li><a href="previous-finds.html">Previous Finds</a></li><li><a href="repair.html">Repair</a></li><li><a href="fragor.html">Frågor</a></li></ul>
+    <ul class="sub"><li><a href="sok.html">Sök</a></li><li><a href="varukorg.html">Varukorg</a></li><li><a href="kontakt.html">Kontakt</a></li></ul>
+  </nav>
+</div>
+
+<main>
+<section class="hero" aria-labelledby="hero-h">
+  <figure class="a"><img class="cover" src="img/m-studio.jpg" alt="Slitna jeans bakifrån med brunt läderbälte" style="object-position:50% 38%" fetchpriority="high"></figure>
+  <figure class="b"><img class="cover" src="img/m-dusk.jpg" alt="Väl använda jeans i skymningsljus"></figure>
+  <div class="txt edge">
+    <p class="eyebrow">Secondhand och vintage</p>
+    <h1 id="hero-h"><span>Ett av</span><span>varje.</span></h1>
+    <p class="lead">Plagg utvalda ett och ett. Denim i centrum, men inte bara denim.</p>
+    <div class="acts"><a class="btn btn--thread" href="shop.html">Till shopen</a><a class="btn btn--ghost" href="#senaste">Nyinkommet</a></div>
+  </div>
+</section>
+
+<section class="latest" id="senaste" aria-labelledby="lat-h">
+  <div class="wrap sec-head">
+    <div><p class="eyebrow">Nyinkommet</p><h2 class="h1" id="lat-h" style="margin-top:10px">Senaste plaggen</h2></div>
+    <div class="rail-ctl"><a class="link" href="shop.html">Se alla plagg</a>
+      <button class="prev" data-rail="-1" aria-label="Föregående"><svg class="icon"><use href="#i-arrow"/></svg></button>
+      <button class="next" data-rail="1" aria-label="Nästa"><svg class="icon"><use href="#i-arrow"/></svg></button></div>
+  </div>
+  <div class="rail edge" id="latest">
+    <a class="tile zoom" href="shop.html"><img class="cover" src="img/m-selvedge.jpg" alt="Uppvikta selvedge-fållar staplade på varandra" loading="lazy"><div><h3>Varje plagg finns i ett exemplar.</h3><span>Hela shopen</span></div></a>
+  </div>
+  <div class="wrap"><div class="progress" aria-hidden="true"><i></i></div></div>
+</section>
+
+<section class="feat on-dark" aria-labelledby="feat-h">
+  <figure class="wipe" data-reveal><img class="cover" src="img/m-hanging.jpg" alt="Slitna jeans som hänger på klämmor i en butik" loading="lazy" style="object-position:50% 30%"></figure>
+  <div class="body">
+    <p class="eyebrow">Utvalt</p>
+    <h2 class="h1" id="feat-h">Plagg vi tycker lite extra om.</h2>
+    <p class="lead">Ett urval ur shopen just nu.</p>
+    <div class="cards" id="featured"></div>
+    <a class="link more" href="shop.html">Till shopen</a>
+  </div>
+</section>
+
+<section class="mosaic wrap" aria-labelledby="mos-h">
+  <div class="grid6">
+    <figure class="a zoom wipe" data-reveal><img class="cover" src="img/m-collars.jpg" alt="Tre randiga skjortor med kragar uppvikta" loading="lazy"></figure>
+    <div class="say">
+      <h2 id="mos-h">Denim först. <em>Men aldrig bara denim.</em></h2>
+      <ul><li><a href="shop.html?typ=jeans">Jeans</a></li><li><a href="shop.html?typ=trojor">Tröjor</a></li><li><a href="shop.html">Alla plagg <svg class="icon"><use href="#i-arrow"/></svg></a></li></ul>
+    </div>
+    <figure class="b zoom wipe" data-reveal><img class="cover" src="img/m-cuffs.jpg" alt="Staplade skjortärmar i rutigt och randigt" loading="lazy"></figure>
+    <figure class="c zoom wipe" data-reveal><img class="cover" src="img/m-label.jpg" alt="Rutig skjorta med vävd etikett" loading="lazy"></figure>
+    <figure class="d zoom wipe" data-reveal><img class="cover" src="img/m-herringbone.jpg" alt="Kavaj i fiskbensmönster över jeansskjorta" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="rep" aria-labelledby="rep-h"><div class="wrap">
+  <div>
+    <p class="eyebrow">881 Repair</p>
+    <h2 id="rep-h">Lagas, <em>inte slängs.</em></h2>
+    <p>Bra jeans ska användas länge. Därför lagar vi dem, både plagg du har köpt hos oss och dina egna.</p>
+    <dl><div><dt>Köpt hos oss</dt><dd>Gratis</dd></div><div><dt>Andra jeans</dt><dd>Mot en kostnad</dd></div></dl>
+    <div class="acts"><a class="btn btn--light" href="repair.html">Så funkar repair</a><a class="link" href="repair.html#forfragan">Skicka en förfrågan</a></div>
+  </div>
+  <div class="pics">
+    <figure class="big zoom wipe" data-reveal><img class="cover" src="img/m-repair-front.jpg" alt="Jeans med handsydda lagningar vid fickan" loading="lazy"></figure>
+    <figure class="sm zoom wipe" data-reveal><img class="cover" src="img/m-repair-pocket.jpg" alt="Bakficka med liten lapp och handstygn" loading="lazy"></figure>
+  </div>
+</div></section>
+
+<p class="pf-line wrap"><span>Previous Finds</span> Plagg som redan har sålts. <a href="previous-finds.html">Se dem här <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+
+<section class="news" aria-labelledby="news-h">
+  <figure class="wipe" data-reveal><img class="cover" src="img/m-folded.jpg" alt="Hopvikta slitna jeans med lagat knä" loading="lazy"></figure>
+  <div class="body">
+    <p class="eyebrow">Nyhetsbrev</p>
+    <h2 class="h1" id="news-h">Få veta först.</h2>
+    <p>Få ett mejl när det kommer nya plagg.</p>
+    <form data-news><label class="vh" for="nn">Mejladress</label><input id="nn" type="email" placeholder="Din mejladress" required autocomplete="email"><button>Anmäl <svg class="icon"><use href="#i-arrow"/></svg></button></form>
+    <p class="note">Märken och priser i demon är platshållare.</p>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><img class="patch" src="img/logo-patch-600.png" alt="881 Denim" width="600" height="181" loading="lazy"><p style="max-width:34ch;color:#B9B5AC">Utvalda secondhand- och vintageplagg. Ett exemplar av varje.</p></div>
+    <div><h3>Handla</h3><ul><li><a href="shop.html">Shop</a></li><li><a href="previous-finds.html">Previous Finds</a></li><li><a href="sok.html">Sök</a></li><li><a href="varukorg.html">Varukorg</a></li></ul></div>
+    <div><h3>Repair</h3><ul><li><a href="repair.html">Så funkar repair</a></li><li><a href="repair.html#forfragan">Skicka en förfrågan</a></li></ul></div>
+    <div><h3>Hjälp</h3><ul><li><a href="fragor.html">Frågor och svar</a></li><li><a href="frakt-och-retur.html">Frakt och retur</a></li><li><a href="sa-mater-vi.html">Så mäter vi</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></div>
+  </div>
+  <div class="base"><span>© 2026 881 Denim. Demo, inget är till salu ännu.</span><span><a href="kopvillkor.html">Köpvillkor</a> &nbsp;·&nbsp; <a href="integritet.html">Integritet</a></span></div>
+</div></footer>
+
+<script src="app.js"></script>
+<script>
+{
+const L=live().sort((a,b)=>b.added-a.added);
+const rail=document.getElementById('latest');
+rail.insertAdjacentHTML('beforeend',L.map((x,i)=>card(x,{isNew:i<2})).join(''));
+document.getElementById('featured').innerHTML=L.filter(x=>x.featured).slice(0,3).map(x=>card(x)).join('');
+/* karusell: pilar och förloppslinje */
+const bar=document.querySelector('.progress i'),prev=document.querySelector('[data-rail="-1"]'),next=document.querySelector('[data-rail="1"]');
+const paint=()=>{const max=rail.scrollWidth-rail.clientWidth,f=rail.clientWidth/rail.scrollWidth;bar.style.width=f*100+'%';bar.style.transform=`translateX(${max?rail.scrollLeft/max*(1/f-1)*100:0}%)`;prev.disabled=rail.scrollLeft<4;next.disabled=rail.scrollLeft>max-4};
+document.querySelectorAll('[data-rail]').forEach(b=>b.onclick=()=>rail.scrollBy({left:+b.dataset.rail*rail.clientWidth*.7,behavior:'smooth'}));
+rail.addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);paint();
+}
+</script>
+</body></html>

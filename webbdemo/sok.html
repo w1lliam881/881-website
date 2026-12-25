@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sök – 881 Denim</title>
+<link rel="stylesheet" href="site.css">
+<style>
+.stop{background:var(--indigo);color:var(--paper)}
+.stop .wrap{padding-block:18px clamp(32px,4vw,52px)}
+.stop .crumbs,.stop .crumbs a{color:#C9CCD6}
+.stop h1{font:330 clamp(40px,5vw,72px)/.95 var(--head);letter-spacing:-.03em;margin:18px 0 22px}
+.stop h1 em{font-style:italic;color:var(--thread)}
+.sbox{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--paper);max-width:760px;padding-bottom:6px}
+.sbox .icon{width:26px;height:26px;flex:none}
+.sbox input{flex:1;min-width:0;background:none;border:0;color:var(--paper);font:350 clamp(24px,3vw,36px)/1.2 var(--head);padding:6px 0;outline:none}
+.sbox input::placeholder{color:#7F869A}
+.sbox input::-webkit-search-cancel-button{display:none}
+.sbox .clear{border:0;background:none;color:var(--paper);cursor:pointer;padding:6px;display:none}
+.sbox.has .clear{display:block}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+.sugg span{font-size:13px;color:#C9CCD6;margin-right:4px}
+.sugg button{border:1px solid #4A5578;background:none;color:var(--paper);font:500 14px var(--sans);padding:7px 14px;cursor:pointer;transition:background .2s,border-color .2s}
+.sugg button:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.res{padding-block:clamp(28px,4vw,44px) clamp(64px,8vw,104px)}
+.res .bar{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:22px;min-height:24px}
+.res .n{font-size:15px;color:var(--ink-2)}.res .n b{color:var(--ink)}
+.res .grid .card{animation:card-in .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes card-in{from{opacity:0;transform:translateY(10px)}}
+.none{display:grid;gap:28px;align-items:center;background:var(--surface);padding:clamp(24px,4vw,44px)}
+@media(min-width:900px){.none{grid-template-columns:1fr 1fr}}
+.none h2{font:350 clamp(28px,3vw,40px)/1.05 var(--head);margin:0 0 10px}
+.none ul{margin:10px 0 22px;padding-left:18px;color:var(--ink-2)}
+.none .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.none[hidden],.res .grid[hidden]{display:none}
+mark{background:var(--thread);color:inherit;padding:0 1px}
+@media(prefers-reduced-motion:reduce){.res .grid .card{animation:none}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</svg>
+
+<div class="topbar"><ul>
+  <li><svg class="icon"><use href="#i-check"/></svg>Ett exemplar av varje plagg</li>
+  <li><svg class="icon"><use href="#i-check"/></svg>Fri lagning av plagg köpta hos oss</li>
+  <li><svg class="icon"><use href="#i-check"/></svg>Drop 01 släpps inom kort</li>
+</ul></div>
+<header class="head"><div class="wrap">
+  <button class="menu-btn" data-menu aria-label="Öppna meny"><svg class="icon"><use href="#i-menu"/></svg></button>
+  <nav aria-label="Huvudmeny"><ul>
+    <li><a href="shop.html" >Shop</a></li>
+    <li><a href="previous-finds.html" >Previous Finds</a></li>
+    <li><a href="repair.html" >Repair</a></li>
+    <li><a href="fragor.html" >Frågor</a></li>
+  </ul></nav>
+  <a class="logo" href="index.html"><img src="img/logo-patch-600.png" alt="881 Denim, till startsidan" width="600" height="181"></a>
+  <div class="tools">
+    <a href="sok.html"><svg class="icon"><use href="#i-search"/></svg><span class="lbl">Sök</span></a>
+    <a href="varukorg.html" data-cart-label aria-label="Varukorg"><svg class="icon"><use href="#i-bag"/></svg><span class="lbl">Varukorg</span> <span class="count">(<span data-cart>0</span>)</span></a>
+  </div>
+</div></header>
+<div class="drawer" id="drawer"><div class="scrim" data-close></div>
+  <nav class="panel" aria-label="Meny">
+    <button class="menu-btn close" data-close aria-label="Stäng meny"><svg class="icon"><use href="#i-close"/></svg></button>
+    <ul><li><a href="shop.html">Shop</a></li><li><a href="previous-finds.html">Previous Finds</a></li><li><a href="repair.html">Repair</a></li><li><a href="fragor.html">Frågor</a></li></ul>
+    <ul class="sub"><li><a href="sok.html">Sök</a></li><li><a href="varukorg.html">Varukorg</a></li><li><a href="kontakt.html">Kontakt</a></li></ul>
+  </nav>
+</div>
+
+<main>
+<section class="stop" aria-labelledby="h"><div class="wrap">
+  <nav class="crumbs" aria-label="Brödsmulor"><a href="index.html">Start</a> / Sök</nav>
+  <h1 id="h">Vad letar du <em>efter?</em></h1>
+  <form class="sbox" id="sf" role="search">
+    <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+    <label class="vh" for="q">Sök bland plaggen</label>
+    <input id="q" type="search" name="q" placeholder="Jeans, tröja, W32 …" autocomplete="off" autofocus>
+    <button class="clear" type="button" aria-label="Rensa"><svg class="icon"><use href="#i-close"/></svg></button>
+  </form>
+  <div class="sugg" id="sugg"><span>Vanliga sökningar</span></div>
+</div></section>
+
+<div class="wrap res">
+  <div class="bar"><p class="n" id="n" aria-live="polite"></p><a class="link" href="shop.html">Hela shopen</a></div>
+  <div class="grid" id="grid"></div>
+  <div class="none" id="none" hidden>
+    <div><h2>Inga träffar.</h2><p>Varje plagg finns bara i ett exemplar, så det som fanns kan redan vara sålt.</p>
+      <ul><li>Prova ett bredare ord, till exempel <i>jeans</i>.</li><li>Sök på midjemått, till exempel <i>W32</i>.</li></ul>
+      <a class="btn" href="shop.html">Till shopen</a></div>
+    <div><p class="eyebrow" style="margin-top:0">Nytt i shopen</p><div class="mini" id="mini"></div></div>
+  </div>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><img class="patch" src="img/logo-patch-600.png" alt="881 Denim" width="600" height="181" loading="lazy"><p style="max-width:34ch;color:#B9B5AC">Utvalda secondhand- och vintageplagg. Ett exemplar av varje.</p></div>
+    <div><h3>Handla</h3><ul><li><a href="shop.html">Shop</a></li><li><a href="previous-finds.html">Previous Finds</a></li><li><a href="sok.html">Sök</a></li><li><a href="varukorg.html">Varukorg</a></li></ul></div>
+    <div><h3>Repair</h3><ul><li><a href="repair.html">Så funkar repair</a></li><li><a href="repair.html#forfragan">Skicka en förfrågan</a></li></ul></div>
+    <div><h3>Hjälp</h3><ul><li><a href="fragor.html">Frågor och svar</a></li><li><a href="frakt-och-retur.html">Frakt och retur</a></li><li><a href="sa-mater-vi.html">Så mäter vi</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></div>
+  </div>
+  <div class="base"><span>© 2026 881 Denim. Demo, inget är till salu ännu.</span><span><a href="kopvillkor.html">Köpvillkor</a> &nbsp;·&nbsp; <a href="integritet.html">Integritet</a></span></div>
+</div></footer>
+
+<script src="app.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const q=$('#q'),box=$('#sf');
+const TYPES={jeans:'jeans byxor',trojor:'tröja tröjor stickat',skjortor:'skjorta skjortor',jackor:'jacka jackor'};
+const items=live().sort((a,b)=>b.added-a.added);
+const hay=x=>[x.title,x.brand,x.cut,x.size,x.cond,TYPES[x.type]||x.type].join(' ').toLowerCase();
+['Jeans','Tröja','W32','Selvedge','Svarta jeans'].forEach(w=>{const b=document.createElement('button');b.type='button';b.textContent=w;b.onclick=()=>{q.value=w;run(true)};$('#sugg').append(b)});
+$('#mini').innerHTML=items.slice(0,3).map(x=>card(x)).join('');
+const hl=(html,words)=>words.reduce((h,w)=>h.replace(new RegExp('(>[^<]*?)('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'$1<mark>$2</mark>'),html);
+function run(push){
+  const v=q.value.trim(),words=v.toLowerCase().split(/\s+/).filter(Boolean);
+  box.classList.toggle('has',!!v);
+  const list=words.length?items.filter(x=>words.every(w=>hay(x).includes(w))):items;
+  $('#grid').innerHTML=list.map((x,i)=>{let c=card(x).replace('class="card"',`class="card" style="--i:${i}"`);
+    return words.length?c.replace(/(<span class="name">)(.*?)(<\/span>)/,(m,a,b,d)=>a+hl('>'+b,words).slice(1)+d):c}).join('');
+  $('#grid').hidden=!list.length;$('#none').hidden=!!list.length;
+  $('#n').innerHTML=words.length?`<b>${list.length}</b> ${list.length===1?'träff':'träffar'} för ”${esc(v)}”`:`<b>${list.length}</b> plagg till salu`;
+  if(push!==false){const u=new URL(location);v?u.searchParams.set('q',v):u.searchParams.delete('q');history.replaceState(null,'',u)}
+}
+q.value=new URLSearchParams(location.search).get('q')||'';
+q.addEventListener('input',()=>run());
+box.onsubmit=e=>{e.preventDefault();run();q.blur()};
+box.querySelector('.clear').onclick=()=>{q.value='';run();q.focus()};
+run(false);
+}
+</script>
+</body></html>

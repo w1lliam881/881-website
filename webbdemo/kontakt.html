@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kontakt – 881 Denim</title>
+<link rel="stylesheet" href="site.css">
+<style>
+.ways{display:grid;gap:12px;margin-bottom:clamp(36px,4vw,52px)}
+@media(min-width:640px){.ways{grid-template-columns:repeat(3,1fr)}}
+.ways a{display:flex;flex-direction:column;gap:4px;padding:18px;background:var(--paper);text-decoration:none;border:1px solid var(--line);transition:border-color .2s,transform .3s}
+.ways a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.ways b{font-weight:600}.ways span{font-size:14px;color:var(--ink-2)}
+form{display:grid;gap:16px}
+.two{display:grid;gap:16px}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}}
+.field textarea{min-height:150px;resize:vertical}
+.field [hidden]{display:none}
+.sent{background:var(--sky);padding:22px;display:none}
+.sent.on{display:block;animation:qa-in .4s ease both}
+.sent b{font:380 24px var(--head)}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</svg>
+
+<div class="topbar"><ul>
+  <li><svg class="icon"><use href="#i-check"/></svg>Ett exemplar av varje plagg</li>
+  <li><svg class="icon"><use href="#i-check"/></svg>Fri lagning av plagg köpta hos oss</li>
+  <li><svg class="icon"><use href="#i-check"/></svg>Drop 01 släpps inom kort</li>
+</ul></div>
+<header class="head"><div class="wrap">
+  <button class="menu-btn" data-menu aria-label="Öppna meny"><svg class="icon"><use href="#i-menu"/></svg></button>
+  <nav aria-label="Huvudmeny"><ul>
+    <li><a href="shop.html" >Shop</a></li>
+    <li><a href="previous-finds.html" >Previous Finds</a></li>
+    <li><a href="repair.html" >Repair</a></li>
+    <li><a href="fragor.html" >Frågor</a></li>
+  </ul></nav>
+  <a class="logo" href="index.html"><img src="img/logo-patch-600.png" alt="881 Denim, till startsidan" width="600" height="181"></a>
+  <div class="tools">
+    <a href="sok.html"><svg class="icon"><use href="#i-search"/></svg><span class="lbl">Sök</span></a>
+    <a href="varukorg.html" data-cart-label aria-label="Varukorg"><svg class="icon"><use href="#i-bag"/></svg><span class="lbl">Varukorg</span> <span class="count">(<span data-cart>0</span>)</span></a>
+  </div>
+</div></header>
+<div class="drawer" id="drawer"><div class="scrim" data-close></div>
+  <nav class="panel" aria-label="Meny">
+    <button class="menu-btn close" data-close aria-label="Stäng meny"><svg class="icon"><use href="#i-close"/></svg></button>
+    <ul><li><a href="shop.html">Shop</a></li><li><a href="previous-finds.html">Previous Finds</a></li><li><a href="repair.html">Repair</a></li><li><a href="fragor.html">Frågor</a></li></ul>
+    <ul class="sub"><li><a href="sok.html">Sök</a></li><li><a href="varukorg.html">Varukorg</a></li><li><a href="kontakt.html">Kontakt</a></li></ul>
+  </nav>
+</div>
+
+<main>
+<section class="htop" aria-labelledby="h"><div class="wrap">
+  <div class="txt">
+    <nav class="crumbs" aria-label="Brödsmulor"><a href="index.html">Start</a> / <a href="fragor.html">Hjälp</a> / Kontakt</nav>
+    <h1 id="h"><em>Kontakt</em></h1>
+    <p class="lead">Skriv till oss om ett plagg, en order eller en lagning. Vi svarar via mejl.</p>
+  </div>
+  <figure><img src="img/m-shirts.jpg" alt="Rutiga och randiga skjortor på galgar" fetchpriority="high"></figure>
+</div></section>
+
+<div class="wrap hbody">
+  <nav class="hnav" aria-label="Hjälp"><ul>
+  <li><a href="fragor.html" >Frågor och svar</a></li>
+  <li><a href="frakt-och-retur.html" >Frakt och retur</a></li>
+  <li><a href="sa-mater-vi.html" >Så mäter vi</a></li>
+  <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+  <li><a href="kopvillkor.html" >Köpvillkor</a></li>
+  <li><a href="integritet.html" >Integritet</a></li>
+</ul></nav>
+<script>{const n=document.querySelector('.hnav'),a=n.querySelector('[aria-current]'),u=n.querySelector('ul');if(a&&u.scrollWidth>u.clientWidth)u.scrollLeft=a.offsetLeft-16}</script>
+
+  <div class="hmain">
+    <div class="ways">
+      <a href="fragor.html"><b>Frågor och svar</b><span>Kanske finns svaret redan.</span></a>
+      <a href="frakt-och-retur.html#retur"><b>Retur</b><span>14 dagars ångerrätt.</span></a>
+      <a href="repair.html#forfragan"><b>Lagning</b><span>Skicka en repair-förfrågan.</span></a>
+    </div>
+    <section><h2>Skriv till oss</h2>
+      <p class="fill"><b>Text från dig:</b> mejladress och ungefärlig svarstid.</p>
+      <form id="f" novalidate>
+        <div class="two">
+          <div class="field"><label for="n">Namn</label><input id="n" autocomplete="name" required></div>
+          <div class="field"><label for="e">Mejladress</label><input id="e" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="w">Vad gäller det?</label><select id="w"><option>Ett plagg</option><option>En order</option><option>Retur</option><option>Något annat</option></select></div>
+          <div class="field" id="orow"><label for="o">Ordernummer</label><input id="o" placeholder="#1001"></div>
+        </div>
+        <div class="field"><label for="m">Meddelande</label><textarea id="m" required></textarea></div>
+        <div><button class="btn" type="submit">Skicka meddelande <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+      </form>
+      <div class="sent" id="sent" role="status"><b>Tack för att du testade formuläret.</b><p>Det här är en demo, så meddelandet skickas inte.</p></div>
+    </section>
+  </div>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><img class="patch" src="img/logo-patch-600.png" alt="881 Denim" width="600" height="181" loading="lazy"><p style="max-width:34ch;color:#B9B5AC">Utvalda secondhand- och vintageplagg. Ett exemplar av varje.</p></div>
+    <div><h3>Handla</h3><ul><li><a href="shop.html">Shop</a></li><li><a href="previous-finds.html">Previous Finds</a></li><li><a href="sok.html">Sök</a></li><li><a href="varukorg.html">Varukorg</a></li></ul></div>
+    <div><h3>Repair</h3><ul><li><a href="repair.html">Så funkar repair</a></li><li><a href="repair.html#forfragan">Skicka en förfrågan</a></li></ul></div>
+    <div><h3>Hjälp</h3><ul><li><a href="fragor.html">Frågor och svar</a></li><li><a href="frakt-och-retur.html">Frakt och retur</a></li><li><a href="sa-mater-vi.html">Så mäter vi</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></div>
+  </div>
+  <div class="base"><span>© 2026 881 Denim. Demo, inget är till salu ännu.</span><span><a href="kopvillkor.html">Köpvillkor</a> &nbsp;·&nbsp; <a href="integritet.html">Integritet</a></span></div>
+</div></footer>
+
+<script src="app.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const paint=()=>{$('#orow').hidden=!['En order','Retur'].includes($('#w').value)};
+$('#w').onchange=paint;paint();
+$('#f').onsubmit=e=>{e.preventDefault();
+  const bad=[...e.target.querySelectorAll('[required]')].find(i=>!i.value.trim()||(i.type==='email'&&!/.+@.+\..+/.test(i.value)));
+  if(bad){bad.focus();say('Fyll i '+bad.labels[0].textContent.toLowerCase()+'.');return}
+  e.target.hidden=true;$('#sent').classList.add('on');say('Demo: meddelandet skickas inte på riktigt.')};
+}
+</script>
+</body></html>

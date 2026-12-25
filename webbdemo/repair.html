@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Repair – 881 Denim</title>
+<link rel="stylesheet" href="site.css">
+<style>
+.edge{padding-inline:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wipe{overflow:hidden}
+.wipe img{clip-path:inset(0 0 100% 0);transform:scale(1.12);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1),transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.wipe.seen img{clip-path:inset(0);transform:none}
+.zoom{overflow:hidden}
+@media(hover:hover){.zoom.seen:hover img{transform:scale(1.04)}}
+.crumbs{font-size:12px;letter-spacing:.04em;color:#F0DCCB}
+.crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.todo{font-size:12px;color:var(--ink-3);margin:18px 0 0}
+
+/* 1. topp: konjak, stor rubrik, bilder i lager */
+.top{background:var(--cognac);color:#F7EDE3;display:grid;overflow:hidden}
+.top .txt{padding:28px var(--pad) 48px;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;align-items:flex-start}
+.top .eyebrow{color:#F2C58A}
+.top h1{font:330 clamp(60px,9vw,150px)/.86 var(--head);letter-spacing:-.035em;margin:0}
+.top h1 span{display:block;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.top h1 span+span{font-style:italic;animation-delay:.12s}
+@keyframes rise{from{transform:translateY(40%);opacity:0}}
+.top .lead{color:#F0DCCB;max-width:40ch;margin:0}
+.top .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.top .btn--ghost{color:#F7EDE3;border-color:rgba(247,237,227,.6)}
+.top .btn--ghost:hover{background:#F7EDE3;color:var(--ink)}
+.free{display:inline-flex;gap:8px;align-items:center;background:var(--thread);color:var(--ink);font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:9px 12px}
+.free .icon{width:15px;height:15px;stroke-width:2}
+.pics{position:relative;height:360px;order:-1}
+.pics figure{position:absolute;overflow:hidden;animation:pic-in 1.2s cubic-bezier(.2,.7,.2,1) both}
+.pics .a{inset:0 0 0 22%}
+.pics .b{left:var(--pad);bottom:-1px;width:42%;aspect-ratio:1/1;outline:8px solid var(--cognac);animation-delay:.2s}
+.pics .c{display:none}
+@keyframes pic-in{from{opacity:0;transform:translateY(26px)}}
+@media(min-width:900px){
+  .top{grid-template-columns:6fr 6fr;min-height:min(78svh,720px)}
+  .top .txt{padding:56px 48px 72px max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
+  .pics{order:0;height:auto}
+  .pics .a{inset:0 0 0 0}
+  .pics .b{left:-60px;bottom:56px;width:36%}
+  .pics .c{display:block;right:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));top:48px;width:26%;aspect-ratio:1/1;outline:8px solid var(--cognac);animation-delay:.35s}
+}
+
+/* 2. pris: två rutor */
+.offers{display:grid;gap:16px;padding-block:clamp(64px,8vw,104px) 0}
+@media(min-width:900px){.offers{grid-template-columns:1fr 1.2fr;gap:20px}}
+.offer{padding:clamp(28px,3.4vw,48px);display:flex;flex-direction:column;gap:14px}
+.offer h2{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:0}
+.offer .big{font:330 clamp(48px,5.6vw,84px)/.9 var(--head);letter-spacing:-.03em;margin:0}
+.offer ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+.offer li{display:flex;gap:10px;align-items:flex-start}
+.offer li .icon{width:17px;height:17px;margin-top:3px;flex:none;stroke-width:2}
+.offer.f{background:var(--denim);color:#F5EFE4}
+.offer.f h2{color:var(--thread)}
+.offer.f li .icon{color:var(--thread)}
+.offer.f ul{margin-top:auto}
+.offer.p{background:var(--paper);border:1px solid var(--line)}
+.offer.p .big{font-size:clamp(40px,4.4vw,64px)}
+.prices{width:100%;border-collapse:collapse;font-size:15px}
+.prices td{padding:11px 0;border-bottom:1px solid var(--line)}
+.prices td+td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prices tr{transition:background .2s}
+@media(hover:hover){.prices tr:hover{background:color-mix(in srgb,var(--thread) 14%,transparent)}}
+
+/* 3. vad vi lagar: ritning som svarar på hovring */
+.what{margin-top:clamp(64px,8vw,104px);background:var(--indigo);color:#F5EFE4;padding-block:clamp(64px,8vw,104px)}
+.what .eyebrow{color:var(--thread)}
+.what h2{margin:12px 0 36px}
+.what .cols{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.what .cols{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(48px,7vw,112px)}}
+.what svg{width:100%;max-width:min(300px,56vw);height:auto;margin-inline:auto;display:block;overflow:visible}
+.what .jean{fill:none;stroke:#F5EFE4;stroke-width:1.6;stroke-linejoin:round}
+.what g circle{fill:var(--indigo);stroke:var(--thread);stroke-width:1.6;transition:fill .25s,r .25s}
+.what g text{font:600 12px var(--sans);fill:var(--thread);text-anchor:middle;dominant-baseline:central;transition:fill .25s;pointer-events:none}
+.what g .ring{fill:none;stroke:var(--thread);stroke-width:1;opacity:0;transform-box:fill-box;transform-origin:center}
+.what g.on circle:not(.ring){fill:var(--thread)}
+.what g.on text{fill:var(--indigo)}
+.what g.on .ring{animation:ring 1.4s ease-out infinite}
+@keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.2)}}
+.zones{list-style:none;margin:0;padding:0;border-top:1px solid rgba(245,239,228,.18)}
+.zones li{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:18px 8px;border-bottom:1px solid rgba(245,239,228,.18);cursor:default;transition:background .25s,padding .25s}
+.zones li.on{background:rgba(245,239,228,.06);padding-left:16px}
+.zones .dot{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--thread);color:var(--thread);display:grid;place-items:center;font:600 12px var(--sans);transition:background .25s,color .25s}
+.zones li.on .dot{background:var(--thread);color:var(--indigo)}
+.zones b{display:block;font:350 22px/1.2 var(--head);margin-bottom:4px}
+.zones span{color:#C9D2E1;font-size:14px}
+
+/* 4. bildband */
+.band{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding-block:8px 0}
+.band figure{position:relative;aspect-ratio:1/1}
+.band figure:first-child{grid-column:1/-1;aspect-ratio:16/9}
+@media(min-width:900px){.band{grid-template-columns:1.5fr 1fr 1fr}.band figure:first-child{grid-column:auto;aspect-ratio:auto}}
+
+/* 5. så går det till */
+.steps{padding-block:clamp(64px,8vw,104px) 0}
+.steps .sec-head{margin-bottom:40px}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;gap:28px;position:relative}
+@media(min-width:900px){.steps ol{grid-template-columns:repeat(4,1fr);gap:28px}}
+.steps li{position:relative;padding-top:64px}
+.steps .n{position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink);display:grid;place-items:center;font:350 20px var(--head);z-index:1;transition:background .4s,color .4s,border-color .4s;transition-delay:calc(var(--i)*.25s + .3s)}
+.steps.seen .n{background:var(--ink);color:var(--paper)}
+@media(min-width:900px){
+  .steps ol::before,.steps ol::after{content:"";position:absolute;left:22px;right:12%;top:22px;height:1.5px;background:var(--line)}
+  .steps ol::after{background:var(--thread);transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.6,0,.2,1) .2s}
+  .steps.seen ol::after{transform:none}
+}
+.steps h3{font:350 24px/1.15 var(--head);margin:0 0 8px}
+.steps p{color:var(--ink-2);margin:0;font-size:15px}
+
+/* 6. förfrågan */
+.ask{margin-top:clamp(64px,8vw,104px);background:var(--sky);padding-block:clamp(56px,7vw,96px);scroll-margin-top:70px}
+.ask .cols{display:grid;gap:36px}
+@media(min-width:900px){.ask .cols{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(48px,6vw,96px)}}
+.ask h2{margin:12px 0 14px}
+.ask .lead{color:#3B465A}
+.ask .small{color:#3B465A}
+.ask form{background:var(--paper);padding:clamp(22px,3vw,40px);display:grid;gap:18px}
+.two{display:grid;gap:18px}
+@media(min-width:600px){.two{grid-template-columns:1fr 1fr}}
+.field textarea{min-height:120px;resize:vertical}
+fieldset{border:0;margin:0;padding:0}
+legend{font-size:12px;font-weight:600;letter-spacing:.04em;margin-bottom:8px;padding:0}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;padding:11px 22px;font-weight:500;font-size:14px;transition:background .2s,color .2s}
+.seg input:checked+span{background:var(--ink);color:var(--paper)}
+.seg input:focus-visible+span{outline:2px solid var(--indigo);outline-offset:2px}
+#ordrow{animation:rise .3s ease}
+.est{display:flex;gap:10px;align-items:center;margin:0;padding:12px 14px;font-size:14px;transition:background .3s}
+.est.free-on{background:color-mix(in srgb,var(--thread) 30%,var(--paper))}
+.est.paid{background:var(--bg)}
+.est .icon{width:16px;height:16px;flex:none}
+@media(prefers-reduced-motion:reduce){.wipe img,.pics figure,.top h1 span{animation:none!important;clip-path:none!important;transform:none!important;transition:none!important}.steps .n,.steps ol::after{transition:none}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</svg>
+
+<div class="topbar"><ul>
+  <li><svg class="icon"><use href="#i-check"/></svg>Ett exemplar av varje plagg</li>
+  <li><svg class="icon"><use href="#i-check"/></svg>Fri lagning av plagg köpta hos oss</li>
+  <li><svg class="icon"><use href="#i-check"/></svg>Drop 01 släpps inom kort</li>
+</ul></div>
+<header class="head"><div class="wrap">
+  <button class="menu-btn" data-menu aria-label="Öppna meny"><svg class="icon"><use href="#i-menu"/></svg></button>
+  <nav aria-label="Huvudmeny"><ul>
+    <li><a href="shop.html" >Shop</a></li>
+    <li><a href="previous-finds.html" >Previous Finds</a></li>
+    <li><a href="repair.html" aria-current="page">Repair</a></li>
+    <li><a href="fragor.html" >Frågor</a></li>
+  </ul></nav>
+  <a class="logo" href="index.html"><img src="img/logo-patch-600.png" alt="881 Denim, till startsidan" width="600" height="181"></a>
+  <div class="tools">
+    <a href="sok.html"><svg class="icon"><use href="#i-search"/></svg><span class="lbl">Sök</span></a>
+    <a href="varukorg.html" data-cart-label aria-label="Varukorg"><svg class="icon"><use href="#i-bag"/></svg><span class="lbl">Varukorg</span> <span class="count">(<span data-cart>0</span>)</span></a>
+  </div>
+</div></header>
+<div class="drawer" id="drawer"><div class="scrim" data-close></div>
+  <nav class="panel" aria-label="Meny">
+    <button class="menu-btn close" data-close aria-label="Stäng meny"><svg class="icon"><use href="#i-close"/></svg></button>
+    <ul><li><a href="shop.html">Shop</a></li><li><a href="previous-finds.html">Previous Finds</a></li><li><a href="repair.html">Repair</a></li><li><a href="fragor.html">Frågor</a></li></ul>
+    <ul class="sub"><li><a href="sok.html">Sök</a></li><li><a href="varukorg.html">Varukorg</a></li><li><a href="kontakt.html">Kontakt</a></li></ul>
+  </nav>
+</div>
+
+<main>
+<section class="top" aria-labelledby="rep-h">
+  <div class="txt">
+    <nav class="crumbs" aria-label="Brödsmulor"><a href="index.html">Start</a> / Repair</nav>
+    <p class="eyebrow">881 Repair</p>
+    <h1 id="rep-h"><span>Lagas,</span><span>inte slängs.</span></h1>
+    <p class="lead">Bra jeans ska användas länge. Därför lagar vi dem, både plagg du har köpt hos oss och dina egna.</p>
+    <span class="free"><svg class="icon"><use href="#i-check"/></svg>Gratis för plagg köpta hos oss</span>
+    <div class="acts"><a class="btn btn--light" href="#forfragan">Skicka en förfrågan</a><a class="btn btn--ghost" href="#sa-gar-det-till">Så går det till</a></div>
+  </div>
+  <div class="pics" aria-hidden="true">
+    <figure class="a"><img class="cover" src="img/m-repair-front.jpg" alt="" fetchpriority="high"></figure>
+    <figure class="b"><img class="cover" src="img/m-repair-pocket.jpg" alt=""></figure>
+    <figure class="c"><img class="cover" src="img/m-repair-back.jpg" alt=""></figure>
+  </div>
+</section>
+
+<section class="wrap" aria-label="Pris">
+  <div class="offers">
+    <div class="offer f" data-reveal>
+      <h2>Köpt hos oss</h2>
+      <p class="big">Gratis</p>
+      <ul>
+        <li><svg class="icon"><use href="#i-check"/></svg>Vi lagar plagg du har köpt hos oss utan kostnad.</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Ange ditt ordernummer i förfrågan.</li>
+      </ul>
+    </div>
+    <div class="offer p" data-reveal>
+      <h2>Andra jeans</h2>
+      <p class="big">Mot en kostnad</p>
+      <table class="prices">
+        <tr><td>Knä, lagning inifrån</td><td>från 000 kr</td></tr>
+        <tr><td>Gren</td><td>från 000 kr</td></tr>
+        <tr><td>Ficka</td><td>från 000 kr</td></tr>
+        <tr><td>Knapp eller nit</td><td>från 000 kr</td></tr>
+        <tr><td>Fåll</td><td>från 000 kr</td></tr>
+      </table>
+      <p class="small" style="margin:0">Du får ett fast pris innan vi börjar.</p>
+    </div>
+  </div>
+  <p class="todo">Priserna är platshållare. Att bestämma innan sidan publiceras: priser för andra jeans, hur länge den fria lagningen gäller, vad som ingår och hur plaggen skickas eller lämnas in.</p>
+</section>
+
+<section class="what" aria-labelledby="what-h"><div class="wrap">
+  <p class="eyebrow">Vad vi lagar</p>
+  <h2 class="h1" id="what-h">Där jeans brukar gå sönder.</h2>
+  <div class="cols">
+    <svg viewBox="0 0 200 300" aria-hidden="true" id="jean">
+      <path class="jean" d="M40 20h120l12 270h-60L100 110 88 290H28z"/><path class="jean" d="M40 40h120M60 40c0 20 10 30 30 30M140 40c0 20-10 30-30 30"/>
+      <g data-z="1"><circle class="ring" cx="66" cy="190" r="13"/><circle cx="66" cy="190" r="13"/><text x="66" y="190">1</text></g>
+      <g data-z="2"><circle class="ring" cx="100" cy="118" r="13"/><circle cx="100" cy="118" r="13"/><text x="100" y="118">2</text></g>
+      <g data-z="3"><circle class="ring" cx="146" cy="62" r="13"/><circle cx="146" cy="62" r="13"/><text x="146" y="62">3</text></g>
+      <g data-z="4"><circle class="ring" cx="100" cy="28" r="13"/><circle cx="100" cy="28" r="13"/><text x="100" y="28">4</text></g>
+      <g data-z="5"><circle class="ring" cx="150" cy="282" r="13"/><circle cx="150" cy="282" r="13"/><text x="150" y="282">5</text></g>
+    </svg>
+    <ol class="zones">
+      <li data-z="1" tabindex="0"><span class="dot">1</span><div><b>Knän och lår</b><span>Hål och tunt slitage lagas inifrån med ny väv.</span></div></li>
+      <li data-z="2" tabindex="0"><span class="dot">2</span><div><b>Gren</b><span>Den del som oftast går sönder först.</span></div></li>
+      <li data-z="3" tabindex="0"><span class="dot">3</span><div><b>Fickor</b><span>Trasiga fickpåsar och lösa kanter.</span></div></li>
+      <li data-z="4" tabindex="0"><span class="dot">4</span><div><b>Linning, knappar och nitar</b><span>Lösa knappar, trasiga hällor.</span></div></li>
+      <li data-z="5" tabindex="0"><span class="dot">5</span><div><b>Fåll</b><span>Uppsprättade eller nötta fållar.</span></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<div class="band wrap" aria-hidden="true">
+  <figure class="zoom wipe" data-reveal><img class="cover" src="img/m-repair-back.jpg" alt=""></figure>
+  <figure class="zoom wipe" data-reveal><img class="cover" src="img/m-repair-pocket.jpg" alt=""></figure>
+  <figure class="zoom wipe" data-reveal><img class="cover" src="img/m-selvedge.jpg" alt=""></figure>
+</div>
+
+<section class="steps wrap" id="sa-gar-det-till" aria-labelledby="steps-h">
+  <div class="sec-head"><div><p class="eyebrow">Så går det till</p><h2 class="h1" id="steps-h" style="margin-top:10px">Fyra steg.</h2></div></div>
+  <ol>
+    <li style="--i:0"><span class="n">1</span><h3>Skicka en förfrågan</h3><p>Berätta vad som behöver lagas. Mejla gärna bilder.</p></li>
+    <li style="--i:1"><span class="n">2</span><h3>Du får ett svar</h3><p>Vi svarar med pris och ungefär hur lång tid det tar.</p></li>
+    <li style="--i:2"><span class="n">3</span><h3>Skicka plagget</h3><p>Du får en adress när du har sagt ja.</p></li>
+    <li style="--i:3"><span class="n">4</span><h3>Tillbaka hos dig</h3><p>Vi lagar och skickar tillbaka plagget.</p></li>
+  </ol>
+  <p class="todo" style="margin-top:36px">Stegen är ett förslag. Ändra dem så att de stämmer med hur du vill ta emot plaggen.</p>
+</section>
+
+<section class="ask" id="forfragan" aria-labelledby="ask-h"><div class="wrap cols">
+  <div>
+    <p class="eyebrow" style="color:#3B465A">Förfrågan</p>
+    <h2 class="h1" id="ask-h">Skicka en förfrågan.</h2>
+    <p class="lead">Vi svarar via mejl. Bilder på skadan hjälper oss att ge rätt pris.</p>
+    <p class="small">Formuläret kan inte ta emot bilder. Svara med bilderna på mejlet du får från oss.</p>
+  </div>
+  <form data-sent="Demo: förfrågan skickas inte på riktigt." id="rform">
+    <div class="two">
+      <div class="field"><label for="rn">Namn</label><input id="rn" autocomplete="name" required></div>
+      <div class="field"><label for="re">Mejladress</label><input id="re" type="email" autocomplete="email" required></div>
+    </div>
+    <fieldset><legend>Är plagget köpt hos oss?</legend>
+      <div class="seg"><label><input type="radio" name="kopt" value="ja"><span>Ja</span></label><label><input type="radio" name="kopt" value="nej" checked><span>Nej</span></label></div></fieldset>
+    <div class="field" id="ordrow" hidden><label for="ro">Ordernummer</label><input id="ro" placeholder="#1001"></div>
+    <div class="field"><label for="rw">Vad behöver lagas?</label>
+      <select id="rw"><option>Knä eller lår</option><option>Gren</option><option>Ficka</option><option>Knapp eller nit</option><option>Fåll</option><option>Annat</option></select></div>
+    <div class="field"><label for="rd">Beskriv skadan</label><textarea id="rd" placeholder="Till exempel: hål på vänster knä, ungefär 3 cm."></textarea></div>
+    <p class="est paid" id="est" aria-live="polite"></p>
+    <button class="btn btn--full">Skicka förfrågan</button>
+  </form>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><img class="patch" src="img/logo-patch-600.png" alt="881 Denim" width="600" height="181" loading="lazy"><p style="max-width:34ch;color:#B9B5AC">Utvalda secondhand- och vintageplagg. Ett exemplar av varje.</p></div>
+    <div><h3>Handla</h3><ul><li><a href="shop.html">Shop</a></li><li><a href="previous-finds.html">Previous Finds</a></li><li><a href="sok.html">Sök</a></li><li><a href="varukorg.html">Varukorg</a></li></ul></div>
+    <div><h3>Repair</h3><ul><li><a href="repair.html">Så funkar repair</a></li><li><a href="repair.html#forfragan">Skicka en förfrågan</a></li></ul></div>
+    <div><h3>Hjälp</h3><ul><li><a href="fragor.html">Frågor och svar</a></li><li><a href="frakt-och-retur.html">Frakt och retur</a></li><li><a href="sa-mater-vi.html">Så mäter vi</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></div>
+  </div>
+  <div class="base"><span>© 2026 881 Denim. Demo, inget är till salu ännu.</span><span><a href="kopvillkor.html">Köpvillkor</a> &nbsp;·&nbsp; <a href="integritet.html">Integritet</a></span></div>
+</div></footer>
+
+<script src="app.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ritning och lista lyser upp tillsammans */
+const zone=z=>{$$('[data-z]').forEach(e=>e.classList.toggle('on',e.dataset.z===z))};
+$$('.zones li').forEach(li=>{li.onmouseenter=li.onfocus=()=>zone(li.dataset.z)});
+$$('#jean g').forEach(g=>{g.style.cursor='pointer';g.onmouseenter=()=>zone(g.dataset.z);g.onclick=()=>{zone(g.dataset.z);$(`.zones li[data-z="${g.dataset.z}"]`).focus()}});
+zone('1');
+/* ordernummer och prisbesked beroende på svaret */
+const est=$('#est'),ord=$('#ordrow');
+const paint=()=>{const ja=$('input[name=kopt]:checked').value==='ja';ord.hidden=!ja;
+  est.className='est '+(ja?'free-on':'paid');
+  est.innerHTML=ja?'<svg class="icon"><use href="#i-check"/></svg>Köpt hos oss: lagningen är gratis.':'Andra jeans: du får ett fast pris innan vi börjar.'};
+$$('input[name=kopt]').forEach(r=>r.onchange=paint);paint();
+$('#rw').onchange=()=>{const v=$('#rw').value;$$('.zones li').forEach(li=>{if(li.querySelector('b').textContent.toLowerCase().startsWith(v.split(' ')[0].toLowerCase()))zone(li.dataset.z)})};
+/* stegen ritas när de syns */
+const st=$('.steps');
+if(calm||!('IntersectionObserver' in window))st.classList.add('seen');
+else{const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){st.classList.add('seen');io.disconnect()}},{rootMargin:'0px 0px -15% 0px'});io.observe(st.querySelector('ol'))}
+$('#rform').addEventListener('submit',()=>setTimeout(paint,0));
+}
+</script>
+</body></html>

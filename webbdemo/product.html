@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plagg – 881 Denim</title>
+<link rel="stylesheet" href="site.css">
+<style>
+.cover{width:100%;height:100%;object-fit:cover}
+.crumbs{font-size:13px;color:var(--ink-2);padding:18px 0 22px}
+.crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.pdp{display:grid;gap:28px}
+@media(min-width:900px){.pdp{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(40px,5vw,80px);align-items:start}}
+
+/* 1. galleri: bildflöde på datorn, svep på mobil */
+.gallery{position:relative;margin-inline:calc(var(--pad)*-1)}
+.stage{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.stage::-webkit-scrollbar{display:none}
+.stage button{position:relative;flex:0 0 100%;scroll-snap-align:start;border:0;padding:0;background:var(--surface);cursor:zoom-in;aspect-ratio:3/4;overflow:hidden}
+.stage img{transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .5s}
+@media(hover:hover){.stage button:hover img{transform:scale(1.03)}}
+.stage .lbl{position:absolute;left:12px;bottom:12px;background:color-mix(in srgb,var(--paper) 92%,transparent);font:600 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:6px 8px}
+.pager{position:absolute;right:var(--pad);bottom:14px;display:flex;gap:6px;align-items:center}
+.pager i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);transition:width .3s,background .3s}
+.pager i.on{width:18px;border-radius:3px;background:#fff}
+@media(min-width:900px){
+  .gallery{margin:0}
+  .stage{display:grid;grid-template-columns:1fr 1fr;gap:10px;overflow:visible}
+  .stage button:first-child{grid-column:1/-1;aspect-ratio:4/5}
+  .stage button:last-child:nth-child(even){grid-column:1/-1;aspect-ratio:16/10}
+  .stage button{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .stage button.seen{opacity:1;transform:none}
+  .pager{display:none}
+}
+
+/* 2. info, ligger kvar när man scrollar på datorn */
+.info{padding-bottom:8px}
+@media(min-width:900px){.info{position:sticky;top:100px}}
+.info .brand{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin:0 0 10px}
+.info h1{font:350 clamp(32px,3.4vw,48px)/1.04 var(--head);letter-spacing:-.02em;margin:0 0 16px}
+.price-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pprice{font:500 24px/1 var(--sans);font-variant-numeric:tabular-nums}
+.one{display:inline-flex;align-items:center;gap:6px;background:var(--thread);font:600 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:7px 9px}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:24px 0;border-block:1px solid var(--line)}
+.specs div{padding:14px 0}
+.specs div+div{padding-left:16px;border-left:1px solid var(--line)}
+.specs dt{font:600 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:4px}
+.specs dd{margin:0;font-weight:500}
+.buy{display:grid;grid-template-columns:1fr auto;gap:8px}
+.buy .btn{min-height:56px;position:relative;overflow:hidden}
+.btn .go{display:inline-flex;gap:10px;align-items:center}
+.btn .done{display:none}
+.btn.added{background:var(--denim);border-color:var(--denim)}
+.btn.added .go{display:none}.btn.added .done{display:inline-flex;gap:8px;align-items:center;animation:in .35s cubic-bezier(.3,1.4,.5,1)}
+@keyframes in{from{transform:translateY(60%);opacity:0}}
+.icon-btn{width:56px;height:56px;border:1px solid var(--ink);background:none;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.icon-btn:hover{background:var(--ink);color:var(--paper)}
+.btn[disabled]{background:var(--surface);border-color:var(--surface);color:var(--ink-2);cursor:default}
+.hint{font-size:13px;color:var(--ink-2);margin:12px 0 0}
+.after-add{display:none;margin-top:10px;font-size:14px}
+.after-add.on{display:flex;gap:14px;align-items:center;animation:in .35s ease}
+.desc{margin:28px 0 0}
+.desc p{color:var(--ink)}
+.usp{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:8px;font-size:14px;color:var(--ink-2)}
+.usp li{display:flex;gap:10px;align-items:center}
+.usp .icon{width:16px;height:16px;color:var(--denim);stroke-width:2}
+
+/* mått: jeansblått fält med ritning */
+.measure{background:var(--denim);color:#F5EFE4;padding:22px;margin:28px 0 8px;display:grid;grid-template-columns:96px 1fr;gap:22px;align-items:center}
+.measure h2{grid-column:1/-1;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--thread);margin:0}
+.measure svg{width:100%;height:auto}
+.measure svg path{fill:none;stroke:#F5EFE4;stroke-width:1.3}
+.measure svg .m{stroke:var(--thread);stroke-width:1.5;stroke-dasharray:3 3;stroke-dashoffset:60;animation:dash 1.4s ease forwards .3s}
+@keyframes dash{to{stroke-dashoffset:0}}
+.measure svg text{font:600 9px var(--sans);fill:var(--thread)}
+.mlist{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin:0}
+.mlist div{display:flex;justify-content:space-between;border-bottom:1px solid rgba(245,239,228,.2);padding-bottom:5px;font-size:14px}
+.mlist dt{color:#C9D2E1}.mlist dd{margin:0;font-variant-numeric:tabular-nums}
+.mlist .k{color:var(--thread);font-weight:600;margin-right:6px}
+@media(max-width:599px){.mlist{grid-template-columns:1fr}}
+
+/* dragspel */
+.acc{margin-top:18px;border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:17px 0;font-weight:500;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .icon{transition:transform .3s}
+.acc details[open] summary .icon{transform:rotate(45deg)}
+.acc details>div{padding:0 0 18px;color:var(--ink-2);animation:in .3s ease}
+.acc details>div p{margin:0 0 8px}
+.cond{display:flex;gap:4px;margin:2px 0 12px;max-width:240px}
+.cond i{flex:1;height:5px;background:var(--line)}
+.cond i.on{background:var(--ink)}
+
+/* 3. repairband */
+.rep{margin-top:clamp(64px,8vw,104px);background:var(--cognac);color:#F7EDE3;display:grid}
+.rep figure{position:relative;min-height:240px;overflow:hidden}
+.rep figure img{position:absolute;inset:0}
+.rep .body{padding:clamp(36px,4vw,64px) var(--pad);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px}
+.rep .eyebrow{color:#F2C58A}
+.rep h2{font:330 clamp(34px,3.8vw,56px)/.98 var(--head);letter-spacing:-.025em;margin:0}
+.rep h2 em{font-style:italic}
+.rep p{color:#F0DCCB;margin:0 0 6px;max-width:42ch}
+@media(min-width:900px){.rep{grid-template-columns:5fr 7fr}.rep .body{padding-right:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}}
+
+/* 4. fler plagg: karusell som på startsidan */
+.more{padding-block:clamp(64px,8vw,104px) clamp(64px,8vw,104px)}
+.rail-ctl{display:flex;gap:8px;align-items:center}
+.rail-ctl button{width:46px;height:46px;border:1px solid var(--ink);background:none;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+.rail-ctl button:hover{background:var(--ink);color:var(--paper)}
+.rail-ctl button:disabled{opacity:.3;pointer-events:none}
+.rail-ctl .prev svg{transform:scaleX(-1)}
+.rail-ctl .link{margin-right:16px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:62vw;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start}
+@media(min-width:900px){.rail{grid-auto-columns:calc((100% - 60px)/4);gap:20px}}
+
+/* fast köprad på mobil */
+.sticky-buy{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:1px solid var(--line);padding:10px var(--pad) 12px;display:flex;gap:14px;align-items:center;transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.sticky-buy.on{transform:none}
+.sticky-buy img{width:40px;height:52px;object-fit:cover}
+.sticky-buy .t{flex:1;font-size:13px;line-height:1.3;color:var(--ink-2)}
+.sticky-buy .t b{display:block;font-size:15px;color:var(--ink);font-weight:500}
+.sticky-buy .btn{min-height:46px;padding:0 18px}
+@media(min-width:900px){.sticky-buy{display:none}}
+body:has(.sticky-buy.on) .mock-nav{bottom:84px}
+
+/* förstoring */
+dialog.zoom{border:0;padding:0;max-width:100vw;max-height:100vh;width:100vw;height:100vh;background:rgba(14,18,32,.96);opacity:0;transition:opacity .25s}
+dialog.zoom[open]{opacity:1}
+dialog.zoom::backdrop{background:transparent}
+dialog.zoom img{width:100%;height:100%;object-fit:contain}
+dialog.zoom .x{position:absolute;top:14px;right:14px;background:var(--paper);border:0;width:46px;height:46px;display:grid;place-items:center;cursor:pointer}
+dialog.zoom .nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;background:var(--paper);border:0;display:grid;place-items:center;cursor:pointer}
+dialog.zoom .nav.p{left:14px}dialog.zoom .nav.p svg{transform:scaleX(-1)}
+dialog.zoom .nav.n{right:14px}
+.note{font-size:12px;color:var(--ink-3);margin-top:14px}
+@media(prefers-reduced-motion:reduce){.stage button{opacity:1!important;transform:none!important}.measure svg .m{animation:none;stroke-dashoffset:0}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</svg>
+
+<div class="topbar"><ul>
+  <li><svg class="icon"><use href="#i-check"/></svg>Ett exemplar av varje plagg</li>
+  <li><svg class="icon"><use href="#i-check"/></svg>Fri lagning av plagg köpta hos oss</li>
+  <li><svg class="icon"><use href="#i-check"/></svg>Drop 01 släpps inom kort</li>
+</ul></div>
+<header class="head"><div class="wrap">
+  <button class="menu-btn" data-menu aria-label="Öppna meny"><svg class="icon"><use href="#i-menu"/></svg></button>
+  <nav aria-label="Huvudmeny"><ul>
+    <li><a href="shop.html" aria-current="page">Shop</a></li>
+    <li><a href="previous-finds.html" >Previous Finds</a></li>
+    <li><a href="repair.html" >Repair</a></li>
+    <li><a href="fragor.html" >Frågor</a></li>
+  </ul></nav>
+  <a class="logo" href="index.html"><img src="img/logo-patch-600.png" alt="881 Denim, till startsidan" width="600" height="181"></a>
+  <div class="tools">
+    <a href="sok.html"><svg class="icon"><use href="#i-search"/></svg><span class="lbl">Sök</span></a>
+    <a href="varukorg.html" data-cart-label aria-label="Varukorg"><svg class="icon"><use href="#i-bag"/></svg><span class="lbl">Varukorg</span> <span class="count">(<span data-cart>0</span>)</span></a>
+  </div>
+</div></header>
+<div class="drawer" id="drawer"><div class="scrim" data-close></div>
+  <nav class="panel" aria-label="Meny">
+    <button class="menu-btn close" data-close aria-label="Stäng meny"><svg class="icon"><use href="#i-close"/></svg></button>
+    <ul><li><a href="shop.html">Shop</a></li><li><a href="previous-finds.html">Previous Finds</a></li><li><a href="repair.html">Repair</a></li><li><a href="fragor.html">Frågor</a></li></ul>
+    <ul class="sub"><li><a href="sok.html">Sök</a></li><li><a href="varukorg.html">Varukorg</a></li><li><a href="kontakt.html">Kontakt</a></li></ul>
+  </nav>
+</div>
+
+<main>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Brödsmulor"><a href="index.html">Start</a> / <a href="shop.html">Shop</a> / <a id="crumb-type" href="shop.html"></a></nav>
+  <div class="pdp">
+    <div class="gallery">
+      <div class="stage" id="stage" aria-label="Bilder på plagget"></div>
+      <div class="pager" id="pager" aria-hidden="true"></div>
+    </div>
+
+    <div class="info" id="info">
+      <p class="brand" id="brand"></p>
+      <h1 id="title"></h1>
+      <div class="price-row"><span class="pprice" id="price"></span><span class="one">Ett exemplar</span></div>
+      <dl class="specs">
+        <div><dt>Storlek</dt><dd id="s-size"></dd></div>
+        <div><dt>Passform</dt><dd id="s-cut"></dd></div>
+        <div><dt>Skick</dt><dd id="s-cond"></dd></div>
+      </dl>
+      <div class="buy">
+        <button class="btn btn--full" id="add" type="button"><span class="go"><svg class="icon"><use href="#i-bag"/></svg>Lägg i varukorgen</span><span class="done"><svg class="icon"><use href="#i-check"/></svg>I varukorgen</span></button>
+        <button class="icon-btn" id="share" type="button" aria-label="Dela plagget"><svg class="icon"><use href="#i-share"/></svg></button>
+      </div>
+      <p class="after-add" id="after-add" role="status"><a class="link" href="varukorg.html">Gå till varukorgen</a><a class="link" href="shop.html" style="color:var(--ink-2)">Fortsätt handla</a></p>
+      <p class="hint">Plagget reserveras inte i varukorgen. Den som betalar först får det.</p>
+
+      <div class="desc">
+        <p>Beskrivning av plagget: tvätt, tyg, detaljer och eventuella lagningar. Texten skrivs för varje plagg.</p>
+      </div>
+      <ul class="usp">
+        <li><svg class="icon"><use href="#i-check"/></svg>Fri lagning av plagg köpta hos oss</li>
+      </ul>
+
+      <div class="measure" id="measure"><h2>Mått, liggande plagg</h2>
+        <svg viewBox="0 0 120 170" aria-hidden="true">
+          <path d="M22 12h76l6 150H70L60 60 50 162H16z"/><path d="M22 22h76"/>
+          <path class="m" d="M22 6h76"/><text x="56" y="4">A</text>
+          <path class="m" d="M60 64 66 160"/><text x="68" y="112">B</text>
+          <path class="m" d="M10 12 10 162"/><text x="1" y="90">C</text>
+          <path class="m" d="M70 167h34"/><text x="84" y="169">D</text>
+        </svg>
+        <dl class="mlist">
+          <div><dt><span class="k">A</span>Midja</dt><dd>00 cm</dd></div>
+          <div><dt><span class="k">B</span>Innerben</dt><dd>00 cm</dd></div>
+          <div><dt><span class="k">C</span>Ytterben</dt><dd>00 cm</dd></div>
+          <div><dt><span class="k">D</span>Benöppning</dt><dd>00 cm</dd></div>
+          <div><dt>Gren fram</dt><dd>00 cm</dd></div>
+          <div><dt>Lår</dt><dd>00 cm</dd></div>
+        </dl>
+      </div>
+
+      <div class="acc">
+        <details open><summary>Skick <svg class="icon"><use href="#i-plus"/></svg></summary><div>
+          <div class="cond" id="cond-bar"></div><p id="cond-text"></p></div></details>
+        <details><summary>Frakt och retur <svg class="icon"><use href="#i-plus"/></svg></summary><div><p>Frakt- och returvillkor läggs in när de är klara.</p><a class="link" href="frakt-och-retur.html">Frakt och retur</a></div></details>
+        <details><summary>Fri lagning <svg class="icon"><use href="#i-plus"/></svg></summary><div><p>Plagg köpta hos oss lagar vi gratis.</p><a class="link" href="repair.html">Så funkar repair</a></div></details>
+        <details><summary>Så mäter vi <svg class="icon"><use href="#i-plus"/></svg></summary><div><p>Plagget ligger platt och mäts rakt över.</p><a class="link" href="sa-mater-vi.html">Läs mer</a></div></details>
+      </div>
+      <p class="note">Märke, pris, beskrivning och mått i demon är platshållare.</p>
+    </div>
+  </div>
+</div>
+
+<section class="rep" aria-labelledby="rep-h">
+  <figure><img class="cover" src="img/m-repair-front.jpg" alt="Jeans med handsydda lagningar vid fickan" loading="lazy"></figure>
+  <div class="body">
+    <p class="eyebrow">881 Repair</p>
+    <h2 id="rep-h">Går något sönder? <em>Vi lagar det.</em></h2>
+    <p>Plagg köpta hos oss lagar vi gratis.</p>
+    <a class="btn btn--light" href="repair.html">Så funkar repair</a>
+  </div>
+</section>
+
+<section class="more" aria-labelledby="more-h">
+  <div class="wrap sec-head">
+    <div><p class="eyebrow">Fler plagg</p><h2 class="h1" id="more-h" style="margin-top:10px">Du kanske också gillar</h2></div>
+    <div class="rail-ctl"><a class="link" href="shop.html">Till shopen</a>
+      <button class="prev" data-rail="-1" aria-label="Föregående"><svg class="icon"><use href="#i-arrow"/></svg></button>
+      <button class="next" data-rail="1" aria-label="Nästa"><svg class="icon"><use href="#i-arrow"/></svg></button></div>
+  </div>
+  <div class="wrap"><div class="rail" id="rail"></div></div>
+</section>
+</main>
+
+<div class="sticky-buy" id="sticky" aria-hidden="true"><img id="st-img" alt=""><div class="t"><b id="st-title"></b><span id="st-price"></span></div><button class="btn" id="add2" type="button" tabindex="-1">Lägg i varukorgen</button></div>
+<dialog class="zoom" id="zoom" aria-label="Förstorad bild"><img alt=""><button class="x" data-x aria-label="Stäng"><svg class="icon"><use href="#i-close"/></svg></button><button class="nav p" data-z="-1" aria-label="Föregående bild"><svg class="icon"><use href="#i-arrow"/></svg></button><button class="nav n" data-z="1" aria-label="Nästa bild"><svg class="icon"><use href="#i-arrow"/></svg></button></dialog>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><img class="patch" src="img/logo-patch-600.png" alt="881 Denim" width="600" height="181" loading="lazy"><p style="max-width:34ch;color:#B9B5AC">Utvalda secondhand- och vintageplagg. Ett exemplar av varje.</p></div>
+    <div><h3>Handla</h3><ul><li><a href="shop.html">Shop</a></li><li><a href="previous-finds.html">Previous Finds</a></li><li><a href="sok.html">Sök</a></li><li><a href="varukorg.html">Varukorg</a></li></ul></div>
+    <div><h3>Repair</h3><ul><li><a href="repair.html">Så funkar repair</a></li><li><a href="repair.html#forfragan">Skicka en förfrågan</a></li></ul></div>
+    <div><h3>Hjälp</h3><ul><li><a href="fragor.html">Frågor och svar</a></li><li><a href="frakt-och-retur.html">Frakt och retur</a></li><li><a href="sa-mater-vi.html">Så mäter vi</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></div>
+  </div>
+  <div class="base"><span>© 2026 881 Denim. Demo, inget är till salu ännu.</span><span><a href="kopvillkor.html">Köpvillkor</a> &nbsp;·&nbsp; <a href="integritet.html">Integritet</a></span></div>
+</div></footer>
+
+<script src="app.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const id=new URLSearchParams(location.search).get('id')||'e';
+const x=ITEMS.find(i=>i.id===id)||ITEMS.find(i=>i.id==='e');
+const TYPES={jeans:'Jeans',trojor:'Tröjor'};
+/* bilder per plagg: liggande, buret, detaljer där de finns */
+const DETAILS={e:['e-d1','e-d2'],h:['h-d1']};
+const imgs=[[`${x.id}-flat`,'Liggande'],[`${x.id}-worn`,'Buret'],...(DETAILS[x.id]||[]).map(d=>[d,'Detalj'])];
+const COND={'Mycket bra':[5,'Mycket bra skick. Knappt använt.'],'Bra':[4,'Bra skick. Normal användning, inga hål.'],'Använt':[3,'Tydligt använt. Slitning och lagningar syns på bilderna.']};
+
+document.title=`${x.title} – 881 Denim`;
+seen.add(x.id);
+$('#crumb-type').textContent=TYPES[x.type]||'Plagg';$('#crumb-type').href=`shop.html?typ=${x.type}`;
+$('#brand').textContent=x.brand;$('#title').textContent=x.title;$('#price').textContent=x.sold?'Såld':price(x);
+$('#s-size').textContent=x.size;$('#s-cut').textContent=x.cut;$('#s-cond').textContent=x.cond;
+const [n,t]=COND[x.cond]||[3,''];$('#cond-bar').innerHTML=[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('');$('#cond-bar').setAttribute('aria-label',`Skick ${n} av 5`);$('#cond-text').textContent=t;
+if(x.type!=='jeans')$('#measure').hidden=true;
+$('#st-img').src=`img/${x.id}-flat.jpg`;$('#st-title').textContent=x.title;$('#st-price').textContent=x.sold?'Såld':price(x);
+
+/* galleri */
+const stage=$('#stage');
+stage.innerHTML=imgs.map(([f,l],i)=>`<button type="button" data-i="${i}" aria-label="Förstora bild ${i+1} av ${imgs.length}"><img class="cover" src="img/${f}.jpg" alt="${esc(x.title)}, ${l.toLowerCase()}" ${i?'loading="lazy"':'fetchpriority="high"'}><span class="lbl">${l}</span></button>`).join('');
+$('#pager').innerHTML=imgs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+stage.addEventListener('scroll',()=>{const k=Math.round(stage.scrollLeft/stage.clientWidth);$$('#pager i').forEach((d,i)=>d.classList.toggle('on',i===k))},{passive:true});
+if(!calm&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -5% 0px'});$$('#stage button').forEach(b=>io.observe(b))}else $$('#stage button').forEach(b=>b.classList.add('seen'));
+
+/* förstoring med pilar */
+const zoom=$('#zoom'),zimg=zoom.querySelector('img');let zi=0;
+const show=i=>{zi=(i+imgs.length)%imgs.length;zimg.src=`img/${imgs[zi][0]}.jpg`;zimg.alt=stage.children[zi].querySelector('img').alt};
+$$('#stage button').forEach(b=>b.onclick=()=>{show(+b.dataset.i);zoom.showModal()});
+zoom.querySelector('[data-x]').onclick=()=>zoom.close();
+$$('[data-z]').forEach(b=>b.onclick=()=>show(zi+ +b.dataset.z));
+zoom.addEventListener('click',e=>{if(e.target===zoom||e.target===zimg)zoom.close()});
+zoom.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(zi+1);if(e.key==='ArrowLeft')show(zi-1)});
+
+/* lägg i varukorgen */
+const btns=[$('#add'),$('#add2')];
+const paint=()=>{const inCart=cart.get().includes(x.id);
+  btns.forEach(b=>b.classList.toggle('added',inCart));$('#add2').textContent=inCart?'I varukorgen':'Lägg i varukorgen';
+  $('#after-add').classList.toggle('on',inCart)};
+if(x.sold){btns.forEach(b=>{b.disabled=true;b.textContent='Såld'});$('.hint').innerHTML='Plagget är sålt. <a class="link" href="previous-finds.html">Se Previous Finds</a>';$('.one').hidden=true}
+else{btns.forEach(b=>b.onclick=()=>{
+  if(cart.get().includes(x.id)){location.href='varukorg.html';return}
+  flyToCart(stage.querySelector('img'));setTimeout(()=>{cart.add(x.id);paint()},calm?0:520);say('Lagt i varukorgen');
+});paint()}
+$('#share').onclick=async()=>{try{if(navigator.share)await navigator.share({title:x.title,url:location.href});else{await navigator.clipboard.writeText(location.href);say('Länken är kopierad')}}catch{}};
+
+/* köpraden på mobil syns när köpknappen har scrollats förbi */
+const sticky=$('#sticky');
+new IntersectionObserver(([e])=>{const on=!e.isIntersecting&&e.boundingClientRect.top<0;sticky.classList.toggle('on',on);sticky.setAttribute('aria-hidden',!on);$('#add2').tabIndex=on?0:-1}).observe($('#add'));
+
+/* fler plagg: samma kategori först */
+const rest=live().filter(i=>i.id!==x.id).sort((a,b)=>(b.type===x.type)-(a.type===x.type)||b.added-a.added);
+const rail=$('#rail');rail.innerHTML=rest.map(i=>card(i)).join('');
+const prev=$('[data-rail="-1"]'),next=$('[data-rail="1"]');
+const rp=()=>{const m=rail.scrollWidth-rail.clientWidth;prev.disabled=rail.scrollLeft<4;next.disabled=rail.scrollLeft>m-4};
+$$('[data-rail]').forEach(b=>b.onclick=()=>rail.scrollBy({left:+b.dataset.rail*rail.clientWidth*.75,behavior:'smooth'}));
+rail.addEventListener('scroll',rp,{passive:true});addEventListener('resize',rp);rp();
+}
+</script>
+</body></html>
