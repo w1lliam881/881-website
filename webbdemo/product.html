@@ -77,6 +77,27 @@
 .mlist .k{color:var(--thread);font-weight:600;margin-right:6px}
 @media(max-width:599px){.mlist{grid-template-columns:1fr}}
 
+/* jämför med eget plagg, i samma jeansblå fält */
+.cmp{grid-column:1/-1;border-top:1px solid rgba(245,239,228,.25);padding-top:18px}
+.cmp h3{font:350 22px/1.15 var(--head);margin:0 0 6px}
+.cmp>p{font-size:14px;color:#D5DCE8;margin:0 0 14px}
+.cmp a{color:#F5EFE4}
+.cmp .in{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmp label{font-size:13px;font-weight:600}
+.cmp .f{display:flex;align-items:center;margin-top:6px;background:var(--paper);color:var(--ink);padding-right:12px}
+.cmp input{flex:1;width:100%;min-height:46px;border:0;background:none;padding:0 12px;font:500 16px var(--sans);color:var(--ink);border-radius:0}
+.cmp input:focus{outline:none}
+.cmp .f:focus-within{outline:2px solid var(--thread);outline-offset:2px}
+.cmp .f span{font-weight:400;color:var(--ink-2)}
+.cmp ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.cmp ul:empty{display:none}
+.cmp li b{color:var(--thread)}
+
+/* frakt vid köpknappen */
+.ship[hidden]{display:none}
+.ship{margin:16px 0 0;padding:14px 0;border-block:1px solid var(--line);display:grid;gap:4px;font-size:14px;list-style:none}
+.ship b{font-weight:600}
+
 /* dragspel */
 .acc{margin-top:18px;border-top:1px solid var(--line)}
 .acc details{border-bottom:1px solid var(--line)}
@@ -201,6 +222,7 @@ dialog.zoom .nav.n{right:14px}
         <button class="icon-btn" id="share" type="button" aria-label="Dela plagget"><svg class="icon"><use href="#i-share"/></svg></button>
       </div>
       <p class="after-add" id="after-add" role="status"><a class="link" href="varukorg.html">Gå till varukorgen</a><a class="link" href="shop.html" style="color:var(--ink-2)">Fortsätt handla</a></p>
+      <ul class="ship" id="ship"><li><b>Frakt <span id="ship-p"></span></b>, fri när du köper två plagg eller fler</li><li><b>14 dagars ångerrätt</b>, du betalar returfrakten. <a class="link" href="frakt-och-retur.html">Läs mer</a></li></ul>
       <p class="hint">Plagget reserveras inte i varukorgen. Den som betalar först får det.</p>
 
       <div class="desc">
@@ -211,31 +233,34 @@ dialog.zoom .nav.n{right:14px}
       </ul>
 
       <div class="measure" id="measure"><h2>Mått, liggande plagg</h2>
-        <svg viewBox="0 0 120 170" aria-hidden="true">
+        <svg id="fig-top" viewBox="0 0 130 130" aria-hidden="true">
+          <path d="M42 14l14-4q9 8 18 0l14 4q12 3 15 20l13 74h-15L90 54v68H40V54l-11 54H14l13-74q3-17 15-20z"/>
+          <path class="m" d="M40 58h50"/><text x="62" y="54">A</text>
+          <path class="m" d="M56 12v110"/><text x="59" y="96">B</text>
+          <path class="m" d="M42 6h46"/><text x="93" y="8">C</text>
+          <path class="m" d="M100 24l20 82"/><text x="117" y="66">D</text>
+        </svg>
+        <svg id="fig-jeans" viewBox="0 0 120 170" aria-hidden="true">
           <path d="M22 12h76l6 150H70L60 60 50 162H16z"/><path d="M22 22h76"/>
           <path class="m" d="M22 6h76"/><text x="56" y="4">A</text>
           <path class="m" d="M60 64 66 160"/><text x="68" y="112">B</text>
           <path class="m" d="M10 12 10 162"/><text x="1" y="90">C</text>
           <path class="m" d="M70 167h34"/><text x="84" y="169">D</text>
         </svg>
-        <dl class="mlist">
-          <div><dt><span class="k">A</span>Midja</dt><dd>00 cm</dd></div>
-          <div><dt><span class="k">B</span>Innerben</dt><dd>00 cm</dd></div>
-          <div><dt><span class="k">C</span>Ytterben</dt><dd>00 cm</dd></div>
-          <div><dt><span class="k">D</span>Benöppning</dt><dd>00 cm</dd></div>
-          <div><dt>Gren fram</dt><dd>00 cm</dd></div>
-          <div><dt>Lår</dt><dd>00 cm</dd></div>
-        </dl>
+        <dl class="mlist" id="mlist"></dl>
+        <div class="cmp"><h3>Jämför med ett plagg du äger</h3>
+          <p>Lägg plagget platt och mät rakt över. <a href="sa-mater-vi.html#eget">Så gör du</a></p>
+          <div class="in" id="cmp-in"></div><ul id="cmp-out" aria-live="polite"></ul></div>
       </div>
 
       <div class="acc">
         <details open><summary>Skick <svg class="icon"><use href="#i-plus"/></svg></summary><div>
           <div class="cond" id="cond-bar"></div><p id="cond-text"></p></div></details>
-        <details><summary>Frakt och retur <svg class="icon"><use href="#i-plus"/></svg></summary><div><p>Frakt- och returvillkor läggs in när de är klara.</p><a class="link" href="frakt-och-retur.html">Frakt och retur</a></div></details>
+        <details><summary>Frakt och retur <svg class="icon"><use href="#i-plus"/></svg></summary><div><p>Ett plagg: <span id="ship-p2"></span>. Två plagg eller fler: fri frakt.</p><p>Du har 14 dagars ångerrätt från att du har fått plagget. Du betalar returfrakten.</p><a class="link" href="frakt-och-retur.html">Frakt och retur</a></div></details>
         <details><summary>Fri lagning <svg class="icon"><use href="#i-plus"/></svg></summary><div><p>Plagg köpta hos oss lagar vi gratis.</p><a class="link" href="repair.html">Så funkar repair</a></div></details>
         <details><summary>Så mäter vi <svg class="icon"><use href="#i-plus"/></svg></summary><div><p>Plagget ligger platt och mäts rakt över.</p><a class="link" href="sa-mater-vi.html">Läs mer</a></div></details>
       </div>
-      <p class="note">Märke, pris, beskrivning och mått i demon är platshållare.</p>
+      <p class="note">Märke, pris, frakt, beskrivning och mått i demon är exempel.</p>
     </div>
   </div>
 </div>
@@ -292,7 +317,31 @@ $('#crumb-type').textContent=TYPES[x.type]||'Plagg';$('#crumb-type').href=`shop.
 $('#brand').textContent=x.brand;$('#title').textContent=x.title;$('#price').textContent=x.sold?'Såld':price(x);
 $('#s-size').textContent=x.size;$('#s-cut').textContent=x.cut;$('#s-cond').textContent=x.cond;
 const [n,t]=COND[x.cond]||[3,''];$('#cond-bar').innerHTML=[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('');$('#cond-bar').setAttribute('aria-label',`Skick ${n} av 5`);$('#cond-text').textContent=t;
-if(x.type!=='jeans')$('#measure').hidden=true;
+$('#ship-p').textContent=$('#ship-p2').textContent=FREIGHT+' kr';
+if(x.sold)$('#ship').hidden=true;
+
+/* mått från plagget */
+const jeans=x.type==='jeans',cm=v=>v.toLocaleString('sv-SE')+' cm';
+const ROWS=jeans?[['waist','Midja','A'],['inseam','Innerben','B'],['outseam','Ytterben','C'],['hem','Benöppning','D'],['rise','Gren fram'],['thigh','Lår']]:[['chest','Bröstbredd','A'],['length','Längd','B'],['shoulder','Axelbredd','C'],['sleeve','Ärmlängd','D']];
+$('#mlist').innerHTML=ROWS.map(([k,l,c])=>`<div><dt>${c?`<span class="k">${c}</span>`:''}${l}</dt><dd>${cm(x.m[k])}</dd></div>`).join('');
+$(jeans?'#fig-top':'#fig-jeans').remove();
+
+/* jämför med eget plagg. Orden beskriver plagget på sidan, inte kundens. */
+const kind=jeans?'jeans':'tops',CMP=jeans?[['waist','Midja','bredare','smalare'],['inseam','Innerben','längre','kortare']]:[['chest','Bröstbredd','bredare','smalare'],['length','Längd','längre','kortare']];
+const mineFit=myFit.get(kind);
+$('#cmp-in').innerHTML=CMP.map(([k,l])=>`<label>${l}<span class="f"><input inputmode="decimal" autocomplete="off" maxlength="5" data-k="${k}" value="${esc(mineFit[k]||'')}"><span>cm</span></span></label>`).join('');
+const compare=()=>{const o={};
+  $('#cmp-out').innerHTML=CMP.map(([k,l,more,less])=>{
+    const raw=$(`[data-k="${k}"]`).value.trim();o[k]=raw;if(!raw)return'';
+    const v=/^\d{1,3}([.,]\d)?$/.test(raw)?parseFloat(raw.replace(',','.')):NaN;
+    if(isNaN(v))return`<li>${l}: skriv ett mått i centimeter, till exempel ${x.m[k].toLocaleString('sv-SE')}.</li>`;
+    if((k==='waist'||k==='chest')&&v>x.m[k]*1.6)return`<li>${l}: det ser ut som måttet runt om. Lägg plagget platt och mät rakt över.</li>`;
+    if(v<x.m[k]*.5||v>x.m[k]*1.6)return`<li>${l}: måttet verkar inte stämma. Mät en gång till.</li>`;
+    const d=Math.round((x.m[k]-v)*10)/10;
+    return`<li>${l}: ${d?`<b>${cm(Math.abs(d))} ${d>0?more:less}</b> än ditt`:'<b>samma</b> som ditt'}</li>`}).join('');
+  myFit.set(kind,o)};
+let cmpT;$$('[data-k]').forEach(i=>i.oninput=()=>{clearTimeout(cmpT);cmpT=setTimeout(compare,calm?0:350)});
+if(Object.values(mineFit).some(Boolean))compare();
 $('#st-img').src=`img/${x.id}-flat.jpg`;$('#st-title').textContent=x.title;$('#st-price').textContent=x.sold?'Såld':price(x);
 
 /* galleri */

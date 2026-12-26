@@ -62,6 +62,36 @@
 .pills button:hover{background:var(--ink);color:var(--paper)}
 .pills .clear{background:none;text-decoration:underline;text-underline-offset:3px;padding:0 6px}
 
+/* min storlek */
+.my-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--ink);background:none;font:600 14px var(--sans);cursor:pointer;white-space:nowrap}
+.my-btn:hover{background:var(--surface)}
+.my-btn.on{background:var(--ink);color:var(--paper)}
+dialog.my{width:min(480px,100vw);max-width:none;border:0;padding:26px clamp(20px,5vw,32px) 28px;background:var(--paper);color:var(--ink);box-shadow:0 24px 60px rgba(22,24,29,.35)}
+dialog.my::backdrop{background:rgba(14,18,32,.55)}
+dialog.my[open]{animation:my-in .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes my-in{from{opacity:0;transform:translateY(24px)}}
+@media(max-width:599px){dialog.my{width:100vw;margin:auto 0 0}}
+.my .hd{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.my h2{font:350 32px/1.05 var(--head);letter-spacing:-.02em;margin:6px 0 8px}
+.my .x{width:44px;height:44px;margin:-6px -10px 0 0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.my fieldset{border:0;padding:0;margin:20px 0 0}
+.my legend{font-weight:600;font-size:14px;padding:0;margin-bottom:10px}
+.my .opts{display:flex;flex-wrap:wrap;gap:8px}
+.my .opts label{position:relative;display:grid;place-items:center;min-width:56px;min-height:44px;padding:0 12px;border:1px solid var(--line);font-weight:500;cursor:pointer}
+.my .opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.my .opts label:hover{border-color:var(--ink)}
+.my .opts label:has(:checked){background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.my .opts label:has(:focus-visible){outline:2px solid var(--indigo);outline-offset:3px}
+.my .ft{display:flex;gap:18px;align-items:center;margin-top:26px}
+.my .ft .btn{flex:1}
+.my .ft button.link{border:0;background:none;min-height:44px;cursor:pointer}
+@media(max-width:899px){
+  .bar .sort{display:none;flex:1 1 100%}.bar.open .sort{display:flex}
+  .bar .sort .sel{flex:1}.bar .sort select{width:100%}
+  .my-btn,.filt-btn{flex:1;justify-content:center;min-height:44px}
+  .my-btn{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+}
+
 /* 3. plaggrutnät med en bildruta inskjuten */
 .list{padding-block:28px 0}
 .grid .card{animation:card-in .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 45ms)}
@@ -149,11 +179,12 @@
 <div class="bar" id="bar"><div class="wrap">
   <div class="search"><svg class="icon"><use href="#i-search"/></svg><label class="vh" for="q">Sök bland plaggen</label><input id="q" type="search" placeholder="Sök plagg eller märke" autocomplete="off"></div>
   <button class="filt-btn" type="button" id="filt-btn" aria-expanded="false" aria-controls="fields">Filter <b id="n-on"></b></button>
+  <button class="my-btn" type="button" id="my-btn" aria-haspopup="dialog">Min storlek</button>
   <div class="fields" id="fields">
     <div class="sel"><label class="vh" for="f-brand">Märke</label><select id="f-brand" data-f="brand" data-name="Märke"><option value="">Märke</option></select></div>
     <div class="sel"><label class="vh" for="f-size">Storlek</label><select id="f-size" data-f="size" data-name="Storlek"><option value="">Storlek</option></select></div>
     <div class="sel"><label class="vh" for="f-cut">Passform</label><select id="f-cut" data-f="cut" data-name="Passform"><option value="">Passform</option></select></div>
-    <div class="sel"><label class="vh" for="f-price">Pris</label><select id="f-price" data-name="Pris"><option value="">Pris</option><option value="0-499">Under 500 kr</option><option value="500-999">500–999 kr</option><option value="1000-999999">1 000 kr och mer</option></select></div>
+    <div class="sel"><label class="vh" for="f-price">Högsta pris</label><select id="f-price" data-name="Pris"><option value="">Högsta pris</option></select></div>
   </div>
   <div class="sort"><label for="sort">Sortera</label><div class="sel"><select id="sort"><option value="new">Senast inlagt</option><option value="low">Pris, lägst först</option><option value="high">Pris, högst först</option></select></div></div>
 </div></div>
@@ -161,10 +192,17 @@
 <section class="list wrap" aria-label="Plagg">
   <div class="pills" id="pills"></div>
   <div class="grid" id="grid" style="margin-top:24px"></div>
-  <p class="note">Märken, mått och priser i demon är platshållare. Pris-filtret och prissorteringen fungerar när priserna är satta.</p>
+  <p class="note">Märken, mått och priser i demon är platshållare.</p>
 </section>
 
 <p class="pf-line wrap" style="margin-bottom:clamp(56px,7vw,96px)"><span>Previous Finds</span> Plagg som redan har sålts. <a href="previous-finds.html">Se dem här <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+<dialog class="my" id="my" aria-labelledby="my-h"><form method="dialog" id="my-f">
+  <div class="hd"><h2 id="my-h">Min storlek</h2><button class="x" type="button" id="my-x" aria-label="Stäng"><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <p class="small">Välj en eller flera. Väljer du bara jeansstorlek visas tröjorna som vanligt, och tvärtom.</p>
+  <fieldset><legend>Jeans, midja</legend><div class="opts" id="my-jeans"></div></fieldset>
+  <fieldset><legend>Tröjor</legend><div class="opts" id="my-tops"></div></fieldset>
+  <div class="ft"><button class="btn" type="submit" id="my-go">Visa plagg</button><button class="link" type="button" id="my-clear">Rensa</button></div>
+</form></dialog>
 </main>
 <footer class="foot"><div class="wrap">
   <div class="cols">
@@ -192,15 +230,32 @@ $('#cats').innerHTML=[['alla','Alla plagg',all.length],...types.map(t=>[t,TYPES[
   .map(([k,l,n])=>`<button type="button" data-type="${k}" aria-pressed="${k===type}">${l}<sup>${n}</sup></button>`).join('');
 sels.forEach(s=>[...new Set(all.map(x=>x[s.dataset.f]))].sort((a,b)=>a.localeCompare(b,'sv',{numeric:true})).forEach(v=>s.add(new Option(v,v))));
 
+/* högsta pris: bara gränser som gör skillnad för plaggen som finns */
+[300,500,750,1000,1500,2000].filter(v=>{const n=all.filter(x=>x.price<=v).length;return n&&n<all.length}).forEach(v=>pr.add(new Option(`Högst ${v.toLocaleString('sv-SE')} kr`,v)));
+
+/* min storlek: vanliga storlekar plus de som finns i shoppen */
+const my=$('#my'),SIZES={jeans:['W28','W29','W30','W31','W32','W33','W34','W36'],tops:['S','M','L','XL']};
+all.forEach(x=>{const l=SIZES[mySize.key(x)],s=mySize.of(x);if(!l.includes(s))l.push(s)});
+for(const k in SIZES)$('#my-'+k).innerHTML=SIZES[k].map(s=>`<label><input type="checkbox" name="${k}" value="${esc(s)}">${esc(s)}</label>`).join('');
+const picked=()=>{const o={};for(const k in SIZES)o[k]=$$(`#my-${k} :checked`).map(i=>i.value);return o};
+const myText=s=>[...s.jeans,...s.tops].join(', ');
+const setMy=v=>{mySize.set({...v,on:v.jeans.length+v.tops.length>0});render()};
+$('#my-btn').onclick=()=>{const s=mySize.get();for(const k in SIZES)$$(`#my-${k} input`).forEach(i=>i.checked=s[k].includes(i.value));my.showModal()};
+$('#my-x').onclick=()=>my.close();
+my.onclick=e=>{if(e.target===my){const r=my.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)my.close()}};
+$('#my-clear').onclick=()=>{my.close();setMy({jeans:[],tops:[]})};
+$('#my-f').onsubmit=()=>setMy(picked());
+
 /* bildruta som skjuts in i rutnätet */
 const story=`<a class="story" href="repair.html"><img src="img/m-repair-pocket.jpg" alt="Bakficka med handsydd lagning" loading="lazy"><div><h2>Köpt hos oss? Vi lagar det gratis.</h2><span>Så funkar repair</span></div></a>`;
 
 function render(){
-  const [lo,hi]=(pr.value||'0-999999').split('-').map(Number);
+  const hi=+pr.value||Infinity,mine=mySize.get();
   const term=q.value.trim().toLowerCase();
   let list=all.filter(x=>(type==='alla'||x.type===type)
     &&sels.every(s=>!s.value||x[s.dataset.f]===s.value)
-    &&(x.price==null||(x.price>=lo&&x.price<=hi))
+    &&(x.price==null||x.price<=hi)
+    &&mySize.fits(x)
     &&(!term||(x.title+' '+x.brand).toLowerCase().includes(term)));
   const p=x=>x.price??0;
   if(sort.value==='new')list.sort((a,b)=>b.added-a.added);
@@ -215,16 +270,19 @@ function render(){
   const on=[...sels,pr].filter(s=>s.value);
   sels.concat(pr).forEach(s=>s.classList.toggle('on',!!s.value));
   $('#n-on').textContent=on.length||'';
-  const chips=on.map(s=>`<button type="button" data-clear="${s.id}">${s.dataset.name}: ${s.selectedOptions[0].text}<svg class="icon"><use href="#i-close"/></svg></button>`);
+  const chips=on.map(s=>`<button type="button" data-clear="${s.id}">${s===pr?s.selectedOptions[0].text:s.dataset.name+': '+s.selectedOptions[0].text}<svg class="icon"><use href="#i-close"/></svg></button>`);
+  if(mine.on)chips.unshift(`<button type="button" data-my-off aria-label="Ta bort Min storlek: ${esc(myText(mine))}">Min storlek: ${esc(myText(mine))}<svg class="icon"><use href="#i-close"/></svg></button>`);
+  $('#my-btn').classList.toggle('on',mine.on);
   if(term)chips.unshift(`<button type="button" data-clear="q">”${esc(q.value.trim())}”<svg class="icon"><use href="#i-close"/></svg></button>`);
   if(chips.length>1)chips.push(`<button type="button" class="clear" data-reset>Rensa alla</button>`);
   pills.innerHTML=chips.join('');
   $$('[data-clear]').forEach(b=>b.onclick=()=>{$('#'+b.dataset.clear).value='';render()});
+  $$('[data-my-off]').forEach(b=>b.onclick=()=>{mySize.set({...mine,on:false});render()});
   $$('[data-reset]').forEach(b=>b.onclick=reset);
   const u=new URL(location);type==='alla'?u.searchParams.delete('typ'):u.searchParams.set('typ',type);history.replaceState(null,'',u);
 }
 function setType(t){type=t;$$('[data-type]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.type===t))}
-function reset(){setType('alla');sels.forEach(s=>s.value='');pr.value='';q.value='';render()}
+function reset(){setType('alla');sels.forEach(s=>s.value='');pr.value='';q.value='';mySize.set({...mySize.get(),on:false});render()}
 $$('[data-type]').forEach(b=>b.onclick=()=>{setType(b.dataset.type);render()});
 [...sels,pr,sort].forEach(s=>s.onchange=render);
 q.oninput=render;

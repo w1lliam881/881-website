@@ -215,6 +215,8 @@ function draw(){
       <div class="grid">${latest.map(x=>card(x)).join('')}</div></div></div>`;
     return;
   }
+  const ship=buyable.length?freight(buyable.length):0;
+  const total=!buyable.length?'0 kr':buyable.every(x=>x.price)?kr(buyable.reduce((a,x)=>a+x.price,ship)):'000 kr';
   const u=undo?ITEMS.find(i=>i.id===undo):null;
   out.innerHTML=`<div class="cart"><div>
     ${u?`<div class="undo" role="status"><span>${esc(u.title)} togs bort.</span><button type="button" data-undo><svg class="icon"><use href="#i-undo"/></svg>Ångra</button></div>`:''}
@@ -232,14 +234,15 @@ function draw(){
   </div>
   <aside class="sum" aria-labelledby="sum-h"><h2 id="sum-h">Sammanfattning</h2>
     <dl><div><dt>Delsumma, ${buyable.length} plagg</dt><dd>${buyable.length?sumText(buyable):'0 kr'}</dd></div>
-      <div><dt>Frakt</dt><dd>Räknas i kassan</dd></div>
-      <div class="tot"><dt>Att betala</dt><dd id="tot">${buyable.length?sumText(buyable):'0 kr'}</dd></div></dl>
+      <div><dt>Frakt</dt><dd>${!buyable.length?'0 kr':ship?kr(ship):'Fri'}</dd></div>
+      ${ship?'<div class="small"><dt>Lägg till ett plagg till så blir frakten fri.</dt></div>':''}
+      <div class="tot"><dt>Att betala</dt><dd id="tot">${total}</dd></div></dl>
     <button class="btn btn--full" type="button" data-pay ${buyable.length?'':'disabled'}>Till kassan</button>
     <p class="secure"><svg class="icon"><use href="#i-lock"/></svg>Säker betalning via Shopify</p>
     <p class="warn"><svg class="icon"><use href="#i-check"/></svg><span>Plaggen är inte reserverade. Den som betalar först får plagget.</span></p>
     <ul class="usp"><li><svg class="icon"><use href="#i-check"/></svg>Fri lagning av plagg köpta hos oss</li></ul>
     <details class="code"><summary>Har du en rabattkod? <svg class="icon"><use href="#i-plus"/></svg></summary><p>Du anger den i kassan.</p></details>
-    <p class="note">Priser och frakt i demon är platshållare. Betalning är inte aktiverad.</p>
+    <p class="note">Priser och frakt i demon är exempel. Betalning är inte aktiverad.</p>
   </aside></div>
   <div class="perks">
     <div><span class="ic"><svg class="icon"><use href="#i-check"/></svg></span><p style="margin:0"><b>Ett exemplar av varje</b><span>Varje plagg finns bara en gång.</span></p></div>
@@ -247,7 +250,7 @@ function draw(){
     <div><span class="ic"><svg class="icon"><use href="#i-lock"/></svg></span><p style="margin:0"><b>Säker betalning</b><span>Du betalar i Shopifys kassa.</span></p></div>
   </div>
   ${recRow(items)}`;
-  $('#pb-tot').textContent=buyable.length?sumText(buyable):'0 kr';
+  $('#pb-tot').textContent=total;
   $$('[data-rm]').forEach(b=>b.onclick=()=>{
     const li=b.closest('.line');const done=()=>{cart.remove(b.dataset.rm);undo=b.dataset.rm;first=false;clearTimeout(undoT);undoT=setTimeout(()=>{undo=null;$('.undo')?.remove()},8000);draw();say('Plagget är borttaget.')};
     if(calm)return done();li.classList.add('gone');setTimeout(done,260)});

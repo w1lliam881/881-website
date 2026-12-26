@@ -12,18 +12,33 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
    I Shopify kommer allt från produkterna och metafälten.
    added: ordning för "senast inlagt". featured: utvalt på startsidan. */
 window.ITEMS = [
-  {id:'a', price:895, title:'Raka jeans, mörk tvätt', brand:'Märke', type:'jeans', cut:'Bootcut', size:'W31 L32', cond:'Bra', added:8, featured:true},
-  {id:'b', price:795, title:'Raka jeans, ljus tvätt', brand:'Märke', type:'jeans', cut:'Rak', size:'W32 L32', cond:'Bra', added:7},
-  {id:'f', price:650, title:'Flätstickad tröja, petrol', brand:'Märke', type:'trojor', cut:'Normal', size:'M', cond:'Mycket bra', added:6, featured:true},
-  {id:'h', price:595, title:'Randig tröja, marin', brand:'Märke', type:'trojor', cut:'Normal', size:'M', cond:'Mycket bra', added:5},
-  {id:'e', price:1295, title:'Selvedge, lagad ficka', brand:'Märke', type:'jeans', cut:'Rak', size:'W32 L32', cond:'Använt', added:4, featured:true},
-  {id:'g', price:750, title:'Svarta jeans', brand:'Märke', type:'jeans', cut:'Rak', size:'W31 L32', cond:'Bra', added:3},
-  {id:'d', price:695, title:'Raka jeans, slitna knän', brand:'Märke', type:'jeans', cut:'Rak', size:'W33 L32', cond:'Använt', added:2, sold:true},
-  {id:'c', price:850, title:'Raka jeans, mörkblå', brand:'Märke', type:'jeans', cut:'Rak', size:'W32 L34', cond:'Bra', added:1, sold:true}
+  {id:'a', m:{waist:40, inseam:81, outseam:106, hem:22, rise:27, thigh:29}, price:895, title:'Raka jeans, mörk tvätt', brand:'Märke', type:'jeans', cut:'Bootcut', size:'W31 L32', cond:'Bra', added:8, featured:true},
+  {id:'b', m:{waist:41.5, inseam:80, outseam:106, hem:20.5, rise:28, thigh:30}, price:795, title:'Raka jeans, ljus tvätt', brand:'Märke', type:'jeans', cut:'Rak', size:'W32 L32', cond:'Bra', added:7},
+  {id:'f', m:{chest:54, length:67, shoulder:45, sleeve:61}, price:650, title:'Flätstickad tröja, petrol', brand:'Märke', type:'trojor', cut:'Normal', size:'M', cond:'Mycket bra', added:6, featured:true},
+  {id:'h', m:{chest:53, length:68, shoulder:44, sleeve:60}, price:595, title:'Randig tröja, marin', brand:'Märke', type:'trojor', cut:'Normal', size:'M', cond:'Mycket bra', added:5},
+  {id:'e', m:{waist:41, inseam:80, outseam:106, hem:20, rise:28, thigh:29}, price:1295, title:'Selvedge, lagad ficka', brand:'Märke', type:'jeans', cut:'Rak', size:'W32 L32', cond:'Använt', added:4, featured:true},
+  {id:'g', m:{waist:40, inseam:80, outseam:105, hem:19, rise:27, thigh:28}, price:750, title:'Svarta jeans', brand:'Märke', type:'jeans', cut:'Rak', size:'W31 L32', cond:'Bra', added:3},
+  {id:'d', m:{waist:43, inseam:81, outseam:107, hem:20.5, rise:29, thigh:31}, price:695, title:'Raka jeans, slitna knän', brand:'Märke', type:'jeans', cut:'Rak', size:'W33 L32', cond:'Använt', added:2, sold:true},
+  {id:'c', m:{waist:41.5, inseam:85, outseam:111, hem:20.5, rise:28, thigh:30}, price:850, title:'Raka jeans, mörkblå', brand:'Märke', type:'jeans', cut:'Rak', size:'W32 L34', cond:'Bra', added:1, sold:true}
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 window.esc = esc;
 window.price = x => x.price ? x.price.toLocaleString('sv-SE') + ' kr' : '000 kr';
+/* Exempelpris för frakt av ett plagg. Fri frakt från två plagg. */
+window.FREIGHT = 79;
+window.freight = n => n >= 2 ? 0 : FREIGHT;
+
+/* Min storlek: val per kategori, sparas i webbläsaren. Kategorier utan val visas som vanligt. */
+window.mySize = {
+  get(){ return {on:false, jeans:[], tops:[], ...store.get('881-size', {})}; },
+  set(v){ store.set('881-size', v); },
+  key: x => x.type === 'jeans' ? 'jeans' : 'tops',
+  of: x => x.size.split(' ')[0],
+  fits(x){ const s = this.get(), l = s[this.key(x)]; return !s.on || !l.length || l.includes(this.of(x)); }
+};
+/* Mått på ett eget plagg, per kategori */
+window.myFit = { get(k){ return store.get('881-fit', {})[k] || {}; }, set(k, v){ store.set('881-fit', {...store.get('881-fit', {}), [k]: v}); } };
+
 window.live = () => ITEMS.filter(x => !x.sold);
 
 /* Plaggkort, samma överallt. Sålda plagg är inga länkar och kan inte köpas. */
